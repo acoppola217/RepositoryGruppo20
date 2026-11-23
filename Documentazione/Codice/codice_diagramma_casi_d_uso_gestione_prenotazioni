@@ -41,7 +41,9 @@
   
   UC14 ..> UC22 : <<include>>
   UC20 ..> UC22 : <<include>>
-  
+  UC21 ..> UC22 : <<include>>
+  UC15 ..> UC22 : <<include>>
+
   UC15 ..> UC14 : <<extend>>
   UC19 ..> UC18 : <<extend>>
   UC21 ..> UC20 : <<extend>>
