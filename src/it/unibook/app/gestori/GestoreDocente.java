@@ -5,10 +5,51 @@
  */
 package it.unibook.app.gestori;
 
+import java.util.List;
+
 /**
  *
  * @author chicc
  */
 public class GestoreDocente {
     
+    private GestoreDati gestoreDati;
+
+    public GestoreDocente(GestoreDati gestoreDati) {
+
+        //da implementare
+
+    }
+
+    public void inserisciDocente(String email, String nome, String cognome) {
+
+        //da implementare
+
+    }
+
+    public void modificaDocente(String email, String nome, String cognome) {
+
+        //da implementare
+
+    }
+
+    public void eliminaDocente(String codice) {
+
+        //da implementare
+
+    }
+
+    public List<Docente> ricercaDocente(String testo) {
+
+        //da implementare
+
+    }
+
+
+    public List<Docente> getDocentiTotali() {
+
+        //da implementare
+
+    }
+
 }
