@@ -27,19 +27,19 @@ public class GestoreDocente {
 
     }
 
-    public void inserisciDocente(String email, String nome, String cognome) {
+    public void inserisciDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void modificaDocente(String email, String nome, String cognome) {
+    public void modificaDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void eliminaDocente(String codice) {
+    public void eliminaDocente(String codice) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
         //da implementare
 
