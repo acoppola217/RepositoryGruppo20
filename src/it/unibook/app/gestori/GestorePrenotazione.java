@@ -5,10 +5,94 @@
  */
 package it.unibook.app.gestori;
 
+import it.unibook.app.archivio.GestoreDati;
+import it.unibook.app.eccezioni.*;
+import it.unibook.app.entita.Prenotazione;
+import it.unibook.app.entita.TipoAttivita;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.List;
+
 /**
  *
  * @author chicc
  */
 public class GestorePrenotazione {
     
+    private GestoreDati gestoreDati;
+
+    public GestorePrenotazione(GestoreDati gestoreDati) {
+
+        //da implementare
+
+    }
+
+    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) {
+        //da implementare
+
+    }
+
+    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) {
+
+        //da implementare
+
+    }
+
+    public void modificaPrenotazione(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) {
+    
+        //da implementare
+
+    }
+
+    public void eliminaPrenotazione(int id, LocalDateTime adesso) {
+
+        //da implementare
+
+    }
+    
+    public void eliminaSerieFutura(int id, LocalDateTime adesso) {
+
+        //da implementare
+
+    }
+
+    public List<Prenotazione> ricercaPrenotazione(String testo) {
+
+        //da implementare
+
+    }
+
+
+    public List<Prenotazione> getPrenotazioniTotali() {
+
+        //da implementare
+
+    }
+    
+    public List<Prenotazione> getPrenotazioniGiornata(LocalDate data) {
+
+        //da implementare
+
+    }
+    
+    public List<Prenotazione> getPrenotazioniInProgramma(LocalDateTime adesso) {
+
+        //da implementare
+
+    }
+    
+    private void verificaConflitto(Prenotazione p) {
+
+        //da implementare
+
+    }
+    
+    private List<Prenotazione> selezionaFuture(Prenotazione p, LocalDateTime adesso) {
+
+        //da implementare
+
+    }
+
 }
