@@ -5,10 +5,58 @@
  */
 package it.unibook.app.gestori;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.List;
+
 /**
  *
  * @author chicc
  */
 public class GestoreAula {
     
+    private GestoreDati gestoreDati;
+
+    public GestoreAula(GestoreDati gestoreDati) {
+
+        //da implementare
+
+    }
+
+    public void inserisciAula(String codice, String nome, String edificio, int Piano, int capienza) {
+
+        //da implementare
+
+    }
+
+    public void modificaAula(String codice, String nome, String edificio, int Piano, int capienza) {
+
+        //da implementare
+
+    }
+
+    public void eliminaAula(String codice) {
+
+        //da implementare
+
+    }
+
+    public List<Aula> ricercaAula(String testo) {
+
+        //da implementare
+
+    }
+
+    public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienza)  {
+
+        //da implementare
+
+    }
+
+    public List<Aula> getAuleTotali() {
+
+        //da implementare
+
+    }
+
 }
