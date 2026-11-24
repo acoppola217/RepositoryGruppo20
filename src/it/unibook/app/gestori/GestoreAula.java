@@ -30,19 +30,19 @@ public class GestoreAula {
 
     }
 
-    public void inserisciAula(String codice, String nome, String edificio, int Piano, int capienza) {
+    public void inserisciAula(String codice, String nome, String edificio, int Piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void modificaAula(String codice, String nome, String edificio, int Piano, int capienza) {
+    public void modificaAula(String codice, String nome, String edificio, int Piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void eliminaAula(String codice) {
+    public void eliminaAula(String codice) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
         //da implementare
 
@@ -54,7 +54,7 @@ public class GestoreAula {
 
     }
 
-    public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienza)  {
+    public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienza)  throws DatiNonValidiException {
 
         //da implementare
 
