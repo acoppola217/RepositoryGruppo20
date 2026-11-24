@@ -15,7 +15,7 @@ public class ArchivioException extends UniBookException{
      * Creates a new instance of <code>ArchivioException</code> without detail
      * message.
      */
-    public ArchivioException() {
+    public ArchivioException() { 
     }
 
     /**
@@ -28,3 +28,4 @@ public class ArchivioException extends UniBookException{
         super(msg);
     }
 }
+//...
