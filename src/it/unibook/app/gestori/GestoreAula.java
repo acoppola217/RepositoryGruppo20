@@ -5,9 +5,16 @@
  */
 package it.unibook.app.gestori;
 
+import it.unibook.app.archivio.GestoreDati;
+import it.unibook.app.entita.Aula;
+import it.unibook.app.entita.Prenotazione
+import it.unibook.app.eccezioni.*;
+    
 import java.time.LocalDate;
 import java.time.LocalTime;
+
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
