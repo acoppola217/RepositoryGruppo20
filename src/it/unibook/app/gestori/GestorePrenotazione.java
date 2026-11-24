@@ -29,30 +29,30 @@ public class GestorePrenotazione {
 
     }
 
-    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) {
+    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
         //da implementare
 
     }
 
-    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) {
+    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void modificaPrenotazione(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) {
+    public void modificaPrenotazione(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
     
         //da implementare
 
     }
 
-    public void eliminaPrenotazione(int id, LocalDateTime adesso) {
+    public void eliminaPrenotazione(int id, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
         //da implementare
 
     }
     
-    public void eliminaSerieFutura(int id, LocalDateTime adesso) {
+    public void eliminaSerieFutura(int id, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
         //da implementare
 
@@ -83,7 +83,7 @@ public class GestorePrenotazione {
 
     }
     
-    private void verificaConflitto(Prenotazione p) {
+    private void verificaConflitto(Prenotazione p) throws SovrapposizionePrenotazioneException {
 
         //da implementare
 
