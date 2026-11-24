@@ -1,0 +1,51 @@
+@startuml
+
+  left to right direction
+  
+  skinparam shadowing true
+  skinparam roundCorner 14
+  skinparam defaultFontName Arial
+  skinparam defaultFontSize 12
+  skinparam nodesep 18
+  skinparam ranksep 60
+  skinparam packagePadding 1
+  
+  skinparam rectangleBackgroundColor #E8F0F5
+  skinparam usecaseBackgroundColor #FFFFFF
+  
+  actor Operatore
+  
+  rectangle "Sistema" #a4c0df {
+
+    rectangle "Gestione prenotazioni" {
+
+      usecase "UC22\nVerifica delle\nsovrapposizioni" as UC22
+      usecase "UC21\nModifica prenotazione\nricorrente" as UC21
+      usecase "UC20\nModifica prenotazione" as UC20
+      usecase "UC19\nCancellazione prenotazione\nricorrente" as UC19
+      usecase "UC18\nCancellazione prenotazione" as UC18
+      usecase "UC17\nRicerca prenotazioni" as UC17
+      usecase "UC16\nVisualizzazione prenotazioni" as UC16
+      usecase "UC15\nInserimento prenotazione\nricorrente" as UC15
+      usecase "UC14\nInserimento prenotazione" as UC14
+
+    }
+
+  }
+  
+  Operatore -- UC14
+  Operatore -- UC16
+  Operatore -- UC17
+  Operatore -- UC18
+  Operatore -- UC20
+  
+  UC14 ..> UC22 : <<include>>
+  UC20 ..> UC22 : <<include>>
+  UC21 ..> UC22 : <<include>>
+  UC15 ..> UC22 : <<include>>
+
+  UC15 ..> UC14 : <<extend>>
+  UC19 ..> UC18 : <<extend>>
+  UC21 ..> UC20 : <<extend>>
+
+@enduml
