@@ -1,0 +1,32 @@
+@startuml
+
+  left to right direction
+
+  skinparam shadowing true
+  skinparam roundCorner 14
+  skinparam defaultFontName Arial
+  skinparam defaultFontSize 12
+  skinparam nodesep 18
+  skinparam ranksep 60
+  skinparam packagePadding 1
+  
+  skinparam rectangleBackgroundColor #E8F0F5
+  skinparam usecaseBackgroundColor #FFFFFF
+  
+  actor Operatore
+
+  rectangle "Sistema" #a4c0df {
+
+    rectangle "Autenticazione" {
+
+      usecase "UC02\nLogout" as UC02
+      usecase "UC01\nAutenticazione" as UC01
+
+    }
+
+  }
+  
+  Operatore -- UC01
+  Operatore -- UC02
+
+@enduml
