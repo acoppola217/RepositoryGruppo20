@@ -5,10 +5,28 @@
  */
 package it.unibook.app.archivio;
 
+import it.unibook.app.entita.Aula;
+import it.unibook.app.entita.Docente;
+import it.unibook.app.entita.Prenotazione;
+import java.io.Serializable;
+import java.util.Map;
+
 /**
  *
- * @author chicc
+ * @author acer
  */
-public class Archivio {
+public class Archivio  implements Serializable{
     
+    private int ultimoID;
+    private int ultimoSerie;
+    
+    private Map<String, Docente> docenti;
+    private Map<String, Aula> aule;
+    private Map<Integer, Prenotazione> prenotazioni;
+    
+    public Archivio(int ultimoID, int ultimoSerie){}
+    
+    public String nuovoIDPrenotazione(){}
+    
+    public String nuovoIDSerie(){}
 }
