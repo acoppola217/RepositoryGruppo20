@@ -5,9 +5,19 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.entita.Prenotazione;
+import it.unibook.app.entita.TipoAttivita;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -15,6 +25,41 @@ import javafx.fxml.Initializable;
  * @author chicc
  */
 public class GestionePrenotazioniController implements Initializable {
+    
+    @FXML
+    private TableColumn<Prenotazione, String> IdColumn;
+    @FXML
+    private TableView<Prenotazione> prenotazioniTable;
+    @FXML
+    private TableColumn<Prenotazione, String> aulaColumn;
+    @FXML
+    private TableColumn<Prenotazione, String> docenteColumn;
+    @FXML
+    private TableColumn<Prenotazione, TipoAttivita> attivitaColumn;
+    @FXML
+    private TableColumn<Prenotazione, String> nomeAttivitaColumn;
+    @FXML
+    private TableColumn<Prenotazione, LocalDate> dataInizioColumn;
+    @FXML
+    private TableColumn<Prenotazione, LocalDateTime> oraInizioColumn;
+    @FXML
+    private TableColumn<Prenotazione, LocalDate> dataFineColumn;
+    @FXML
+    private TableColumn<Prenotazione, LocalDateTime> oraFineColumn;
+    @FXML
+    private Button aggiungiButton;
+    @FXML
+    private Button indietroButton;
+    @FXML
+    private Button modificaButton;
+    @FXML
+    private Button eliminaButton;
+    @FXML
+    private TextField aulaField;
+    @FXML
+    private TextField docenteField;
+    @FXML
+    private Button ricercaButton;
 
     /**
      * Initializes the controller class.
@@ -23,5 +68,25 @@ public class GestionePrenotazioniController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void aggiungiPrenotazione(ActionEvent event) {
+    }
+
+    @FXML
+    private void daGestionePrenotazioniAHomepage(ActionEvent event) {
+    }
+
+    @FXML
+    private void modificaPrenotazione(ActionEvent event) {
+    }
+
+    @FXML
+    private void eliminaPrenotazione(ActionEvent event) {
+    }
+
+    @FXML
+    private void ricercaPrenotazioni(ActionEvent event) {
+    }
     
 }

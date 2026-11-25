@@ -10,5 +10,19 @@ package it.unibook.app.entita;
  * @author chicc
  */
 public enum TipoAttivita {
-    
+    LEZIONE("Lezione"),
+    ESAME("Esame"),
+    SEMINARIO("Seminario"),
+    ALTRO("Altro");
+
+    private final String etichetta;
+
+    TipoAttivita(String etichetta) {
+        this.etichetta = etichetta;
+    }
+
+    @Override
+    public String toString() {
+        return etichetta;
+    }
 }
