@@ -19,12 +19,13 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
   private Docente docente;
   private TipoAttivita tipo;
   private String nome;
-  private LocalDate data;
+  private LocalDate dataInizio;
+  private LocalDate dataFine;
   private LocalDateTime oraInizio;
   private LocalDateTime oraFine;
   
   
-  public Prenotazione(String id, String idSerie, Aula aula, Docente docente, TipoAttivita tipo, String nome, LocalDate data, LocalDateTime oraInizio, LocalDateTime oraFine){}
+  public Prenotazione(String id, String idSerie, Aula aula, Docente docente, TipoAttivita tipo, String nome, LocalDate dataInizio,LocalDate dataFine, LocalDateTime oraInizio, LocalDateTime oraFine){}
   
   public String getId(){}
   
@@ -38,7 +39,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
   
   public String getNome(){}
   
-  public LocalDate getData(){}
+  public LocalDate getDataInizio(){}
+  
+  public LocalDate getDataFine(){}
   
   public LocalDateTime getOraInizio(){}
   
@@ -52,7 +55,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
   
   public void setNome(String nome){}
   
-  public void setData(LocalDate data){}
+  public void setDataInizio(LocalDate dataInizio){}
+  
+  public void setDataFine(LocalDate dataFine)(){}
   
   public void setOraInizio(LocalDateTime oraInizio){}
   
