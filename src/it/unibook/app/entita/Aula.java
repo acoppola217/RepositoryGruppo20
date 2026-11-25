@@ -5,10 +5,42 @@
  */
 package it.unibook.app.entita;
 
-/**
- *
- * @author chicc
- */
-public class Aula {
+import java.io.Serializable;
+
+public class Aula implements Serializable {
     
+    private final String id;
+    private String nome;
+    private String edificio;
+    private int piano;
+    private int capienza;
+
+    public Aula(String id, String nome, String edificio, int piano, int capienza){}
+
+    public String getId(){}
+
+    public String getNome(){}
+
+    public String getEdificio(){}
+
+    public int getPiano(){}
+
+    public int getCapienza(){}
+
+    public void setNome(String nome){}
+
+    public void setEdificio(String edificio){}
+
+    public void setPiano(int piano){}
+
+    public void setCapienza(int capienza){}
+
+    @Override
+    public boolean equals(Object obj){}
+
+    @Override
+    public int hashCode(){}
+
+    @Override
+    public String toString(){}
 }

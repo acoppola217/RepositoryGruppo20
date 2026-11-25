@@ -4,11 +4,36 @@
  * and open the template in the editor.
  */
 package it.unibook.app.entita;
+import java.io.Serializable;
 
 /**
  *
- * @author chicc
+ * @author acer
  */
-public class Docente {
+public class Docente implements Serializable, Comparable<Docente>{
+    private final String email;
+    private String  nome;
+    private String cognome;
+    
+    public Docente(String email, String nome, String cognome){}
+    
+    public String getEmail(){}
+    
+    public String getNome(){}
+    
+    public String getCognome(){}
+    
+    public void setNome(String nome){}
+    
+    public void setCognome(String cognome){}
+    
+    @Override
+    public boolean equals(Object obj){}
+    
+    @Override
+    public int hashCode(){}
+    
+    @Override
+    public int compareTo(Docente d){}
     
 }
