@@ -7,8 +7,15 @@ package it.unibook.app.entita;
 
 /**
  *
- * @author chicc
+ * @author acer
  */
 public class Credenziali {
+    private final String nomeUtente;
+    private final String password;
     
+    public Credenziali(String nomeUtente, String password){}
+    
+    public String getNomeUtente(){}
+    
+    public String getPassword(){}
 }
