@@ -7,7 +7,11 @@ package it.unibook.app.interfacciaUtente.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -16,6 +20,17 @@ import javafx.fxml.Initializable;
  */
 public class InserisciDocenteController implements Initializable {
 
+    @FXML
+    private Button annullaButton;
+    @FXML
+    private Button invioButton;
+    @FXML
+    private TextField nomeField;
+    @FXML
+    private TextField cognomeField;
+    @FXML
+    private TextField emailField;
+
     /**
      * Initializes the controller class.
      */
@@ -23,5 +38,13 @@ public class InserisciDocenteController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void annullaInserimento(ActionEvent event) {
+    }
+
+    @FXML
+    private void inviaInserimentoDocente(ActionEvent event) {
+    }
     
 }

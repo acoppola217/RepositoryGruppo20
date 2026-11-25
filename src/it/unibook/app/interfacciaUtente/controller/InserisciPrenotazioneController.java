@@ -5,9 +5,16 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.entita.TipoAttivita;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -16,6 +23,27 @@ import javafx.fxml.Initializable;
  */
 public class InserisciPrenotazioneController implements Initializable {
 
+    @FXML
+    private TextField aulaField;
+    @FXML
+    private TextField docenteField;
+    @FXML
+    private ChoiceBox<TipoAttivita> tipoAttività;
+    @FXML
+    private TextField attivitaField;
+    @FXML
+    private Button invioButton;
+    @FXML
+    private Button annullaButton;
+    @FXML
+    private DatePicker dataInizio;
+    @FXML
+    private TextField oraInizio;
+    @FXML
+    private DatePicker dataFine;
+    @FXML
+    private TextField oraFine;
+
     /**
      * Initializes the controller class.
      */
@@ -23,5 +51,13 @@ public class InserisciPrenotazioneController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void inviaInserimentoPrenotazione(ActionEvent event) {
+    }
+
+    @FXML
+    private void annullaInserimento(ActionEvent event) {
+    }
     
 }

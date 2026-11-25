@@ -7,7 +7,11 @@ package it.unibook.app.interfacciaUtente.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -16,6 +20,21 @@ import javafx.fxml.Initializable;
  */
 public class InserisciAulaController implements Initializable {
 
+    @FXML
+    private TextField codiceField;
+    @FXML
+    private TextField nomeField;
+    @FXML
+    private TextField pianoField;
+    @FXML
+    private TextField edificioField;
+    @FXML
+    private TextField capienzaField;
+    @FXML
+    private Button invioButton;
+    @FXML
+    private Button annullaButton;
+
     /**
      * Initializes the controller class.
      */
@@ -23,5 +42,13 @@ public class InserisciAulaController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void inviaInserimentoAula(ActionEvent event) {
+    }
+
+    @FXML
+    private void annullaInserimento(ActionEvent event) {
+    }
     
 }

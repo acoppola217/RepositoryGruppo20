@@ -5,9 +5,16 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.entita.Aula;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -16,6 +23,35 @@ import javafx.fxml.Initializable;
  */
 public class GestioneAuleController implements Initializable {
 
+    @FXML
+    private TableView<Aula> auleeTable;
+    @FXML
+    private TableColumn<Aula, String> codiceColumn;
+    @FXML
+    private TableColumn<Aula, String> nomeColumn;
+    @FXML
+    private TableColumn<Aula, Integer> pianoColumn;
+    @FXML
+    private TableColumn<Aula, String> edificioColumn;
+    @FXML
+    private TableColumn<Aula, Integer> capienzaColumn;
+    @FXML
+    private Button indietroButton;
+    @FXML
+    private Button aggiungiButton;
+    @FXML
+    private Button modificaButton;
+    @FXML
+    private Button eliminaButton;
+    @FXML
+    private TextField nomeField;
+    @FXML
+    private TextField codiceField;
+    @FXML
+    private TextField capienzaField;
+    @FXML
+    private Button ricercaButton;
+
     /**
      * Initializes the controller class.
      */
@@ -23,5 +59,25 @@ public class GestioneAuleController implements Initializable {
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
+
+    @FXML
+    private void daGestioneAuleeAHomepage(ActionEvent event) {
+    }
+
+    @FXML
+    private void aggiungiAula(ActionEvent event) {
+    }
+
+    @FXML
+    private void modificaAula(ActionEvent event) {
+    }
+
+    @FXML
+    private void eliminaAula(ActionEvent event) {
+    }
+
+    @FXML
+    private void ricercaAulee(ActionEvent event) {
+    }
     
 }

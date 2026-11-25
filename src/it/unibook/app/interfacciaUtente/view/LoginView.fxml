@@ -1,14 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="200" prefWidth="320" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller">
-    <children>
-        <Button layoutX="126" layoutY="90" text="Click Me!" onAction="#handleButtonAction" fx:id="button" />
-        <Label layoutX="126" layoutY="120" minHeight="16" minWidth="69" fx:id="label" />
-    </children>
-</AnchorPane>
+<SplitPane dividerPositions="0.48997326203208547" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.view.LoginViewController">
+  <items>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="398.0" prefWidth="438.0">
+         <children>
+            <Label alignment="CENTER" layoutX="81.0" layoutY="174.0" prefHeight="55.0" prefWidth="226.0" text="UniBook">
+               <font>
+                  <Font size="48.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="27.0" layoutY="244.0" prefHeight="44.0" prefWidth="330.0" text="Sistema di gestione per prenotazioni, aulee e docenti" textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font size="15.0" />
+               </font></Label>
+         </children></AnchorPane>
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+         <children>
+            <Label layoutX="110.0" layoutY="43.0" text="Bentornato!">
+               <font>
+                  <Font size="35.0" />
+               </font>
+            </Label>
+            <VBox layoutX="67.0" layoutY="121.0" prefHeight="302.0" prefWidth="270.0">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" text="Accedi" textAlignment="CENTER">
+                     <font>
+                        <Font size="21.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="100.0" right="67.0" top="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label text="Nome utente">
+                     <VBox.margin>
+                        <Insets left="5.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="nomeUtenteField" prefHeight="26.0" prefWidth="142.0">
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" top="5.0" />
+                     </VBox.margin>
+                  </TextField>
+                  <Label text="Password">
+                     <VBox.margin>
+                        <Insets left="5.0" top="15.0" />
+                     </VBox.margin>
+                  </Label>
+                  <PasswordField fx:id="passwordField">
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" top="5.0" />
+                     </VBox.margin>
+                  </PasswordField>
+                  <Button fx:id="invioCredenzialiButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#invioCredenziali" prefHeight="32.0" prefWidth="50.0" text="Invio">
+                     <VBox.margin>
+                        <Insets left="220.0" top="40.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
+         </children></AnchorPane>
+  </items>
+</SplitPane>
