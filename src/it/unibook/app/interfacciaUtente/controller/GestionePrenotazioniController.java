@@ -39,11 +39,7 @@ public class GestionePrenotazioniController implements Initializable {
     @FXML
     private TableColumn<Prenotazione, String> nomeAttivitaColumn;
     @FXML
-    private TableColumn<Prenotazione, LocalDate> dataInizioColumn;
-    @FXML
     private TableColumn<Prenotazione, LocalDateTime> oraInizioColumn;
-    @FXML
-    private TableColumn<Prenotazione, LocalDate> dataFineColumn;
     @FXML
     private TableColumn<Prenotazione, LocalDateTime> oraFineColumn;
     @FXML
@@ -60,6 +56,8 @@ public class GestionePrenotazioniController implements Initializable {
     private TextField docenteField;
     @FXML
     private Button ricercaButton;
+    @FXML
+    private TableColumn<Prenotazione, LocalDate> dataColumn;
 
     /**
      * Initializes the controller class.

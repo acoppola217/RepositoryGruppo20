@@ -26,9 +26,8 @@
             <TableColumn fx:id="docenteColumn" prefWidth="130.39996337890625" text="Docente responsabile" />
             <TableColumn fx:id="attivitaColumn" prefWidth="98.39994812011719" text="Tipo di attività" />
             <TableColumn fx:id="nomeAttivitaColumn" prefWidth="154.40005493164062" text="Denominazione attività" />
-            <TableColumn fx:id="dataInizioColumn" prefWidth="81.60000610351562" text="Data inizio" />
+            <TableColumn fx:id="dataColumn" prefWidth="81.60000610351562" text="Data" />
             <TableColumn fx:id="oraInizioColumn" prefWidth="81.5999755859375" text="Ora inizio" />
-            <TableColumn fx:id="dataFineColumn" prefWidth="72.800048828125" text="Data fine" />
             <TableColumn fx:id="oraFineColumn" prefWidth="68.7998046875" text="Ora fine" />
          </columns>
          <columnResizePolicy>
