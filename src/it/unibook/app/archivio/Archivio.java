@@ -10,6 +10,7 @@ import it.unibook.app.entita.Docente;
 import it.unibook.app.entita.Prenotazione;
 import java.io.Serializable;
 import java.util.Map;
+import java.util.TreeMap;
 
 /**
  *
@@ -21,7 +22,7 @@ public class Archivio  implements Serializable{
     private int ultimoSerie;
     
     private Map<String, Docente> docenti;
-    private Map<String, Aula> aule;
+    private TreeMap<String, Aula> aule;
     private Map<Integer, Prenotazione> prenotazioni;
     
     public Archivio(int ultimoID, int ultimoSerie){}
