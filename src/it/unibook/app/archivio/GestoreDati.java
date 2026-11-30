@@ -5,6 +5,8 @@
  */
 package it.unibook.app.archivio;
 
+import it.unibook.app.eccezioni.ArchivioException;
+import it.unibook.app.eccezioni.CredenzialiFileException;
 import it.unibook.app.entita.Credenziali;
 import java.io.File;
 import java.io.IOException;
@@ -21,9 +23,9 @@ public class GestoreDati {
     
     public Archivio getArchivio(){}
     
-    public Archivio caricaArchivio(File file){}
+    public Archivio caricaArchivio(File file) throws ArchivioException{}
     
-    public void salvaArchivio(Archivio archivio){}
+    public void salvaArchivio(Archivio archivio) throws ArchivioException{}
 
-    public Credenziali leggiCredenziali(){}
+    public Credenziali leggiCredenziali() throws CredenzialiFileException{}
 }
