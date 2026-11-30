@@ -14,6 +14,7 @@ public class Docente implements Serializable, Comparable<Docente>{
     private final String email;
     private String  nome;
     private String cognome;
+    private boolean eliminato;
     
     public Docente(String email, String nome, String cognome){}
     

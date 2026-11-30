@@ -14,6 +14,7 @@ public class Aula implements Serializable {
     private String edificio;
     private int piano;
     private int capienza;
+    private boolean eliminato;
 
     public Aula(String id, String nome, String edificio, int piano, int capienza){}
 
