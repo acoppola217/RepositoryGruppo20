@@ -64,11 +64,17 @@ public class GestorePrenotazione {
 
     }
 
-    public List<Prenotazione> ricercaPrenotazione(String testo) {
-
+    public List<Prenotazione> ricercaPerAula(String codiceAula){
+     
         //da implementare
-
+        
     }
+
+public List<Prenotazione> ricercaPerDocente(String emailDocente){
+    
+    //da implementare
+    
+}
 
 
     public List<Prenotazione> getPrenotazioniTotali() {
@@ -104,6 +110,9 @@ public class GestorePrenotazione {
 
         //da implementare
 
+    }
+    private void validaDati(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException{
+        //da implementare
     }
 
 }
