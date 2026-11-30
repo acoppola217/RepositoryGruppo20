@@ -27,7 +27,7 @@ public class GestoreAutenticazione {
         
     }
     
-    public void autentica(String nomeUtente, String password) throws AutenticazioneException, MaxTentativiSuperatiException {
+    public void autentica(String email, String password) throws AutenticazioneException, MaxTentativiSuperatiException {
         
         //da implementare
         

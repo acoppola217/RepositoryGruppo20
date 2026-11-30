@@ -11,6 +11,7 @@ import it.unibook.app.entita.Prenotazione;
 import it.unibook.app.eccezioni.*;
     
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 import java.util.List;
@@ -30,19 +31,19 @@ public class GestoreAula {
 
     }
 
-    public void inserisciAula(String codice, String nome, String edificio, int Piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
+    public void inserisciAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void modificaAula(String codice, String nome, String edificio, int Piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
+    public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void eliminaAula(String codice) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
+    public void eliminaAula(String codice, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
         //da implementare
 
@@ -54,7 +55,7 @@ public class GestoreAula {
 
     }
 
-    public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienza)  throws DatiNonValidiException {
+    public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine)  throws DatiNonValidiException {
 
         //da implementare
 
@@ -64,6 +65,12 @@ public class GestoreAula {
 
         //da implementare
 
+    }
+    
+    public List<Aula> getAuleLibereGiornata(LocalDate data){
+        
+        //da implementare 
+        
     }
 
 }

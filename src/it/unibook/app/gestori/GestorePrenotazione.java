@@ -34,15 +34,21 @@ public class GestorePrenotazione {
 
     }
 
-    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate dataInizio, LocalDate dataFine, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
+    public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalDate dataTermineSerie, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
 
         //da implementare
 
     }
 
-    public void modificaPrenotazione(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
+    public void modificaPrenotazione(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException,SovrapposizionePrenotazioneException, ArchivioException {
     
         //da implementare
+
+    }
+    
+    public void modificaSerieFutura(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException, ArchivioException {
+
+    //da implementare
 
     }
 
@@ -83,10 +89,15 @@ public class GestorePrenotazione {
 
     }
     
-    private void verificaConflitto(Prenotazione p) throws SovrapposizionePrenotazioneException {
+    private void verificaConflitti(Prenotazione p) throws SovrapposizionePrenotazioneException {
 
         //da implementare
 
+    }
+    
+    private void verificaConflittiSerie(List<Prenotazione> occorrenze) throws SovrapposizionePrenotazioneException {
+    
+        //da implementare
     }
     
     private List<Prenotazione> selezionaFuture(Prenotazione p, LocalDateTime adesso) {
