@@ -25,36 +25,27 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
   private LocalDateTime oraFine;
   
   
-  public Prenotazione(String id, String idSerie, Aula aula, Docente docente, TipoAttivita tipo, String nome, LocalDate dataInizio, LocalDateTime oraInizio, LocalDate dataFine, LocalDateTime oraFine){
-      this.id=id;
-      this.idSerie=idSerie;
-      this.aula=aula;
-      this.docente=docente;
-      this.tipo=tipo;
-      this.nome=nome;
-      this.dataInizio=dataInizio;
-      this.oraInizio=oraInizio;
-      this.dataFine=dataFine;
-      this.oraFine=oraFine;
-  }
+  public Prenotazione(String id, String idSerie, Aula aula, Docente docente, TipoAttivita tipo, String nome, LocalDate dataInizio, LocalDateTime oraInizio, LocalDate dataFine, LocalDateTime oraFine){}
   
-  public String getId(){ return null; }
+  public String getId(){}
   
-  public String getIdSerie(){ return null; }
+  public String getIdSerie(){}
   
-  public Aula getAula(){ return null; }
+  public Aula getAula(){}
   
-  public Docente getDocente(){ return null; }
+  public Docente getDocente(){}
   
-  public TipoAttivita getTipo(){ return null; }
+  public TipoAttivita getTipo(){}
   
-  public String getNome(){ return null; }
+  public String getNome(){}
   
-  public LocalDate getData(){ return null; }
+  public LocalDate getDataInizio(){}
   
-  public LocalDateTime getOraInizio(){ return null; }
+  public LocalDate getDataFine(){}
   
-  public LocalDateTime getOraFine(){ return null; }
+  public LocalDateTime getOraInizio(){}
+  
+  public LocalDateTime getOraFine(){}
   
   public void setAula(Aula aula){}
   
@@ -64,33 +55,35 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
   
   public void setNome(String nome){}
   
-  public void setData(LocalDate data){}
+  public void setDataInizio(LocalDate dataInizio){}
+  
+  public void setDataFine(LocalDate dataFine){}
   
   public void setOraInizio(LocalDateTime oraInizio){}
   
   public void setOraFine(LocalDateTime oraFine){}
   
   @Override
-  public boolean equals(Object obj){ return false; }
+  public boolean equals(Object obj){}
    
    @Override
-   public int hashCode(){ return 0; }
+   public int hashCode(){}
    
    @Override
-   public String toString(){ return null; }
+   public String toString(){}
    
    @Override
-   public int compareTo(Prenotazione p){ return 0; } 
+   public int compareTo(Prenotazione p){} 
    
-   public boolean appartieneSerie(Prenotazione altra){ return false; }
+   public boolean appartieneSerie(Prenotazione altra){}
    
    public void staccaDallaSerie(){}
    
-   public boolean siSovrappone(Prenotazione altra){ return false; }
+   public boolean siSovrappone(Prenotazione altra){
    
-   public boolean isIniziata(LocalDateTime adesso){ return false; }
+   public boolean isIniziata(LocalDateTime adesso){}
    
-   public boolean isConclusa(LocalDateTime adesso){ return false; }
+   public boolean isConclusa(LocalDateTime adesso){}
    
 
 }
