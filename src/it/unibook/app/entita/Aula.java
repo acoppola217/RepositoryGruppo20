@@ -27,6 +27,8 @@ public class Aula implements Serializable {
     public int getPiano(){}
 
     public int getCapienza(){}
+    
+    public boolean isEliminato(){}
 
     public void setNome(String nome){}
 
@@ -35,6 +37,8 @@ public class Aula implements Serializable {
     public void setPiano(int piano){}
 
     public void setCapienza(int capienza){}
+    
+    public void setEliminato(boolean eliminato){}
 
     @Override
     public boolean equals(Object obj){}
