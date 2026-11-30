@@ -12,6 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
@@ -43,6 +44,8 @@ public class InserisciPrenotazioneController implements Initializable {
     private DatePicker dataFine;
     @FXML
     private TextField oraFine;
+    @FXML
+    private CheckBox checkSerie;
 
     /**
      * Initializes the controller class.
@@ -58,6 +61,10 @@ public class InserisciPrenotazioneController implements Initializable {
 
     @FXML
     private void annullaInserimento(ActionEvent event) {
+    }
+
+    @FXML
+    private void creaSerieRicorrente(ActionEvent event) {
     }
     
 }
