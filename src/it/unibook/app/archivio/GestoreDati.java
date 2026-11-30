@@ -25,5 +25,5 @@ public class GestoreDati {
     
     public void salvaArchivio(Archivio archivio){}
 
-    public Credenziali leggiCredenziali() throws IOException{}
+    public Credenziali leggiCredenziali(){}
 }

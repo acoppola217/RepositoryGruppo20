@@ -25,9 +25,15 @@ public class Archivio  implements Serializable{
     private TreeMap<String, Aula> aule;
     private Map<Integer, Prenotazione> prenotazioni;
     
-    public Archivio(int ultimoID, int ultimoSerie){}
+    public Archivio(){}
     
-    public String nuovoIDPrenotazione(){}
+    public Map<String, Docente> getDocenti(){}
     
-    public String nuovoIDSerie(){}
+    public TreeMap<String, Aula> getAule(){}
+    
+    public Map<Integer, Prenotazione> getPrenotazioni(){}
+    
+    public int nuovoIDPrenotazione(){}
+    
+    public int nuovoIDSerie(){}
 }

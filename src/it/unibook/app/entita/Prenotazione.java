@@ -7,29 +7,30 @@ package it.unibook.app.entita;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.io.Serializable;
+import java.time.LocalTime;
 
 /**
  *
  * @author acer
  */
 public class Prenotazione implements Serializable, Comparable<Prenotazione> {
-  private final String id;
-  private String idSerie;
+  private final int id;
+  private int idSerie;
   private Aula aula;
   private Docente docente;
   private TipoAttivita tipo;
   private String nome;
-  private LocalDate dataInizio;
-  private LocalDate dataFine;
-  private LocalDateTime oraInizio;
-  private LocalDateTime oraFine;
+  private LocalDate data;
+  private LocalDate dataTermineSerie;
+  private LocalTime oraInizio;
+  private LocalTime oraFine;
   
   
-  public Prenotazione(String id, String idSerie, Aula aula, Docente docente, TipoAttivita tipo, String nome, LocalDate dataInizio, LocalDateTime oraInizio, LocalDate dataFine, LocalDateTime oraFine){}
+  public Prenotazione(int id, int idSerie, Aula aula, Docente docente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDate dataTermineSerie){}
   
-  public String getId(){}
+  public int getId(){}
   
-  public String getIdSerie(){}
+  public int getIdSerie(){}
   
   public Aula getAula(){}
   
@@ -39,13 +40,13 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
   
   public String getNome(){}
   
-  public LocalDate getDataInizio(){}
+  public LocalDate getData(){}
   
-  public LocalDate getDataFine(){}
+  public LocalDate getDataTermineSerie(){}
   
-  public LocalDateTime getOraInizio(){}
+  public LocalTime getOraInizio(){}
   
-  public LocalDateTime getOraFine(){}
+  public LocalTime getOraFine(){}
   
   public void setAula(Aula aula){}
   
@@ -55,13 +56,11 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
   
   public void setNome(String nome){}
   
-  public void setDataInizio(LocalDate dataInizio){}
+  public void setData(LocalDate data){}
   
-  public void setDataFine(LocalDate dataFine){}
+  public void setOraInizio(LocalTime oraInizio){}
   
-  public void setOraInizio(LocalDateTime oraInizio){}
-  
-  public void setOraFine(LocalDateTime oraFine){}
+  public void setOraFine(LocalTime oraFine){}
   
   @Override
   public boolean equals(Object obj){}
@@ -79,11 +78,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
    
    public void staccaDallaSerie(){}
    
-   public boolean siSovrappone(Prenotazione altra){
+   public boolean siSovrappone(Prenotazione altra){}
    
    public boolean isIniziata(LocalDateTime adesso){}
    
    public boolean isConclusa(LocalDateTime adesso){}
-   
-
 }

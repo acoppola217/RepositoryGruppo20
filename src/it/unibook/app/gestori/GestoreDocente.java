@@ -9,6 +9,7 @@ import it.unibook.app.archivio.GestoreDati;
 import it.unibook.app.entita.Docente;
 import it.unibook.app.entita.Prenotazione;
 import it.unibook.app.eccezioni.*;
+import java.time.LocalDateTime;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -39,7 +40,7 @@ public class GestoreDocente {
 
     }
 
-    public void eliminaDocente(String codice) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
+    public void eliminaDocente(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
         //da implementare
 
