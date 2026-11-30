@@ -24,9 +24,13 @@ public class Docente implements Serializable, Comparable<Docente>{
     
     public String getCognome(){}
     
+    public boolean isEliminato(){}
+    
     public void setNome(String nome){}
     
     public void setCognome(String cognome){}
+    
+    public void setEliminato(boolean eliminato){}
     
     @Override
     public boolean equals(Object obj){}
@@ -36,5 +40,8 @@ public class Docente implements Serializable, Comparable<Docente>{
     
     @Override
     public int compareTo(Docente d){}
+    
+    @Override
+    public String toString(){}
     
 }
