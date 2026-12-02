@@ -1,8 +1,13 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file GestoreDati.java
+ *
+ * @brief Classe che gestisce la lettura e la scrittura dei dati su file.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
+
 package it.unibook.app.archivio;
 
 import it.unibook.app.eccezioni.ArchivioException;
@@ -11,22 +16,85 @@ import it.unibook.app.entita.Credenziali;
 import java.io.File;
 
 /**
+ * @brief Gestisce la persistenza dei dati dell'applicazione.
  *
- * @author acer
+ * Carica l'Archivio dal file di archivio all'avvio e lo salva sullo stesso file
+ * dopo ogni operazione che lo modifica. 
+ * Legge inoltre le credenziali dell'operatore
+ * dal file di configurazione predisposto dal personale tecnico.
+ *
+ * @invariant fileDati e fileCredenziali non sono null.
+ * @invariant Dopo un caricamento riuscito, archivio non è null.
  */
 public class GestoreDati {
     
-    private File fileDati;
-    private File fileCredenziali;
-    private Archivio archivio;
+    private File fileDati;       ///< File in cui viene salvato l'archivio.
+    private File fileCredenziali;        ///< File con l'e-mail e la password dell'operatore.
+    private Archivio archivio;           ///< Archivio con i dati in memoria; null finché non viene caricato.
     
+    
+    /**
+     * @brief Crea un gestore dei dati associato ai file indicati.
+     *
+     * Il costruttore non legge i file: l'archivio va caricato con caricaArchivio().
+     *
+     * @param[in] fileDati Il file dell'archivio.
+     * @param[in] fileCredenziali Il file delle credenziali.
+     *
+     * @pre fileDati e fileCredenziali non sono null.
+     * @post L'archivio non è ancora caricato.
+     */
     public GestoreDati(File fileDati, File fileCredenziali){}
     
+    /**
+     * @brief Fornisce l'accesso ai dati caricati in memoria.
+     *
+     * Non viene creata una copia: chi modifica l'archivio ottenuto
+     * modifica direttamente i dati gestiti da questa classe.
+     * Le modifiche vengono scritte sul file solo dopo una chiamata a salvaArchivio().
+     *
+     * @pre caricaArchivio() è stato eseguito con successo.
+     * @return L'archivio in memoria.
+     */
     public Archivio getArchivio(){}
     
+    /**
+     * @brief Carica l'archivio dal file dei dati.
+     *
+     * Va chiamato una sola volta, all'avvio dell'applicazione.
+     *
+     * @post Se il file esiste ed è leggibile, l'archivio contiene i dati letti dal file.
+     * @post Se il file non esiste, viene creato un archivio vuoto e salvato su un nuovo file.
+     * @post Se il file esiste ma non è leggibile, viene segnalato un errore e il file non viene sovrascritto.
+     */
     public void caricaArchivio() throws ArchivioException{}
     
+    /**
+     * @brief Salva l'archivio sul file dei dati.
+     *
+     * Va chiamato dai gestori dopo ogni operazione che modifica l'archivio.
+     *
+     * @pre caricaArchivio() è stato eseguito con successo.
+     * @post Se il salvataggio riesce, il file contiene lo stato attuale dell'archivio.
+     * @post Se il salvataggio non viene completato, viene segnalato un errore e il file
+     *       conserva l'ultimo stato salvato correttamente.
+     *
+     * @see GestorePrenotazione, GestoreDocente, GestoreAula
+     */
     public void salvaArchivio() throws ArchivioException{}
-
+    
+    /**
+     * @brief Legge le credenziali dell'operatore dal file di configurazione.
+     *
+     * Il file viene predisposto dal personale tecnico; l'applicazione lo legge soltanto
+     * e non lo modifica mai.
+     * Nel file ogni dato è scritto su una riga nella forma chiave=valore,
+     * ad esempio email=operatore@unisa.it e password=...
+     *
+     * @return Le credenziali (e-mail e password) lette dal file.
+     * @post Se il file non esiste o non è leggibile, viene segnalato un errore.
+     *
+     * @see GestoreAutenticazione
+     */
     public Credenziali leggiCredenziali() throws CredenzialiFileException{}
 }

@@ -1,28 +1,32 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file CredenzialiFileException.java
+ *
+ * @brief Eccezione per gli errori di lettura del file delle credenziali.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che il file con le credenziali dell'operatore non esiste o non è leggibile.
  *
- * @author chicc
+ * Quando viene lanciata, l'applicazione mostra un messaggio che invita
+ * a contattare il personale tecnico e poi viene chiusa.
  */
 public class CredenzialiFileException extends UniBookException{
 
     /**
-     * Creates a new instance of <code>CredenzialiFileException</code> without
-     * detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public CredenzialiFileException() {
     }
-
+    
     /**
-     * Constructs an instance of <code>CredenzialiFileException</code> with the
-     * specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public CredenzialiFileException(String msg) {
         super(msg);

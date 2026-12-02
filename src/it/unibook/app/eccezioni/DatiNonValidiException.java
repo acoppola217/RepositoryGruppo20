@@ -1,28 +1,34 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file DatiNonValidiException.java
+ *
+ * @brief Eccezione per dati inseriti non validi.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che uno dei dati inseriti dall'operatore non rispetta le regole previste.
  *
- * @author chicc
+ * Ad esempio un campo obbligatorio vuoto, un'e-mail con formato non valido,
+ * una capienza non positiva, un orario di fine non successivo a quello di inizio
+ * o una prenotazione nel passato.
+ * Il messaggio indica quale campo non è valido.
  */
 public class DatiNonValidiException extends UniBookException{
 
     /**
-     * Creates a new instance of <code>DatiNonValidiException</code> without
-     * detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public DatiNonValidiException() {
     }
-
+    
     /**
-     * Constructs an instance of <code>DatiNonValidiException</code> with the
-     * specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public DatiNonValidiException(String msg) {
         super(msg);
