@@ -97,14 +97,14 @@
          <children>
             <HBox prefHeight="26.0" prefWidth="366.0" spacing="42.0">
                <children>
-                  <Label text="Data di inizio">
+                  <Label text="Data">
                      <HBox.margin>
                         <Insets left="5.0" />
                      </HBox.margin>
                   </Label>
-                  <DatePicker fx:id="dataInizio" prefHeight="26.0" prefWidth="136.0">
+                  <DatePicker fx:id="data" prefHeight="26.0" prefWidth="136.0">
                      <HBox.margin>
-                        <Insets left="39.0" />
+                        <Insets left="83.0" />
                      </HBox.margin>
                   </DatePicker>
                </children>

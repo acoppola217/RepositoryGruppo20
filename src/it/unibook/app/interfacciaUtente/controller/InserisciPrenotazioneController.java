@@ -37,8 +37,6 @@ public class InserisciPrenotazioneController implements Initializable {
     @FXML
     private Button annullaButton;
     @FXML
-    private DatePicker dataInizio;
-    @FXML
     private TextField oraInizio;
     @FXML
     private DatePicker dataFine;
@@ -46,6 +44,8 @@ public class InserisciPrenotazioneController implements Initializable {
     private TextField oraFine;
     @FXML
     private CheckBox checkSerie;
+    @FXML
+    private DatePicker data;
 
     /**
      * Initializes the controller class.
