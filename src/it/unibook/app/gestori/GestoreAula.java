@@ -28,11 +28,14 @@ import java.util.List;
  */
 public class GestoreAula {
 
-    private GestoreDati gestoreDati;
+    private GestoreDati gestoreDati;  /// Gestore usato per accedere all'archivio.
 
     /**
      * @brief Crea il gestore delle aule.
+     *
      * @param[in] gestoreDati Gestore utilizzato per accedere all'archivio.
+     *
+     * @pre gestoreDati non è null.
      */
     public GestoreAula(GestoreDati gestoreDati) {
 
@@ -47,9 +50,10 @@ public class GestoreAula {
      * @param[in] nome Nome dell'aula.
      * @param[in] edificio Edificio in cui si trova.
      * @param[in] piano Piano in cui si trova.
-     * @param[in] capienza Numero di posti disponibili, maggiore di 0.
+     * @param[in] capienza Numero di posti disponibili.
      *
-     * @pre Tutti i dati inseriti sono presenti e validi.
+     * @pre codice, nome ed edificio non sono null né vuoti.
+     * @pre capienza > 0.
      * @pre Non deve esistere già un'aula con lo stesso codice.
      * @post La nuova aula viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
@@ -62,16 +66,18 @@ public class GestoreAula {
 
     /**
      * @brief Modifica i dati di un'aula già presente nell'archivio.
+     *
      * Il codice dell'aula non può essere modificato.
      *
      * @param[in] codice Codice dell'aula da modificare.
      * @param[in] nome Nuovo nome dell'aula.
      * @param[in] edificio Nuovo edificio.
      * @param[in] piano Nuovo piano.
-     * @param[in] capienza Nuovo numero di posti, maggiore di 0.
+     * @param[in] capienza Nuovo numero di posti.
      *
-     * @pre Tutti i nuovi dati sono presenti e validi.
-     * @pre Deve esistere un'aula con il codice specificato.
+     * @pre codice identifica un'aula presente e non eliminata.
+     * @pre nome ed edificio non sono null né vuoti.
+     * @pre capienza > 0.
      * @post I dati dell'aula vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
      */
@@ -83,14 +89,19 @@ public class GestoreAula {
 
     /**
      * @brief Elimina un'aula dall'archivio.
-     * L'eliminazione è possibile solo se l'aula non ha prenotazioni che devono ancora concludersi.
+     *
+     * L'eliminazione è logica: l'aula rimane nell'archivio per conservare
+     * lo storico delle prenotazioni concluse, ma non può più essere prenotata.
+     * L'operazione è possibile solo se non ci sono prenotazioni
+     * che devono ancora concludersi.
      *
      * @param[in] codice Codice dell'aula da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
      *
-     * @pre Deve esistere un'aula con il codice specificato.
+     * @pre Deve esistere un'aula non eliminata con il codice specificato.
      * @pre L'aula non deve avere prenotazioni non ancora concluse.
-     * @post L'aula viene rimossa dall'archivio.
+     * @post L'aula viene segnata come eliminata.
+     * @post L'aula rimane nell'archivio per conservare lo storico.
      * @post Le modifiche vengono salvate su file.
      */
     public void eliminaAula(String codice, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
@@ -101,6 +112,7 @@ public class GestoreAula {
 
     /**
      * @brief Cerca le aule in base al codice, al nome o all'edificio.
+     *
      * La ricerca viene effettuata anche senza distinguere tra lettere maiuscole e minuscole.
      *
      * @param[in] testo Testo da cercare.
@@ -114,13 +126,15 @@ public class GestoreAula {
 
     /**
      * @brief Cerca le aule disponibili in una determinata fascia oraria.
+     *
      * Un'aula è disponibile se non ha prenotazioni che si sovrappongono alla fascia richiesta. 
-     * L'intervallo considerato è [oraInizio, oraFine): l'ora finale non viene inclusa.
+     * Le aule eliminate non possono essere prenotate.
      *
      * @param[in] data Giorno in cui cercare le aule.
      * @param[in] oraInizio Ora di inizio della fascia.
      * @param[in] oraFine Ora di fine della fascia.
      *
+     * @pre data, oraInizio e oraFine non sono null.
      * @pre oraFine deve essere successiva a oraInizio.
      * @return La lista delle aule disponibili nella fascia indicata.
      */
@@ -132,7 +146,8 @@ public class GestoreAula {
 
     /**
      * @brief Restituisce tutte le aule presenti nell'archivio.
-     * @return La lista di tutte le aule.
+     *
+     * @return La lista delle aule presenti nell'archivio.
      */
     public List<Aula> getAuleTotali() {
 
@@ -142,6 +157,8 @@ public class GestoreAula {
 
     /**
      * @brief Restituisce le aule che non hanno prenotazioni in un determinato giorno.
+     *
+     * Le aule eliminate non vengono considerate disponibili.
      *
      * @param[in] data Giorno da controllare.
      * @return La lista delle aule libere per tutta la giornata.
