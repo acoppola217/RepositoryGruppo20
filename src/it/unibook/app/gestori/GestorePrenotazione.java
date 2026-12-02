@@ -66,6 +66,7 @@ public class GestorePrenotazione {
      *
      * @post La nuova prenotazione viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
 
@@ -101,6 +102,7 @@ public class GestorePrenotazione {
      *
      * @post Tutte le prenotazioni della serie vengono aggiunte all'archivio, oppure non ne viene aggiunta nessuna.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalDate dataTermineSerie, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
 
@@ -131,6 +133,7 @@ public class GestorePrenotazione {
      * @post I dati della prenotazione vengono aggiornati.
      * @post Se apparteneva a una serie, la prenotazione diventa singola.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void modificaPrenotazione(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException, ArchivioException {
 
@@ -164,6 +167,7 @@ public class GestorePrenotazione {
      * @post Le prenotazioni future della serie vengono aggiornate, oppure nessuna viene modificata.
      * @post Le date delle prenotazioni rimangono invariate.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void modificaSerieFutura(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException, ArchivioException {
 
@@ -181,6 +185,7 @@ public class GestorePrenotazione {
      *
      * @post La prenotazione viene rimossa dall'archivio.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void eliminaPrenotazione(int id, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
@@ -201,6 +206,7 @@ public class GestorePrenotazione {
      *
      * @post Le prenotazioni future della serie vengono rimosse dall'archivio.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void eliminaSerieFutura(int id, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 

@@ -40,6 +40,7 @@ public class Aula implements Serializable {
      *
      * @pre id, nome ed edificio non sono null né vuoti.
      * @pre capienza > 0.
+     * @post L'aula viene creata con stato di eliminazione false.
      */
     public Aula(String id, String nome, String edificio, int piano, int capienza) {
 

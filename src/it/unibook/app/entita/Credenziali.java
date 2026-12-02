@@ -12,13 +12,13 @@ package it.unibook.app.entita;
 /**
  * @brief Rappresenta le credenziali usate per accedere al sistema.
  *
- * Contiene il nome utente e la password dell'operatore.
+ * Contiene l'email e la password dell'operatore.
  *
- * @invariant nomeUtente e password non sono null né vuoti.
+ * @invariant email e password non sono null né vuoti.
  */
 public class Credenziali {
 
-    private final String nomeUtente;  /// Nome utente dell'operatore.
+    private final String email;       /// Email dell'operatore.
     private final String password;    /// Password dell'operatore.
 
     /**
@@ -36,10 +36,10 @@ public class Credenziali {
     }
 
     /**
-     * @brief Restituisce il nome utente.
-     * @return Il nome utente.
+     * @brief Restituisce l'email.
+     * @return L'email.
      */
-    public String getNomeUtente() {
+    public String getEmail() {
 
         //da implementare
 

@@ -16,8 +16,7 @@ import it.unibook.app.entita.Credenziali;
 /**
  * @brief Gestore dell'autenticazione.
  *
- * Controlla se le credenziali inserite sono corrette e tiene il conto
- * dei tentativi di accesso non riusciti.
+ * Controlla se le credenziali inserite sono corrette e tiene il conto dei tentativi di accesso non riusciti.
  *
  * @invariant Il numero di tentativi errati è compreso tra 0 e MAX_TENTATIVI.
  */
@@ -47,7 +46,7 @@ public class GestoreAutenticazione {
     /**
      * @brief Controlla le credenziali inserite dall'operatore.
      *
-     * @param[in] email Nome utente inserito.
+     * @param[in] email email inseritaq.
      * @param[in] password Password inserita.
      *
      * @pre Non deve essere stato raggiunto il numero massimo di tentativi.
@@ -63,7 +62,8 @@ public class GestoreAutenticazione {
 
     /**
      * @brief Termina la sessione dell'operatore.
-     * @post L'operatore non risulta più autenticato.
+     * @post L'operatore non risulta più autenticato. 
+     * @post Il numero di tentativi errati torna a 0.
      */
     public void logout() {
 

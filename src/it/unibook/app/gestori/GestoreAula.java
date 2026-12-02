@@ -57,6 +57,7 @@ public class GestoreAula {
      * @pre Non deve esistere già un'aula con lo stesso codice.
      * @post La nuova aula viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void inserisciAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
@@ -80,6 +81,7 @@ public class GestoreAula {
      * @pre capienza > 0.
      * @post I dati dell'aula vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
@@ -103,6 +105,7 @@ public class GestoreAula {
      * @post L'aula viene segnata come eliminata.
      * @post L'aula rimane nell'archivio per conservare lo storico.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void eliminaAula(String codice, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
