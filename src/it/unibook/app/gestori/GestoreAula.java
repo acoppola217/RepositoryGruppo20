@@ -28,7 +28,7 @@ import java.util.List;
  */
 public class GestoreAula {
 
-    private GestoreDati gestoreDati;  ///< Gestore usato per accedere all'archivio.
+    private GestoreDati gestoreDati;  ///<< Gestore usato per accedere all'archivio.
 
     /**
      * @brief Crea il gestore delle aule.

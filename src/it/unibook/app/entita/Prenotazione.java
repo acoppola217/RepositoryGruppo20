@@ -29,16 +29,16 @@ import java.time.LocalTime;
  */
 public class Prenotazione implements Serializable, Comparable<Prenotazione> {
 
-    private final int id;                 /// Identificativo univoco della prenotazione.
-    private int idSerie;                  /// Identificativo della serie; 0 se la prenotazione è singola.
-    private Aula aula;                    /// Aula prenotata.
-    private Docente docente;              /// Docente che ha effettuato la prenotazione.
-    private TipoAttivita tipo;            /// Tipo di attività prevista.
-    private String nome;                  /// Nome dell'attività.
-    private LocalDate data;               /// Giorno della prenotazione.
-    private LocalDate dataTermineSerie;   /// Ultimo giorno della serie; non utilizzato per le prenotazioni singole.
-    private LocalTime oraInizio;          /// Ora di inizio della prenotazione.
-    private LocalTime oraFine;            /// Ora di fine della prenotazione.
+    private final int id;                 ///< Identificativo univoco della prenotazione.
+    private int idSerie;                  ///< Identificativo della serie; 0 se la prenotazione è singola.
+    private Aula aula;                    ///< Aula prenotata.
+    private Docente docente;              ///< Docente che ha effettuato la prenotazione.
+    private TipoAttivita tipo;            ///< Tipo di attività prevista.
+    private String nome;                  ///< Nome dell'attività.
+    private LocalDate data;               ///< Giorno della prenotazione.
+    private LocalDate dataTermineSerie;   ///< Ultimo giorno della serie; non utilizzato per le prenotazioni singole.
+    private LocalTime oraInizio;          ///< Ora di inizio della prenotazione.
+    private LocalTime oraFine;            ///< Ora di fine della prenotazione.
 
     /**
      * @brief Crea una nuova prenotazione.

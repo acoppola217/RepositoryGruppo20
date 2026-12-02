@@ -18,18 +18,18 @@ package it.unibook.app.entita;
  */
 public class Credenziali {
 
-    private final String email;       /// Email dell'operatore.
-    private final String password;    /// Password dell'operatore.
+    private final String email;       ///< Email dell'operatore.
+    private final String password;    ///< Password dell'operatore.
 
     /**
      * @brief Crea le credenziali dell'operatore.
      *
-     * @param[in] nomeUtente Nome utente da utilizzare per l'accesso.
+     * @param[in] email E-mail da utilizzare per l'accesso.
      * @param[in] password Password da utilizzare per l'accesso.
      *
-     * @pre nomeUtente e password non sono null né vuoti.
+     * @pre email e password non sono null né vuoti.
      */
-    public Credenziali(String nomeUtente, String password) {
+    public Credenziali(String email, String password) {
 
         //da implementare
 
