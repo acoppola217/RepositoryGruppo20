@@ -25,7 +25,7 @@ import java.util.List;
  */
 public class GestoreDocente {
 
-    private GestoreDati gestoreDati;  /// Gestore usato per accedere all'archivio.
+    private GestoreDati gestoreDati;  ///< Gestore usato per accedere all'archivio.
 
     /**
      * @brief Crea il gestore dei docenti.
@@ -37,11 +37,30 @@ public class GestoreDocente {
         //da implementare
 
     }
+    
+    
+    /**
+     * @brief Verifica i dati di un nuovo docente senza modificare l'archivio.
+     *
+     * Va chiamato dal controller prima di chiedere la conferma all'operatore.
+     * Esegue gli stessi controlli di inserisciDocente.
+     *
+     * @param[in] email E-mail del docente.
+     * @param[in] nome Nome del docente.
+     * @param[in] cognome Cognome del docente.
+     *
+     * @post L'archivio non viene modificato.
+     */
+    public void verificaInserimento(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException {
+
+        //da implementare
+
+    }
 
     /**
      * @brief Inserisce un nuovo docente nell'archivio.
      * 
-     * L'email viene memorizzata in minuscolo, così due email che differiscono solo per maiuscole e minuscole sono considerate la stessa
+     * L'email viene memorizzata in minuscolo, così due email che differiscono solo per maiuscole e minuscole sono considerate la stessa.
      *
      * @param[in] email E-mail univoca del docente.
      * @param[in] nome Nome del docente.
@@ -54,6 +73,25 @@ public class GestoreDocente {
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void inserisciDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
+
+        //da implementare
+
+    }
+    
+    
+    /**
+     * @brief Verifica i nuovi dati di un docente esistente senza modificare l'archivio.
+     *
+     * Va chiamato dal controller prima di chiedere la conferma all'operatore.
+     * Esegue gli stessi controlli di modificaDocente.
+     *
+     * @param[in] email E-mail del docente da modificare.
+     * @param[in] nome Nuovo nome.
+     * @param[in] cognome Nuovo cognome.
+     *
+     * @post L'archivio non viene modificato.
+     */
+    public void verificaModifica(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException {
 
         //da implementare
 
@@ -81,10 +119,30 @@ public class GestoreDocente {
     }
 
     /**
+     * @brief Verifica che un docente possa essere eliminato, senza modificare l'archivio.
+     * 
+     * Va chiamato dal controller prima di chiedere la conferma all'operatore.
+     * Esegue gli stessi controlli di eliminaDocente.
+     * 
+     * @param[in] email E-mail del docente da eliminare.
+     * @param[in] adesso Data e ora attuali, usate per stabilire quali prenotazioni non sono concluse.
+     * 
+     * @post L'archivio non viene modificato.
+     */
+    public void verificaEliminazione(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException{
+        //da implementare
+    } 
+    
+    
+    
+    /**
      * @brief Elimina un docente dall'archivio.
      *
      * L'eliminazione è possibile solo se il docente non ha prenotazioni
      * che devono ancora concludersi.
+     * 
+     * L'eliminazione è logica: il docente resta nell'archivio, contrassegnato come eliminato,
+     * per conservare lo storico delle prenotazioni concluse. 
      *
      * @param[in] email E-mail del docente da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
