@@ -1,51 +1,193 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file Aula.java
+ *
+ * @brief Classe che rappresenta un'aula dell'università.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.entita;
 
 import java.io.Serializable;
 
+/**
+ * @brief Rappresenta un'aula che può essere prenotata.
+ * Il codice identifica in modo univoco ogni aula.
+ *
+ * @invariant La capienza deve essere maggiore di 0.
+ */
 public class Aula implements Serializable {
-    
+
     private final String id;
     private String nome;
     private String edificio;
     private int piano;
     private int capienza;
+
+    /**
+     * @brief Indica se l'aula è stata eliminata.
+     */
     private boolean eliminato;
 
-    public Aula(String id, String nome, String edificio, int piano, int capienza){}
+    /**
+     * @brief Crea una nuova aula.
+     *
+     * @param[in] id Codice univoco dell'aula.
+     * @param[in] nome Nome dell'aula.
+     * @param[in] edificio Edificio in cui si trova.
+     * @param[in] piano Piano in cui si trova.
+     * @param[in] capienza Numero di posti disponibili, maggiore di 0.
+     */
+    public Aula(String id, String nome, String edificio, int piano, int capienza){
 
-    public String getId(){}
+        //da implementare
 
-    public String getNome(){}
+    }
 
-    public String getEdificio(){}
+    /**
+     * @brief Restituisce il codice dell'aula.
+     * @return Il codice dell'aula.
+     */
+    public String getId(){
 
-    public int getPiano(){}
+        //da implementare
 
-    public int getCapienza(){}
-    
-    public boolean isEliminato(){}
+    }
 
-    public void setNome(String nome){}
+    /**
+     * @brief Restituisce il nome dell'aula.
+     * @return Il nome dell'aula.
+     */
+    public String getNome(){
 
-    public void setEdificio(String edificio){}
+        //da implementare
 
-    public void setPiano(int piano){}
+    }
 
-    public void setCapienza(int capienza){}
-    
-    public void setEliminato(boolean eliminato){}
+    /**
+     * @brief Restituisce l'edificio in cui si trova l'aula.
+     * @return Il nome dell'edificio.
+     */
+    public String getEdificio(){
 
+        //da implementare
+
+    }
+
+    /**
+     * @brief Restituisce il piano dell'aula.
+     * @return Il numero del piano.
+     */
+    public int getPiano(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Restituisce la capienza dell'aula.
+     * @return Il numero di posti disponibili.
+     */
+    public int getCapienza(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Controlla se l'aula è stata eliminata.
+     * @return true se l'aula è eliminata, false altrimenti.
+     */
+    public boolean isEliminato(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Modifica il nome dell'aula.
+     * @param[in] nome Il nuovo nome.
+     */
+    public void setNome(String nome){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Modifica l'edificio in cui si trova l'aula.
+     * @param[in] edificio Il nuovo edificio.
+     */
+    public void setEdificio(String edificio){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Modifica il piano dell'aula.
+     * @param[in] piano Il nuovo piano.
+     */
+    public void setPiano(int piano){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Modifica la capienza dell'aula.
+     * @param[in] capienza Il nuovo numero di posti, maggiore di 0.
+     */
+    public void setCapienza(int capienza){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Imposta lo stato di eliminazione dell'aula.
+     * @param[in] eliminato true per indicare che l'aula è stata eliminata.
+     */
+    public void setEliminato(boolean eliminato){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Confronta due aule in base al loro codice.
+     * Due aule sono considerate uguali se hanno lo stesso codice.
+     *
+     * @param[in] obj Oggetto da confrontare.
+     * @return true se obj è un'aula con lo stesso codice, false altrimenti.
+     */
     @Override
-    public boolean equals(Object obj){}
+    public boolean equals(Object obj){
 
-    @Override
-    public int hashCode(){}
+        //da implementare
 
+    }
+
+    /**
+     * @brief Calcola il valore hash dell'aula usando il suo codice.
+     * @return Il valore hash dell'aula.
+     */
     @Override
-    public String toString(){}
+    public int hashCode(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Restituisce una descrizione dell'aula.
+     * @return Una stringa contenente il codice e il nome dell'aula.
+     */
+    @Override
+    public String toString(){
+
+        //da implementare
+
+    }
 }

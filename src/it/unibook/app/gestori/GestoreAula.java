@@ -1,76 +1,155 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file GestoreAula.java
+ *
+ * @brief Gestisce le operazioni sulle aule.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.gestori;
 
 import it.unibook.app.archivio.GestoreDati;
 import it.unibook.app.entita.Aula;
-import it.unibook.app.entita.Prenotazione;
 import it.unibook.app.eccezioni.*;
-    
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 import java.util.List;
-import java.util.ArrayList;
 
 /**
+ * @brief Gestore delle aule.
  *
- * @author chicc
+ * Si occupa di inserire, modificare, eliminare e cercare le aule.
+ * Controlla che i dati siano corretti e che le operazioni rispettino le regole del sistema. 
+ * Dopo ogni modifica salva i dati nell'archivio.
  */
 public class GestoreAula {
-    
+
     private GestoreDati gestoreDati;
 
+    /**
+     * @brief Crea il gestore delle aule.
+     * @param[in] gestoreDati Gestore utilizzato per accedere all'archivio.
+     */
     public GestoreAula(GestoreDati gestoreDati) {
 
         //da implementare
 
     }
 
+    /**
+     * @brief Inserisce una nuova aula nell'archivio.
+     *
+     * @param[in] codice Codice univoco dell'aula.
+     * @param[in] nome Nome dell'aula.
+     * @param[in] edificio Edificio in cui si trova.
+     * @param[in] piano Piano in cui si trova.
+     * @param[in] capienza Numero di posti disponibili, maggiore di 0.
+     *
+     * @pre Tutti i dati inseriti sono presenti e validi.
+     * @pre Non deve esistere già un'aula con lo stesso codice.
+     * @post La nuova aula viene aggiunta all'archivio.
+     * @post Le modifiche vengono salvate su file.
+     */
     public void inserisciAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
         //da implementare
 
     }
 
+    /**
+     * @brief Modifica i dati di un'aula già presente nell'archivio.
+     * Il codice dell'aula non può essere modificato.
+     *
+     * @param[in] codice Codice dell'aula da modificare.
+     * @param[in] nome Nuovo nome dell'aula.
+     * @param[in] edificio Nuovo edificio.
+     * @param[in] piano Nuovo piano.
+     * @param[in] capienza Nuovo numero di posti, maggiore di 0.
+     *
+     * @pre Tutti i nuovi dati sono presenti e validi.
+     * @pre Deve esistere un'aula con il codice specificato.
+     * @post I dati dell'aula vengono aggiornati.
+     * @post Le modifiche vengono salvate su file.
+     */
     public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
         //da implementare
 
     }
 
+    /**
+     * @brief Elimina un'aula dall'archivio.
+     * L'eliminazione è possibile solo se l'aula non ha prenotazioni che devono ancora concludersi.
+     *
+     * @param[in] codice Codice dell'aula da eliminare.
+     * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
+     *
+     * @pre Deve esistere un'aula con il codice specificato.
+     * @pre L'aula non deve avere prenotazioni non ancora concluse.
+     * @post L'aula viene rimossa dall'archivio.
+     * @post Le modifiche vengono salvate su file.
+     */
     public void eliminaAula(String codice, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
         //da implementare
 
     }
 
+    /**
+     * @brief Cerca le aule in base al codice, al nome o all'edificio.
+     * La ricerca viene effettuata anche senza distinguere tra lettere maiuscole e minuscole.
+     *
+     * @param[in] testo Testo da cercare.
+     * @return La lista delle aule che corrispondono alla ricerca, vuota se non ne viene trovata nessuna.
+     */
     public List<Aula> ricercaAula(String testo) {
 
         //da implementare
 
     }
 
-    public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine)  throws DatiNonValidiException {
+    /**
+     * @brief Cerca le aule disponibili in una determinata fascia oraria.
+     * Un'aula è disponibile se non ha prenotazioni che si sovrappongono alla fascia richiesta. 
+     * L'intervallo considerato è [oraInizio, oraFine): l'ora finale non viene inclusa.
+     *
+     * @param[in] data Giorno in cui cercare le aule.
+     * @param[in] oraInizio Ora di inizio della fascia.
+     * @param[in] oraFine Ora di fine della fascia.
+     *
+     * @pre oraFine deve essere successiva a oraInizio.
+     * @return La lista delle aule disponibili nella fascia indicata.
+     */
+    public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws DatiNonValidiException {
 
         //da implementare
 
     }
 
+    /**
+     * @brief Restituisce tutte le aule presenti nell'archivio.
+     * @return La lista di tutte le aule.
+     */
     public List<Aula> getAuleTotali() {
 
         //da implementare
 
     }
-    
-    public List<Aula> getAuleLibereGiornata(LocalDate data){
-        
-        //da implementare 
-        
+
+    /**
+     * @brief Restituisce le aule che non hanno prenotazioni in un determinato giorno.
+     *
+     * @param[in] data Giorno da controllare.
+     * @return La lista delle aule libere per tutta la giornata.
+     */
+    public List<Aula> getAuleLibereGiornata(LocalDate data) {
+
+        //da implementare
+
     }
 
 }

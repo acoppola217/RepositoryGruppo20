@@ -1,28 +1,51 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file TipoAttivita.java
+ *
+ * @brief Tipi di attività per cui è possibile prenotare un'aula.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.entita;
 
 /**
- *
- * @author chicc
+ * @brief Indica il tipo di attività associata a una prenotazione.
  */
 public enum TipoAttivita {
+
+    /** @brief Lezione. */
     LEZIONE("Lezione"),
+
+    /** @brief Esame. */
     ESAME("Esame"),
+
+    /** @brief Seminario. */
     SEMINARIO("Seminario"),
+
+    /** @brief Altro tipo di attività. */
     ALTRO("Altro");
 
     private final String etichetta;
 
+    /**
+     * @brief Crea un tipo di attività con la relativa etichetta.
+     * @param[in] etichetta Testo da mostrare all'utente.
+     */
     TipoAttivita(String etichetta) {
-        this.etichetta = etichetta;
+
+        //da implementare
+
     }
 
+    /**
+     * @brief Restituisce il testo associato al tipo di attività.
+     * @return L'etichetta da mostrare all'utente.
+     */
     @Override
     public String toString() {
-        return etichetta;
+
+        //da implementare
+
     }
 }
