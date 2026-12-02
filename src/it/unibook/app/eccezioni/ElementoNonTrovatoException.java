@@ -1,28 +1,31 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file ElementoNonTrovatoException.java
+ *
+ * @brief Eccezione per un elemento non presente nell'archivio.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che il docente, l'aula o la prenotazione indicati non esistono.
  *
- * @author chicc
+ * Un docente o un'aula eliminati vengono trattati come non trovati.
  */
 public class ElementoNonTrovatoException extends UniBookException{
 
     /**
-     * Creates a new instance of <code>ElementoNonTrovatoException</code>
-     * without detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public ElementoNonTrovatoException() {
     }
-
+    
     /**
-     * Constructs an instance of <code>ElementoNonTrovatoException</code> with
-     * the specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public ElementoNonTrovatoException(String msg) {
         super(msg);

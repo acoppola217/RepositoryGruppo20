@@ -1,28 +1,32 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file ElementoDuplicatoException.java
+ *
+ * @brief Eccezione per l'inserimento di un elemento già presente.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che esiste già un docente con la stessa e-mail o un'aula con lo stesso codice.
  *
- * @author chicc
+ * Viene lanciata anche se l'elemento già presente è stato eliminato,
+ * perché i docenti e le aule eliminati restano nell'archivio.
  */
 public class ElementoDuplicatoException extends UniBookException {
 
     /**
-     * Creates a new instance of <code>ElementoDuplicatoException</code> without
-     * detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public ElementoDuplicatoException() {
     }
-
+    
     /**
-     * Constructs an instance of <code>ElementoDuplicatoException</code> with
-     * the specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public ElementoDuplicatoException(String msg) {
         super(msg);

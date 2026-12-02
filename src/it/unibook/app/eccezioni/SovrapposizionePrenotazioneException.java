@@ -1,29 +1,33 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file SovrapposizionePrenotazioneException.java
+ *
+ * @brief Eccezione per una prenotazione che si sovrappone a un'altra.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che l'operazione creerebbe due prenotazioni sovrapposte.
  *
- * @author chicc
+ * Due prenotazioni si sovrappongono se riguardano la stessa aula o lo stesso docente
+ * e i loro orari si intersecano.
+ * Quando viene lanciata, l'operazione viene rifiutata per intero e l'archivio resta invariato.
  */
 public class SovrapposizionePrenotazioneException extends UniBookException{
-
+    
     /**
-     * Creates a new instance of
-     * <code>SovrapposizionePrenotazioneException</code> without detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public SovrapposizionePrenotazioneException() {
     }
-
+    
     /**
-     * Constructs an instance of
-     * <code>SovrapposizionePrenotazioneException</code> with the specified
-     * detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public SovrapposizionePrenotazioneException(String msg) {
         super(msg);

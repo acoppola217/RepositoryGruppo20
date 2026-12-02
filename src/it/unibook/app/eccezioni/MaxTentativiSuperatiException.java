@@ -1,28 +1,31 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file MaxTentativiSuperatiException.java
+ *
+ * @brief Eccezione per il superamento del numero massimo di tentativi di accesso.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che è stato raggiunto il terzo tentativo di accesso errato consecutivo.
  *
- * @author chicc
+ * Quando viene lanciata, l'applicazione deve essere chiusa.
  */
 public class MaxTentativiSuperatiException extends UniBookException{
 
     /**
-     * Creates a new instance of <code>MaxTentativiSuperatiException</code>
-     * without detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public MaxTentativiSuperatiException() {
     }
-
+    
     /**
-     * Constructs an instance of <code>MaxTentativiSuperatiException</code> with
-     * the specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public MaxTentativiSuperatiException(String msg) {
         super(msg);

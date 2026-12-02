@@ -1,28 +1,34 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file UniBookException.java
+ *
+ * @brief Eccezione base di tutte le eccezioni dell'applicazione.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Classe base delle eccezioni di UniBook.
  *
- * @author chicc
+ * Tutte le altre eccezioni dell'applicazione derivano da questa classe,
+ * quindi con un solo catch di UniBookException si possono gestire tutte.
+ * Il messaggio dell'eccezione descrive l'errore e viene mostrato all'operatore.
  */
 public class UniBookException extends Exception{
 
+    
     /**
-     * Creates a new instance of <code>UniBookException</code> without detail
-     * message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public UniBookException() {
     }
 
     /**
-     * Constructs an instance of <code>UniBookException</code> with the
-     * specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public UniBookException(String msg) {
         super(msg);
