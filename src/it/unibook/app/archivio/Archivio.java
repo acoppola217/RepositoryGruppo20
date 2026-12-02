@@ -16,7 +16,7 @@ import java.util.TreeMap;
  *
  * @author acer
  */
-public class Archivio  implements Serializable{
+public class Archivio implements Serializable {
     
     private int ultimoID;
     private int ultimoSerie;
