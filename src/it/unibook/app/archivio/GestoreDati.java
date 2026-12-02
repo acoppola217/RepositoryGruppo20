@@ -9,7 +9,7 @@ import it.unibook.app.eccezioni.ArchivioException;
 import it.unibook.app.eccezioni.CredenzialiFileException;
 import it.unibook.app.entita.Credenziali;
 import java.io.File;
-import java.io.IOException;
+
 /**
  *
  * @author acer
@@ -18,14 +18,15 @@ public class GestoreDati {
     
     private File fileDati;
     private File fileCredenziali;
+    private Archivio archivio;
     
     public GestoreDati(File fileDati, File fileCredenziali){}
     
     public Archivio getArchivio(){}
     
-    public Archivio caricaArchivio(File file) throws ArchivioException{}
+    public void caricaArchivio() throws ArchivioException{}
     
-    public void salvaArchivio(Archivio archivio) throws ArchivioException{}
+    public void salvaArchivio() throws ArchivioException{}
 
     public Credenziali leggiCredenziali() throws CredenzialiFileException{}
 }
