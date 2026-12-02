@@ -344,7 +344,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     /**
      * @brief Controlla se due prenotazioni fanno parte della stessa serie.
      *
-     * @param[in] altra La prenotazione da confrontare.
+     * @param[in] p La prenotazione da confrontare.
      * @return true se entrambe hanno lo stesso idSerie diverso da 0, false altrimenti.
      *
      * @pre p non è null.
@@ -372,7 +372,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      *
      * Due prenotazioni si sovrappongono se riguardano la stessa aula o lo stesso docente, nello stesso giorno e hanno una parte di orario in comune.
      *
-     * @param[in] altra La prenotazione da confrontare.
+     * @param[in] p La prenotazione da confrontare.
      * @return true se le due prenotazioni si sovrappongono, false altrimenti.
      *
      * @pre p non è null.

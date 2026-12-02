@@ -30,11 +30,12 @@ public class Docente implements Serializable, Comparable<Docente> {
     /**
      * @brief Crea un nuovo docente.
      *
-     * @param[in] email E-mail univoca del docente.
+     * @param[in] email E-mail univoca del docente (viene memorizzata in minuscolo). 
      * @param[in] nome Nome del docente.
      * @param[in] cognome Cognome del docente.
      *
      * @pre email, nome e cognome non sono null né vuoti.
+     * @post Il docente viene creato con stato di eliminazione false.
      */
     public Docente(String email, String nome, String cognome) {
 

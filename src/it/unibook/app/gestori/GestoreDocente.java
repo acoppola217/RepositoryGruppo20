@@ -40,6 +40,8 @@ public class GestoreDocente {
 
     /**
      * @brief Inserisce un nuovo docente nell'archivio.
+     * 
+     * L'email viene memorizzata in minuscolo, così due email che differiscono solo per maiuscole e minuscole sono considerate la stessa
      *
      * @param[in] email E-mail univoca del docente.
      * @param[in] nome Nome del docente.
@@ -47,8 +49,9 @@ public class GestoreDocente {
      *
      * @pre Tutti i dati inseriti sono presenti e validi.
      * @pre Non deve esistere già un docente con la stessa e-mail.
-     * @post Il nuovo docente viene aggiunto all'archivio.
+     * @post Il nuovo docente viene aggiunto all'archivio con stato di eliminazione false.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void inserisciDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
@@ -69,6 +72,7 @@ public class GestoreDocente {
      * @pre Deve esistere un docente con l'e-mail specificata.
      * @post Il nome e il cognome del docente vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void modificaDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
@@ -89,6 +93,7 @@ public class GestoreDocente {
      * @pre Il docente non deve avere prenotazioni non ancora concluse.
      * @post Il docente risulta eliminato.
      * @post Le modifiche vengono salvate su file.
+     * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      */
     public void eliminaDocente(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
@@ -97,13 +102,13 @@ public class GestoreDocente {
     }
 
     /**
-     * @brief Cerca i docenti in base all'e-mail, al nome o al cognome.
+     * @brief Cerca i docenti in base all'email o al cognome.
      *
-     * La ricerca viene effettuata anche senza distinguere tra lettere
-     * maiuscole e minuscole.
+     * La ricerca è parziale e viene effettuata anche senza distinguere tra lettere maiuscole e minuscole.
+     * I docenti eliminati non vengono restituiti.
      *
      * @param[in] testo Testo da cercare.
-     * @return La lista dei docenti che corrispondono alla ricerca, vuota se non ne viene trovato nessuno.
+     * @return La lista dei docenti trovati ordinata per cognome e nome; vuota se nessun docente corrisponde alla ricerca; se testo è vuoto, tutti i docenti non eliminati.
      */
     public List<Docente> ricercaDocente(String testo) {
 
