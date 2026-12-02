@@ -22,10 +22,10 @@ import java.io.Serializable;
  */
 public class Docente implements Serializable, Comparable<Docente> {
 
-    private final String email;  /// E-mail univoca del docente.
-    private String nome;         /// Nome del docente.
-    private String cognome;      /// Cognome del docente.
-    private boolean eliminato;   /// true se il docente è stato eliminato.
+    private final String email;  ///< E-mail univoca del docente.
+    private String nome;         ///<  Nome del docente.
+    private String cognome;      ///< Cognome del docente.
+    private boolean eliminato;   ///< true se il docente è stato eliminato.
 
     /**
      * @brief Crea un nuovo docente.

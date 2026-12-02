@@ -22,11 +22,11 @@ import it.unibook.app.entita.Credenziali;
  */
 public class GestoreAutenticazione {
 
-    private static final int MAX_TENTATIVI = 3;  /// Numero massimo di tentativi errati consentiti.
+    private static final int MAX_TENTATIVI = 3;  ///< Numero massimo di tentativi errati consentiti.
 
-    private final Credenziali credenziali;  /// Credenziali corrette dell'operatore.
-    private int tentativiErrati;            /// Numero di tentativi di accesso errati.
-    private boolean autenticato;            /// true se l'operatore ha effettuato l'accesso.
+    private final Credenziali credenziali;  ///< Credenziali corrette dell'operatore.
+    private int tentativiErrati;            ///< Numero di tentativi di accesso errati.
+    private boolean autenticato;            ///< true se l'operatore ha effettuato l'accesso.
 
     /**
      * @brief Crea il gestore dell'autenticazione.
@@ -46,7 +46,7 @@ public class GestoreAutenticazione {
     /**
      * @brief Controlla le credenziali inserite dall'operatore.
      *
-     * @param[in] email email inseritaq.
+     * @param[in] email email inserita.
      * @param[in] password Password inserita.
      *
      * @pre Non deve essere stato raggiunto il numero massimo di tentativi.

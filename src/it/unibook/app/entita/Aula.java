@@ -22,12 +22,12 @@ import java.io.Serializable;
  */
 public class Aula implements Serializable {
 
-    private final String id;    /// Codice univoco dell'aula.
-    private String nome;        /// Nome dell'aula.
-    private String edificio;    /// Edificio in cui si trova l'aula.
-    private int piano;          /// Piano in cui si trova l'aula.
-    private int capienza;       /// Numero di posti disponibili.
-    private boolean eliminato;  /// true se l'aula è stata eliminata logicamente.
+    private final String id;    ///< Codice univoco dell'aula.
+    private String nome;        ///< Nome dell'aula.
+    private String edificio;    ///< Edificio in cui si trova l'aula.
+    private int piano;          ///< Piano in cui si trova l'aula.
+    private int capienza;       ///< Numero di posti disponibili.
+    private boolean eliminato;  ///< true se l'aula è stata eliminata logicamente.
 
     /**
      * @brief Crea una nuova aula.
