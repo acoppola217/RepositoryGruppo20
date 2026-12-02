@@ -25,7 +25,7 @@ import java.time.LocalTime;
  * @invariant nome non è vuoto.
  * @invariant oraInizio precede oraFine.
  * @invariant idSerie è maggiore o uguale a 0.
- * @invariant idSerie è 0 se la prenotazione è singola.
+ * @invariant idSerie è 0 se la prenotazione è singola; in tal caso dataTermineSerie è null.
  */
 public class Prenotazione implements Serializable, Comparable<Prenotazione> {
 
@@ -52,7 +52,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] data Il giorno della prenotazione.
      * @param[in] oraInizio L'ora di inizio.
      * @param[in] oraFine L'ora di fine.
-     * @param[in] dataTermineSerie L'ultimo giorno della serie.
+     * @param[in] dataTermineSerie L'ultimo giorno della serie; null se la prenotazione è singola (idSerie = 0).
      *
      * @pre aula, docente, tipo, nome, data, oraInizio e oraFine non sono null.
      * @pre nome non è vuoto.
@@ -175,6 +175,16 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
 
         //da implementare
 
+    }
+    
+    /**
+    * @brief Controlla se la prenotazione fa parte di una serie ricorrente.
+    * @return true se idSerie è diverso da 0, false altrimenti.
+    */
+    public boolean isRicorrente() {
+    
+        //da implementare
+    
     }
 
     /**
@@ -337,9 +347,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] altra La prenotazione da confrontare.
      * @return true se entrambe hanno lo stesso idSerie diverso da 0, false altrimenti.
      *
-     * @pre altra non è null.
+     * @pre p non è null.
      */
-    public boolean appartieneSerie(Prenotazione altra) {
+    public boolean appartieneSerie(Prenotazione p) {
 
         //da implementare
 
@@ -349,6 +359,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @brief Rende singola una prenotazione che fa parte di una serie.
      *
      * @post La prenotazione non appartiene più a una serie (idSerie è 0).
+     * @post dataTermineSerie è null.
      */
     public void staccaDallaSerie() {
 
@@ -359,8 +370,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     /**
      * @brief Controlla se due prenotazioni si sovrappongono.
      *
-     * Due prenotazioni si sovrappongono se riguardano la stessa aula, 
-     * nello stesso giorno e hanno una parte di orario in comune.
+     * Due prenotazioni si sovrappongono se riguardano la stessa aula o lo stesso docente, nello stesso giorno e hanno una parte di orario in comune.
      *
      * @param[in] altra La prenotazione da confrontare.
      * @return true se le due prenotazioni si sovrappongono, false altrimenti.
