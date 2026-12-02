@@ -41,12 +41,12 @@
                         <Insets bottom="10.0" left="100.0" right="67.0" top="5.0" />
                      </VBox.margin>
                   </Label>
-                  <Label text="Nome utente">
+                  <Label text="Email">
                      <VBox.margin>
                         <Insets left="5.0" />
                      </VBox.margin>
                   </Label>
-                  <TextField fx:id="nomeUtenteField" prefHeight="26.0" prefWidth="142.0">
+                  <TextField fx:id="emailField" prefHeight="26.0" prefWidth="142.0">
                      <VBox.margin>
                         <Insets left="20.0" right="20.0" top="5.0" />
                      </VBox.margin>
