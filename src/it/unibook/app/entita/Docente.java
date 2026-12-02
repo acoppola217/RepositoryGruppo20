@@ -1,47 +1,165 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file Docente.java
+ *
+ * @brief Classe che rappresenta un docente.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.entita;
+
 import java.io.Serializable;
 
 /**
- *
- * @author acer
+ * @brief Rappresenta un docente che può prenotare le aule.
+ * Ogni docente è identificato dalla propria e-mail.
+ * I docenti vengono ordinati per cognome, nome e infine e-mail.
  */
 public class Docente implements Serializable, Comparable<Docente>{
+
     private final String email;
-    private String  nome;
+    private String nome;
     private String cognome;
+
+    /**
+     * @brief Indica se il docente è stato eliminato.
+     */
     private boolean eliminato;
-    
-    public Docente(String email, String nome, String cognome){}
-    
-    public String getEmail(){}
-    
-    public String getNome(){}
-    
-    public String getCognome(){}
-    
-    public boolean isEliminato(){}
-    
-    public void setNome(String nome){}
-    
-    public void setCognome(String cognome){}
-    
-    public void setEliminato(boolean eliminato){}
-    
+
+    /**
+     * @brief Crea un nuovo docente.
+     *
+     * @param[in] email E-mail univoca del docente.
+     * @param[in] nome Nome del docente.
+     * @param[in] cognome Cognome del docente.
+     *
+     * @post Il docente viene creato con stato di eliminazione false.
+     */
+    public Docente(String email, String nome, String cognome){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Restituisce l'e-mail del docente.
+     * @return L'e-mail del docente.
+     */
+    public String getEmail(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Restituisce il nome del docente.
+     * @return Il nome del docente.
+     */
+    public String getNome(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Restituisce il cognome del docente.
+     * @return Il cognome del docente.
+     */
+    public String getCognome(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Controlla se il docente è stato eliminato.
+     * @return true se il docente è eliminato, false altrimenti.
+     */
+    public boolean isEliminato(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Modifica il nome del docente.
+     * @param[in] nome Il nuovo nome.
+     */
+    public void setNome(String nome){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Modifica il cognome del docente.
+     * @param[in] cognome Il nuovo cognome.
+     */
+    public void setCognome(String cognome){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Imposta lo stato di eliminazione del docente.
+     * @param[in] eliminato true per indicare che il docente è stato eliminato.
+     */
+    public void setEliminato(boolean eliminato){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Confronta due docenti in base alla loro e-mail.
+     * Due docenti sono considerati uguali se hanno la stessa e-mail.
+     *
+     * @param[in] obj Oggetto da confrontare.
+     * @return true se obj è un docente con la stessa e-mail, false altrimenti.
+     */
     @Override
-    public boolean equals(Object obj){}
-    
+    public boolean equals(Object obj){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Calcola il valore hash del docente usando la sua e-mail.
+     * @return Il valore hash del docente.
+     */
     @Override
-    public int hashCode(){}
-    
+    public int hashCode(){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Confronta due docenti per stabilire il loro ordine.
+     * Il confronto avviene prima per cognome, poi per nome e infine per e-mail.
+     *
+     * @param[in] d Il docente con cui effettuare il confronto.
+     * @return Un valore negativo, zero o positivo se questo docente precede, è uguale o segue d.
+     */
     @Override
-    public int compareTo(Docente d){}
-    
+    public int compareTo(Docente d){
+
+        //da implementare
+
+    }
+
+    /**
+     * @brief Restituisce una descrizione del docente.
+     * @return Una stringa contenente cognome, nome ed e-mail.
+     */
     @Override
-    public String toString(){}
-    
+    public String toString(){
+
+        //da implementare
+
+    }
+
 }
