@@ -13,19 +13,19 @@ import java.io.Serializable;
 
 /**
  * @brief Rappresenta un docente che può prenotare le aule.
+ *
  * Ogni docente è identificato dalla propria e-mail.
  * I docenti vengono ordinati per cognome, nome e infine e-mail.
+ *
+ * @invariant email non è null né vuota e non cambia dopo la creazione.
+ * @invariant nome e cognome non sono null né vuoti.
  */
-public class Docente implements Serializable, Comparable<Docente>{
+public class Docente implements Serializable, Comparable<Docente> {
 
-    private final String email;
-    private String nome;
-    private String cognome;
-
-    /**
-     * @brief Indica se il docente è stato eliminato.
-     */
-    private boolean eliminato;
+    private final String email;  /// E-mail univoca del docente.
+    private String nome;         /// Nome del docente.
+    private String cognome;      /// Cognome del docente.
+    private boolean eliminato;   /// true se il docente è stato eliminato logicamente.
 
     /**
      * @brief Crea un nuovo docente.
@@ -34,9 +34,9 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @param[in] nome Nome del docente.
      * @param[in] cognome Cognome del docente.
      *
-     * @post Il docente viene creato con stato di eliminazione false.
+     * @pre email, nome e cognome non sono null né vuoti.
      */
-    public Docente(String email, String nome, String cognome){
+    public Docente(String email, String nome, String cognome) {
 
         //da implementare
 
@@ -46,7 +46,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @brief Restituisce l'e-mail del docente.
      * @return L'e-mail del docente.
      */
-    public String getEmail(){
+    public String getEmail() {
 
         //da implementare
 
@@ -56,7 +56,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @brief Restituisce il nome del docente.
      * @return Il nome del docente.
      */
-    public String getNome(){
+    public String getNome() {
 
         //da implementare
 
@@ -66,7 +66,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @brief Restituisce il cognome del docente.
      * @return Il cognome del docente.
      */
-    public String getCognome(){
+    public String getCognome() {
 
         //da implementare
 
@@ -76,7 +76,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @brief Controlla se il docente è stato eliminato.
      * @return true se il docente è eliminato, false altrimenti.
      */
-    public boolean isEliminato(){
+    public boolean isEliminato() {
 
         //da implementare
 
@@ -85,8 +85,9 @@ public class Docente implements Serializable, Comparable<Docente>{
     /**
      * @brief Modifica il nome del docente.
      * @param[in] nome Il nuovo nome.
+     * @pre nome non è null né vuoto.
      */
-    public void setNome(String nome){
+    public void setNome(String nome) {
 
         //da implementare
 
@@ -95,8 +96,9 @@ public class Docente implements Serializable, Comparable<Docente>{
     /**
      * @brief Modifica il cognome del docente.
      * @param[in] cognome Il nuovo cognome.
+     * @pre cognome non è null né vuoto.
      */
-    public void setCognome(String cognome){
+    public void setCognome(String cognome) {
 
         //da implementare
 
@@ -104,9 +106,14 @@ public class Docente implements Serializable, Comparable<Docente>{
 
     /**
      * @brief Imposta lo stato di eliminazione del docente.
+     *
+     * L'eliminazione è logica: il docente resta nell'archivio per conservare
+     * lo storico delle prenotazioni concluse, ma non può più prenotare.
+     *
      * @param[in] eliminato true per indicare che il docente è stato eliminato.
+     * @see in GestoreDocente eliminaDocente(String email, LocalDateTime adesso)
      */
-    public void setEliminato(boolean eliminato){
+    public void setEliminato(boolean eliminato) {
 
         //da implementare
 
@@ -114,13 +121,14 @@ public class Docente implements Serializable, Comparable<Docente>{
 
     /**
      * @brief Confronta due docenti in base alla loro e-mail.
+     *
      * Due docenti sono considerati uguali se hanno la stessa e-mail.
      *
      * @param[in] obj Oggetto da confrontare.
      * @return true se obj è un docente con la stessa e-mail, false altrimenti.
      */
     @Override
-    public boolean equals(Object obj){
+    public boolean equals(Object obj) {
 
         //da implementare
 
@@ -131,7 +139,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @return Il valore hash del docente.
      */
     @Override
-    public int hashCode(){
+    public int hashCode() {
 
         //da implementare
 
@@ -139,13 +147,14 @@ public class Docente implements Serializable, Comparable<Docente>{
 
     /**
      * @brief Confronta due docenti per stabilire il loro ordine.
+     *
      * Il confronto avviene prima per cognome, poi per nome e infine per e-mail.
      *
      * @param[in] d Il docente con cui effettuare il confronto.
      * @return Un valore negativo, zero o positivo se questo docente precede, è uguale o segue d.
      */
     @Override
-    public int compareTo(Docente d){
+    public int compareTo(Docente d) {
 
         //da implementare
 
@@ -156,7 +165,7 @@ public class Docente implements Serializable, Comparable<Docente>{
      * @return Una stringa contenente cognome, nome ed e-mail.
      */
     @Override
-    public String toString(){
+    public String toString() {
 
         //da implementare
 
