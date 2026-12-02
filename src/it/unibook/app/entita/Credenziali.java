@@ -10,12 +10,12 @@ package it.unibook.app.entita;
  * @author acer
  */
 public class Credenziali {
-    private final String nomeUtente;
+    private final String email;
     private final String password;
     
-    public Credenziali(String nomeUtente, String password){}
+    public Credenziali(String email, String password){}
     
-    public String getNomeUtente(){}
+    public String getEmail(){}
     
     public String getPassword(){}
 }
