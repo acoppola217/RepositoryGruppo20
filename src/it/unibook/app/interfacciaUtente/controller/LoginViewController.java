@@ -22,7 +22,7 @@ import javafx.scene.control.TextField;
 public class LoginViewController implements Initializable {
 
     @FXML
-    private TextField nomeUtenteField;
+    private TextField emailField;
     @FXML
     private PasswordField passwordField;
     @FXML
