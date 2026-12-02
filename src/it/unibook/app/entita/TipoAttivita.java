@@ -26,11 +26,12 @@ public enum TipoAttivita {
     /** @brief Altro tipo di attività. */
     ALTRO("Altro");
 
-    private final String etichetta;
+    private final String etichetta;  /// Testo mostrato all'utente.
 
     /**
      * @brief Crea un tipo di attività con la relativa etichetta.
      * @param[in] etichetta Testo da mostrare all'utente.
+     * @pre etichetta non è null né vuota.
      */
     TipoAttivita(String etichetta) {
 

@@ -18,17 +18,19 @@ import java.util.List;
 
 /**
  * @brief Gestore dei docenti.
+ *
  * Si occupa di inserire, modificare, eliminare e cercare i docenti.
- * Controlla che i dati siano corretti e che le operazioni rispettino le regole del sistema. 
+ * Controlla che i dati siano corretti e che le operazioni rispettino le regole del sistema.
  * Dopo ogni modifica salva i dati nell'archivio.
  */
 public class GestoreDocente {
 
-    private GestoreDati gestoreDati;
+    private GestoreDati gestoreDati;  /// Gestore usato per accedere all'archivio.
 
     /**
      * @brief Crea il gestore dei docenti.
      * @param[in] gestoreDati Gestore utilizzato per accedere all'archivio.
+     * @pre gestoreDati non è null.
      */
     public GestoreDocente(GestoreDati gestoreDati) {
 
@@ -76,7 +78,9 @@ public class GestoreDocente {
 
     /**
      * @brief Elimina un docente dall'archivio.
-     * L'eliminazione è possibile solo se il docente non ha prenotazioni che devono ancora concludersi.
+     *
+     * L'eliminazione è possibile solo se il docente non ha prenotazioni
+     * che devono ancora concludersi.
      *
      * @param[in] email E-mail del docente da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
@@ -94,7 +98,9 @@ public class GestoreDocente {
 
     /**
      * @brief Cerca i docenti in base all'e-mail, al nome o al cognome.
-     * La ricerca viene effettuata anche senza distinguere tra lettere maiuscole e minuscole.
+     *
+     * La ricerca viene effettuata anche senza distinguere tra lettere
+     * maiuscole e minuscole.
      *
      * @param[in] testo Testo da cercare.
      * @return La lista dei docenti che corrispondono alla ricerca, vuota se non ne viene trovato nessuno.
