@@ -19,7 +19,7 @@ public class Main extends Application {
     
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/it/unibook/app/interafacciaUtente/view/loginView.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/it/unibook/app/interfacciaUtente/view/LoginView.fxml"));
         
         Scene scene = new Scene(root);
         
