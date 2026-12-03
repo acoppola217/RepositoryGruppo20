@@ -6,6 +6,7 @@
 package it.unibook.app.interfacciaUtente.controller;
 
 import it.unibook.app.entita.TipoAttivita;
+import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -43,6 +44,8 @@ public class ModificaPrenotazioneController implements Initializable {
     private DatePicker dataFine;
     @FXML
     private TextField oraFine;
+    
+    private GestorePrenotazione gestorePrenotazione;
 
     /**
      * Initializes the controller class.
@@ -60,4 +63,6 @@ public class ModificaPrenotazioneController implements Initializable {
     private void annullaModifica(ActionEvent event) {
     }
     
+    public void setGestorePrenotazione(GestorePrenotazione gp){
+    }
 }

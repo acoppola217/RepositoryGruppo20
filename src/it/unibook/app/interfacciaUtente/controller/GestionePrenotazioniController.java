@@ -7,6 +7,10 @@ package it.unibook.app.interfacciaUtente.controller;
 
 import it.unibook.app.entita.Prenotazione;
 import it.unibook.app.entita.TipoAttivita;
+import it.unibook.app.gestori.GestoreAula;
+import it.unibook.app.gestori.GestoreAutenticazione;
+import it.unibook.app.gestori.GestoreDocente;
+import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -58,6 +62,11 @@ public class GestionePrenotazioniController implements Initializable {
     private Button ricercaButton;
     @FXML
     private TableColumn<Prenotazione, LocalDate> dataColumn;
+    
+    private GestoreAutenticazione gestoreAutenticazione;
+    private GestoreDocente gestoreDocente;
+    private GestoreAula gestoreAula;
+    private GestorePrenotazione gestorePrenotazione;
 
     /**
      * Initializes the controller class.
@@ -87,4 +96,6 @@ public class GestionePrenotazioniController implements Initializable {
     private void ricercaPrenotazioni(ActionEvent event) {
     }
     
+    public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
+    }
 }

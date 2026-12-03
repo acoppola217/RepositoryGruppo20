@@ -6,6 +6,7 @@
 package it.unibook.app.interfacciaUtente.controller;
 
 import it.unibook.app.entita.TipoAttivita;
+import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -46,6 +47,8 @@ public class InserisciPrenotazioneController implements Initializable {
     private CheckBox checkSerie;
     @FXML
     private DatePicker data;
+    
+    private GestorePrenotazione gestorePrenotazione;
 
     /**
      * Initializes the controller class.
@@ -67,4 +70,6 @@ public class InserisciPrenotazioneController implements Initializable {
     private void creaSerieRicorrente(ActionEvent event) {
     }
     
+    public void setGestorePrenotazione(GestorePrenotazione gp){
+    }
 }

@@ -5,6 +5,10 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.gestori.GestoreAula;
+import it.unibook.app.gestori.GestoreAutenticazione;
+import it.unibook.app.gestori.GestoreDocente;
+import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -27,6 +31,11 @@ public class LoginController implements Initializable {
     private PasswordField passwordField;
     @FXML
     private Button invioCredenzialiButton;
+    
+    private GestoreAutenticazione gestoreAutenticazione;
+    private GestoreDocente gestoreDocente;
+    private GestoreAula gestoreAula;
+    private GestorePrenotazione gestorePrenotazione;               
 
     /**
      * Initializes the controller class.
@@ -38,6 +47,9 @@ public class LoginController implements Initializable {
 
     @FXML
     private void invioCredenziali(ActionEvent event) {
+    }
+    
+    public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
     
 }
