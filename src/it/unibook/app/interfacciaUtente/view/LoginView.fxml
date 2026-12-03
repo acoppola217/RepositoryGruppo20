@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.48997326203208547" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.LoginViewController">
+<SplitPane dividerPositions="0.48997326203208547" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.LoginController">
   <items>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="398.0" prefWidth="438.0">
          <children>
@@ -19,7 +19,7 @@
                   <Font size="48.0" />
                </font>
             </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="27.0" layoutY="244.0" prefHeight="44.0" prefWidth="330.0" text="Sistema di gestione per prenotazioni, aulee e docenti" textAlignment="CENTER" wrapText="true">
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="27.0" layoutY="244.0" prefHeight="44.0" prefWidth="330.0" text="Sistema di gestione per prenotazioni, aule e docenti" textAlignment="CENTER" wrapText="true">
                <font>
                   <Font size="15.0" />
                </font></Label>
