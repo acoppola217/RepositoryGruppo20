@@ -6,6 +6,10 @@
 package it.unibook.app.interfacciaUtente.controller;
 
 import it.unibook.app.entita.Aula;
+import it.unibook.app.gestori.GestoreAula;
+import it.unibook.app.gestori.GestoreAutenticazione;
+import it.unibook.app.gestori.GestoreDocente;
+import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -61,6 +65,11 @@ public class HomepageController implements Initializable {
     private Button ricercaButton;
     @FXML
     private Button prenotaButton;
+    
+    private GestoreAutenticazione gestoreAutenticazione;
+    private GestoreDocente gestoreDocente;
+    private GestoreAula gestoreAula;
+    private GestorePrenotazione gestorePrenotazione;
 
     /**
      * Initializes the controller class.
@@ -92,6 +101,12 @@ public class HomepageController implements Initializable {
 
     @FXML
     private void vaiAAggiungiPrenotazione(ActionEvent event) {
+    }
+    
+    private void aggiornaRiepilogo(){
+    }
+    
+    public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
     
 }

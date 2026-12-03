@@ -5,6 +5,7 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.gestori.GestoreDocente;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -30,6 +31,8 @@ public class ModificaDocenteController implements Initializable {
     private TextField cognomeField;
     @FXML
     private TextField emailField;
+    
+    private GestoreDocente gestoreDocente;
 
     /**
      * Initializes the controller class.
@@ -47,4 +50,6 @@ public class ModificaDocenteController implements Initializable {
     private void inviaModificaDocente(ActionEvent event) {
     }
     
+    public void setGestoreDocente(GestoreDocente gd){
+    }
 }

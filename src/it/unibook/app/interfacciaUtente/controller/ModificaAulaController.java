@@ -5,6 +5,7 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.gestori.GestoreAula;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
@@ -34,6 +35,8 @@ public class ModificaAulaController implements Initializable {
     private Button annullaButton;
     @FXML
     private Button modificaButton;
+    
+    private GestoreAula gestoreAula;
 
     /**
      * Initializes the controller class.
@@ -51,4 +54,6 @@ public class ModificaAulaController implements Initializable {
     private void annullaModifica(ActionEvent event) {
     }
     
+    public void setGestoreAula(GestoreAula ga){
+    }
 }
