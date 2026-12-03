@@ -23,7 +23,7 @@ import javafx.scene.control.TableView;
  *
  * @author chicc
  */
-public class HomepageViewController implements Initializable {
+public class HomepageController implements Initializable {
 
     @FXML
     private Button logoutButton;
