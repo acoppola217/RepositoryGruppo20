@@ -17,7 +17,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -116,6 +115,6 @@ public class HomepageController implements Initializable {
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
     
-    public void mostraAulaDisponibili(List<Aula> aulee, String titolo){
+    private void mostraAuleeDisponibili(List<Aula> aulee, String titolo){
     }
 }
