@@ -55,11 +55,14 @@ public class GestioneAuleController implements Initializable {
     private TextField capienzaField;
     @FXML
     private Button ricercaButton;
+    @FXML
+    private Button logoutButton;
     
     private GestoreAutenticazione gestoreAutenticazione;
     private GestoreDocente gestoreDocente;
     private GestoreAula gestoreAula;
     private GestorePrenotazione gestorePrenotazione;
+    
 
     /**
      * Initializes the controller class.
@@ -90,5 +93,9 @@ public class GestioneAuleController implements Initializable {
     }
     
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
+    }
+
+    @FXML
+    private void logout(ActionEvent event) {
     }
 }
