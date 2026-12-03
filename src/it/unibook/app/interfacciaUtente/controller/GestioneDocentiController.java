@@ -21,7 +21,7 @@ import javafx.scene.control.TextField;
  *
  * @author chicc
  */
-public class GestioneDocentiViewController implements Initializable {
+public class GestioneDocentiController implements Initializable {
 
     @FXML
     private TableView<Docente> docentiTable;

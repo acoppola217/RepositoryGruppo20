@@ -19,7 +19,7 @@ import javafx.scene.control.TextField;
  *
  * @author chicc
  */
-public class LoginViewController implements Initializable {
+public class LoginController implements Initializable {
 
     @FXML
     private TextField emailField;
