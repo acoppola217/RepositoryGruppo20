@@ -1,31 +1,35 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file ArchivioException.java
+ *
+ * @brief Eccezione per gli errori di lettura o scrittura del file di archivio.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che il file di archivio non può essere letto o salvato.
  *
- * @author chicc
+ * Viene lanciata all'avvio, se il file di archivio esiste ma non è leggibile,
+ * oppure dopo una modifica dei dati, se il salvataggio su file non va a buon fine.
+ * In questo secondo caso l'operazione viene annullata e l'applicazione continua a funzionare.
  */
 public class ArchivioException extends UniBookException{
-
+    
     /**
-     * Creates a new instance of <code>ArchivioException</code> without detail
-     * message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public ArchivioException() { 
     }
 
     /**
-     * Constructs an instance of <code>ArchivioException</code> with the
-     * specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public ArchivioException(String msg) {
         super(msg);
     }
 }
-//...

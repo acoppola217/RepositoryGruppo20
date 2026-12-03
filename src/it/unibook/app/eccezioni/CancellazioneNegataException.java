@@ -1,28 +1,32 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file CancellazioneNegataException.java
+ *
+ * @brief Eccezione per una cancellazione non consentita.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che l'elemento selezionato non può essere cancellato.
  *
- * @author chicc
+ * Viene lanciata se si prova a cancellare un docente o un'aula con prenotazioni
+ * in corso o future, oppure una prenotazione in corso o conclusa.
  */
 public class CancellazioneNegataException extends UniBookException{
 
     /**
-     * Creates a new instance of <code>CancellazioneNegataException</code>
-     * without detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public CancellazioneNegataException() {
     }
-
-    /**
-     * Constructs an instance of <code>CancellazioneNegataException</code> with
-     * the specified detail message.
+    
+     /**
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public CancellazioneNegataException(String msg) {
         super(msg);
