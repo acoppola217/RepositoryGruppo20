@@ -1,28 +1,34 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file AutenticazioneException.java
+ *
+ * @brief Eccezione per un tentativo di accesso con credenziali errate.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
+
 package it.unibook.app.eccezioni;
 
 /**
+ * @brief Segnala che l'e-mail o la password inserite non sono corrette.
  *
- * @author chicc
+ * Viene lanciata quando l'operatore ha ancora tentativi a disposizione.
+ * Il messaggio non deve mai contenere la password inserita.
  */
 public class AutenticazioneException extends UniBookException{
 
+    
     /**
-     * Creates a new instance of <code>AutenticazioneException</code> without
-     * detail message.
+     * @brief Crea l'eccezione senza messaggio.
      */
     public AutenticazioneException() {
     }
 
     /**
-     * Constructs an instance of <code>AutenticazioneException</code> with the
-     * specified detail message.
+     * @brief Crea l'eccezione con un messaggio che descrive l'errore.
      *
-     * @param msg the detail message.
+     * @param[in] msg Il messaggio da mostrare all'operatore.
      */
     public AutenticazioneException(String msg) {
         super(msg);
