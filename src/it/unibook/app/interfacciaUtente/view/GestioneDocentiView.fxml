@@ -53,5 +53,6 @@
             </Button>
          </children>
       </HBox>
+      <Button fx:id="logoutButton" layoutX="1034.0" layoutY="20.0" mnemonicParsing="false" onAction="#logout" text="Logout" />
    </children>
 </AnchorPane>

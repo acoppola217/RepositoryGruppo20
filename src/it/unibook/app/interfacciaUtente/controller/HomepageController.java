@@ -11,6 +11,7 @@ import it.unibook.app.gestori.GestoreAutenticazione;
 import it.unibook.app.gestori.GestoreDocente;
 import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -21,6 +22,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 
 /**
  * FXML Controller class
@@ -60,16 +62,21 @@ public class HomepageController implements Initializable {
     @FXML
     private DatePicker filtroData;
     @FXML
-    private ComboBox<String> fasciaOraria;
-    @FXML
     private Button ricercaButton;
     @FXML
     private Button prenotaButton;
+    @FXML
+    private TextField oraInizio;
+    @FXML
+    private TextField oraFine;
+    @FXML
+    private Label auleLibereLabel;
     
     private GestoreAutenticazione gestoreAutenticazione;
     private GestoreDocente gestoreDocente;
     private GestoreAula gestoreAula;
     private GestorePrenotazione gestorePrenotazione;
+    
 
     /**
      * Initializes the controller class.
@@ -109,4 +116,6 @@ public class HomepageController implements Initializable {
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
     
+    public void mostraAulaDisponibili(List<Aula> aulee, String titolo){
+    }
 }

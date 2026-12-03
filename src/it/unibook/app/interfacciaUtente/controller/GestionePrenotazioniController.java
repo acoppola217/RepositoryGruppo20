@@ -13,7 +13,7 @@ import it.unibook.app.gestori.GestoreDocente;
 import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -43,9 +43,9 @@ public class GestionePrenotazioniController implements Initializable {
     @FXML
     private TableColumn<Prenotazione, String> nomeAttivitaColumn;
     @FXML
-    private TableColumn<Prenotazione, LocalDateTime> oraInizioColumn;
+    private TableColumn<Prenotazione, LocalTime> oraInizioColumn;
     @FXML
-    private TableColumn<Prenotazione, LocalDateTime> oraFineColumn;
+    private TableColumn<Prenotazione, LocalTime> oraFineColumn;
     @FXML
     private Button aggiungiButton;
     @FXML
@@ -62,11 +62,16 @@ public class GestionePrenotazioniController implements Initializable {
     private Button ricercaButton;
     @FXML
     private TableColumn<Prenotazione, LocalDate> dataColumn;
+    @FXML
+    private TableColumn<Prenotazione, String> ricorrenzaColumn;
+    @FXML
+    private Button logoutButton;
     
     private GestoreAutenticazione gestoreAutenticazione;
     private GestoreDocente gestoreDocente;
     private GestoreAula gestoreAula;
     private GestorePrenotazione gestorePrenotazione;
+    
 
     /**
      * Initializes the controller class.
@@ -97,5 +102,9 @@ public class GestionePrenotazioniController implements Initializable {
     }
     
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
+    }
+
+    @FXML
+    private void logout(ActionEvent event) {
     }
 }
