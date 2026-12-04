@@ -1,0 +1,38 @@
+@startuml
+
+  left to right direction
+  
+  skinparam shadowing true
+  skinparam roundCorner 14
+  skinparam defaultFontName Arial
+  skinparam defaultFontSize 12
+  skinparam nodesep 18
+  skinparam ranksep 60
+  skinparam packagePadding 1
+  
+  skinparam rectangleBackgroundColor #E8F0F5
+  skinparam usecaseBackgroundColor #FFFFFF
+  
+  actor Operatore
+  
+  rectangle "Sistema" #a4c0df {
+
+    rectangle "Gestione docenti" {
+
+      usecase "UC07\nRicerca docente" as UC07
+      usecase "UC06\nVisualizzazione docenti" as UC06
+      usecase "UC05\nCancellazione docente" as UC05
+      usecase "UC04\nModifica docente" as UC04
+      usecase "UC03\nInserimento docente" as UC03
+
+    }
+
+  }
+  
+  Operatore -- UC03
+  Operatore -- UC04
+  Operatore -- UC05
+  Operatore -- UC06
+  Operatore -- UC07
+
+@enduml
