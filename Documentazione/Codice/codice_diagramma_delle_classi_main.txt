@@ -1,0 +1,33 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle folder
+
+  abstract class Application {
+    + {abstract} start(stage: Stage): void
+    + {static} launch(args: String[]): void
+  }
+
+package "main" {
+  class Main {
+    + start(stage: Stage): void
+    + {static} main(args: String[]): void
+  }
+}
+
+package "controller" {
+  class LoginController
+}
+
+package "archivio" {
+  class GestoreDati
+}
+
+package "gestori" {
+}
+
+Main --|> Application
+Main ..> LoginController : <<use>>
+Main ..> GestoreDati : <<create>>
+Main ..> gestori : <<create>>
+Main ..> Exception : <<throws>>
+@enduml

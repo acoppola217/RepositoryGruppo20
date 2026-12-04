@@ -1,0 +1,137 @@
+@startuml
+
+' --- Impaginazione ottimizzata per A4 Verticale (2480x3508 px a 300 DPI) ---
+top to bottom direction
+skinparam pageMargin 10
+skinparam pageExternalColor white
+skinparam dpi 300
+scale max 2480 width
+scale max 3508 height
+
+skinparam packageStyle folder
+' skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam padding 2
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 9
+
+skinparam class {
+  BackgroundColor #F8F9FA
+  BorderColor #2C3E50
+  ArrowColor #2C3E50
+  HeaderBackgroundColor #E9ECEF
+}
+
+' ================= PACKAGE GESTORI =================
+package "gestori" {
+
+  class GestorePrenotazione {
+    - gestoreDati: GestoreDati
+    --
+    + GestorePrenotazione(gestoreDati: GestoreDati)
+    + verificaInserimento(codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, data: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, adesso: LocalDateTime): void
+    + inserisciPrenotazione(codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, data: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, adesso: LocalDateTime): void
+    + verificaInserimento(codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, data: LocalDate, dataTermineSerie: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, adesso: LocalDateTime): void
+    + inserisciPrenotazione(codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, data: LocalDate, dataTermineSerie: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, adesso: LocalDateTime): void
+    + verificaModifica(id: int, codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, data: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, adesso: LocalDateTime): void
+    + modificaPrenotazione(id: int, codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, data: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, adesso: LocalDateTime): void
+    + verificaModificaSerie(id: int, codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, oraInizio: LocalTime,\n  oraFine: LocalTime, adesso: LocalDateTime): void
+    + modificaSerieFutura(id: int, codiceAula: String, emailDocente: String,\n  tipo: TipoAttivita, nome: String, oraInizio: LocalTime,\n  oraFine: LocalTime, adesso: LocalDateTime): void
+    + eliminaPrenotazione(id: int, adesso: LocalDateTime): void
+    + eliminaSerieFutura(id: int, adesso: LocalDateTime): void
+    + ricercaPerAula(codiceAula: String): List<Prenotazione>
+    + ricercaPerDocente(emailDocente: String): List<Prenotazione>
+    + getPrenotazioniTotali(): List<Prenotazione>
+    + getPrenotazioniGiornata(data: LocalDate): List<Prenotazione>
+    + getPrenotazioniInProgramma(adesso: LocalDateTime): List<Prenotazione>
+    - verificaConflitti(candidate: List<Prenotazione>, idEsclusi: Set<Integer>): void
+    - generaOccorrenze(aula: Aula, docente: Docente, tipo: TipoAttivita,\n  nome: String, data: LocalDate, dataTermineSerie: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, idSerie: int): List<Prenotazione>
+    - validaDataTermine(data: LocalDate, dataTermineSerie: LocalDate): void
+    - selezionaFuture(p: Prenotazione, adesso: LocalDateTime): List<Prenotazione>
+    - validaDati(codiceAula: String, emailDocente: String, tipo: TipoAttivita,\n  nome: String, data: LocalDate, oraInizio: LocalTime,\n  oraFine: LocalTime, adesso: LocalDateTime): void
+  }
+
+  class GestoreAula {
+    - gestoreDati: GestoreDati
+    --
+    + GestoreAula(gestoreDati: GestoreDati)
+    + verificaInserimento(codice: String, nome: String,\n  edificio: String, piano: int, capienza: int): void
+    + inserisciAula(codice: String, nome: String,\n  edificio: String, piano: int, capienza: int): void
+    + verificaModifica(codice: String, nome: String,\n  edificio: String, piano: int, capienza: int): void
+    + modificaAula(codice: String, nome: String,\n  edificio: String, piano: int, capienza: int): void
+    + verificaEliminazione(codice: String, adesso: LocalDateTime): void
+    + eliminaAula(codice: String, adesso: LocalDateTime): void
+    + ricercaPerNome(testo: String): List<Aula>
+    + ricercaPerCodice(testo: String): List<Aula>
+    + ricercaPerCapienzaMinima(capienzaMinima: int): List<Aula>
+    + ricercaAuleDisponibili(data: LocalDate, oraInizio: LocalTime, oraFine: LocalTime): List<Aula>
+    + getAuleTotali(): List<Aula>
+    + getAuleLibereGiornata(data: LocalDate): List<Aula>
+  }
+
+  class GestoreDocente {
+    - gestoreDati: GestoreDati
+    --
+    + GestoreDocente(gestoreDati: GestoreDati)
+    + verificaInserimento(email: String, nome: String, cognome: String): void
+    + inserisciDocente(email: String, nome: String, cognome: String): void
+    + verificaModifica(email: String, nome: String, cognome: String): void
+    + modificaDocente(email: String, nome: String, cognome: String): void
+    + verificaEliminazione(email: String, adesso: LocalDateTime): void
+    + eliminaDocente(email: String, adesso: LocalDateTime): void
+    + ricercaDocente(testo: String): List<Docente>
+    + getDocentiTotali(): List<Docente>
+  }
+
+  class GestoreAutenticazione {
+    - {static} MAX_TENTATIVI: int = 3 {readOnly}
+    - credenziali: Credenziali {readOnly}
+    - tentativiErrati: int
+    - autenticato: boolean
+    --
+    + GestoreAutenticazione(c: Credenziali)
+    + autentica(email: String, password: String): void
+    + logout(): void
+    + isAutenticato(): boolean
+    + getTentativiResidui(): int
+  }
+}
+
+' ================= PACKAGE ESTERNI (Vuoti) =================
+package "archivio" {
+}
+
+package "entita" {
+}
+
+package "eccezioni" {
+}
+
+' ================= RELAZIONI VERSO PACKAGE "archivio" =================
+GestorePrenotazione "1" --> "1" archivio : -gestoreDati
+GestoreAula "1" --> "1" archivio : -gestoreDati
+GestoreDocente "1" --> "1" archivio : -gestoreDati
+
+' ================= RELAZIONI VERSO PACKAGE "entita" =================
+GestorePrenotazione ..> entita : <<use>>
+GestoreAula ..> entita : <<use>>
+GestoreDocente ..> entita : <<use>>
+GestoreAutenticazione "1" --> "1" entita : -credenziali
+
+' ================= RELAZIONI VERSO PACKAGE "eccezioni" =================
+GestorePrenotazione ..> eccezioni : <<throws>>
+GestoreAula ..> eccezioni : <<throws>>
+GestoreDocente ..> eccezioni : <<throws>>
+GestoreAutenticazione ..> eccezioni : <<throws>>
+
+' ================= VINCOLI DI IMPAGINAZIONE A4 VERTICALE =================
+GestorePrenotazione -[hidden]right- GestoreAula
+GestoreAula -[hidden]down- GestoreDocente
+GestoreDocente -[hidden]down- GestoreAutenticazione
+
+archivio -[hidden]right- entita
+entita -[hidden]right- eccezioni
+
+@enduml
