@@ -1,0 +1,95 @@
+@startuml
+
+left to right direction
+skinparam dpi 300
+scale max 2480 width
+scale max 3508 height
+
+
+
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam nodesep 14
+skinparam ranksep 65
+
+
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor #000000
+    ArrowColor #000000
+    HeaderBackgroundColor #EBF5FB
+}
+
+class Exception #F4F6F7
+
+package "eccezioni" {
+
+    class UniBookException {
+        + UniBookException()
+        + UniBookException(msg: String)
+    }
+
+    class ArchivioException {
+        + ArchivioException()
+        + ArchivioException(msg: String)
+    }
+
+    class AutenticazioneException {
+        + AutenticazioneException()
+        + AutenticazioneException(msg: String)
+    }
+
+    class CancellazioneNegataException {
+        + CancellazioneNegataException()
+        + CancellazioneNegataException(msg: String)
+    }
+
+    class CredenzialiFileException {
+        + CredenzialiFileException()
+        + CredenzialiFileException(msg: String)
+    }
+
+    class DatiNonValidiException {
+        + DatiNonValidiException()
+        + DatiNonValidiException(msg: String)
+    }
+
+    class ElementoDuplicatoException {
+        + ElementoDuplicatoException()
+        + ElementoDuplicatoException(msg: String)
+    }
+
+    class ElementoNonTrovatoException {
+        + ElementoNonTrovatoException()
+        + ElementoNonTrovatoException(msg: String)
+    }
+
+    class MaxTentativiSuperatiException {
+        + MaxTentativiSuperatiException()
+        + MaxTentativiSuperatiException(msg: String)
+    }
+
+    class ModificaNegataException {
+        + ModificaNegataException()
+        + ModificaNegataException(msg: String)
+    }
+
+    class SovrapposizionePrenotazioneException {
+        + SovrapposizionePrenotazioneException()
+        + SovrapposizionePrenotazioneException(msg: String)
+    }
+
+    Exception <|-- UniBookException
+    UniBookException <|-- ArchivioException
+    UniBookException <|-- AutenticazioneException
+    UniBookException <|-- CancellazioneNegataException
+    UniBookException <|-- CredenzialiFileException
+    UniBookException <|-- DatiNonValidiException
+    UniBookException <|-- ElementoDuplicatoException
+    UniBookException <|-- ElementoNonTrovatoException
+    UniBookException <|-- MaxTentativiSuperatiException
+    UniBookException <|-- ModificaNegataException
+    UniBookException <|-- SovrapposizionePrenotazioneException
+}
+
+@enduml

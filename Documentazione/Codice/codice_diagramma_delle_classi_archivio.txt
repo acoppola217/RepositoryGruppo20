@@ -1,0 +1,86 @@
+@startuml
+
+top to bottom direction
+skinparam pageMargin 10
+skinparam pageExternalColor white
+skinparam dpi 300
+scale max 2480 width
+scale max 3508 height
+
+skinparam nodesep 50
+skinparam ranksep 60
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 11
+
+skinparam class {
+  BackgroundColor #F8F9FA
+  BorderColor #2C3E50
+  ArrowColor #2C3E50
+  HeaderBackgroundColor #E9ECEF
+}
+
+interface Serializable <<interface>>
+
+package "entita" {
+  class Aula
+  class Docente
+  class Prenotazione
+  class Credenziali
+}
+
+package "eccezioni" {
+  class ArchivioException <<exception>>
+  class CredenzialiFileException <<exception>>
+}
+
+package "archivio" {
+
+  class GestoreDati {
+    - fileDati: File
+    - fileCredenziali: File
+    - archivio: Archivio
+    --
+    + GestoreDati(fileDati: File, fileCredenziali: File)
+    + getArchivio(): Archivio
+    + caricaArchivio(): void
+    + salvaArchivio(): void
+    + leggiCredenziali(): Credenziali
+  }
+
+  class Archivio {
+    - ultimoID: int
+    - ultimoSerie: int
+    - docenti: Map<String, Docente>
+    - aule: TreeMap<String, Aula>
+    - prenotazioni: Map<Integer, Prenotazione>
+    --
+    + Archivio()
+    + getDocenti(): Map<String, Docente>
+    + getAule(): TreeMap<String, Aula>
+    + getPrenotazioni(): Map<Integer, Prenotazione>
+    + nuovoIDPrenotazione(): int
+    + nuovoIDSerie(): int
+  }
+}
+
+' Realizzazione interfacce
+Archivio ..|> Serializable : <<implements>>
+
+' Associazione tra GestoreDati e Archivio (attributo privato archivio)
+GestoreDati "1" --> "0..1" Archivio : -archivio
+
+' Aggregazioni / Associazioni di Archivio
+Archivio "1" o--> "0..*" Docente : -docenti\n(contiene)
+Archivio "1" o--> "0..*" Aula : -aule\n(contiene)
+Archivio "1" o--> "0..*" Prenotazione : -prenotazioni\n(contiene)
+
+' Dipendenze di GestoreDati
+GestoreDati ..> Credenziali : <<use>>\nleggiCredenziali
+GestoreDati ..> ArchivioException : <<throws>>
+GestoreDati ..> CredenzialiFileException : <<throws>>
+
+' Aiuto layout per evitare sovrapposizioni
+Credenziali -[hidden]right- Docente
+
+@enduml
