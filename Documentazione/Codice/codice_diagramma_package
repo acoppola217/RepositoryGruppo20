@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+skinparam packageStyle folder
+skinparam linetype ortho
+
+package it {
+  package unibook {
+    package app {
+
+      package main {
+      }
+
+      package interfacciaUtente {
+        package view {
+        }
+        package controller {
+        }
+      }
+
+      package gestori {
+      }
+
+      package archivio {
+      }
+
+      package entita {
+      }
+
+      package eccezioni {
+      }
+
+    }
+  }
+}
+
+main ..> interfacciaUtente
+main ..> gestori
+main ..> archivio
+main ..> entita
+main ..> eccezioni
+
+interfacciaUtente ..> gestori
+interfacciaUtente ..> entita
+interfacciaUtente ..> eccezioni
+
+gestori ..> archivio
+gestori ..> eccezioni
+
+archivio ..> entita
+archivio ..> eccezioni
+
+entita ..> eccezioni
+
+@enduml
