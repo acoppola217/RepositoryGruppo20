@@ -66,6 +66,9 @@ public class GestoreDati {
      * @post Se il file esiste ed è leggibile, l'archivio contiene i dati letti dal file.
      * @post Se il file non esiste, viene creato un archivio vuoto e salvato su un nuovo file.
      * @post Se il file esiste ma non è leggibile, viene segnalato un errore e il file non viene sovrascritto.
+     * 
+     * @throws ArchivioException Se il file dei dati esiste ma non è leggibile,
+     *         oppure se non esiste e non è possibile creare il nuovo file.
      */
     public void caricaArchivio() throws ArchivioException{}
     
@@ -79,6 +82,8 @@ public class GestoreDati {
      * @post Se il salvataggio non viene completato, viene segnalato un errore e il file
      *       conserva l'ultimo stato salvato correttamente.
      *
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine.
+     * 
      * @see GestorePrenotazione, GestoreDocente, GestoreAula
      */
     public void salvaArchivio() throws ArchivioException{}
@@ -93,6 +98,8 @@ public class GestoreDati {
      *
      * @return Le credenziali (e-mail e password) lette dal file.
      * @post Se il file non esiste o non è leggibile, viene segnalato un errore.
+     * 
+     * @throws CredenzialiFileException Se il file delle credenziali non esiste o non è leggibile.
      *
      * @see GestoreAutenticazione
      */
