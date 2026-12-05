@@ -8,57 +8,76 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane id="AnchorPane" prefHeight="680.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.GestionePrenotazioniController">
    <children>
-      <Button fx:id="aggiungiButton" layoutX="818.0" layoutY="621.0" mnemonicParsing="false" onAction="#aggiungiPrenotazione" text="Aggiungi" />
-      <Label layoutX="23.0" layoutY="32.0" text="Gestione delle Prenotazioni">
-         <font>
-            <Font size="30.0" />
-         </font>
-      </Label>
-      <TableView fx:id="prenotazioniTable" layoutX="23.2" layoutY="166.0" prefHeight="428.0" prefWidth="1054.0" AnchorPane.leftAnchor="23.0" AnchorPane.rightAnchor="23.0">
-         <columns>
-            <TableColumn fx:id="IdColumn" prefWidth="50.39999312162399" text="ID" />
-            <TableColumn fx:id="aulaColumn" prefWidth="119.19998168945312" text="Aula Prenotata" />
-            <TableColumn fx:id="docenteColumn" prefWidth="152.79995727539062" text="Docente responsabile" />
-            <TableColumn fx:id="attivitaColumn" prefWidth="128.0" text="Tipo di attività" />
-            <TableColumn fx:id="nomeAttivitaColumn" prefWidth="206.4000244140625" text="Denominazione attività" />
-            <TableColumn fx:id="dataColumn" prefWidth="94.4000244140625" text="Data" />
-            <TableColumn fx:id="oraInizioColumn" prefWidth="92.79998779296875" text="Ora inizio" />
-            <TableColumn fx:id="oraFineColumn" prefWidth="77.60003662109375" text="Ora fine" />
-            <TableColumn fx:id="ricorrenzaColumn" prefWidth="110.40020751953125" text="Ricorrenza" />
-         </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
-      </TableView>
-      <Button fx:id="indietroButton" layoutX="32.0" layoutY="621.0" mnemonicParsing="false" onAction="#daGestionePrenotazioniAHomepage" text="Indietro" />
-      <Button fx:id="modificaButton" layoutX="905.0" layoutY="621.0" mnemonicParsing="false" onAction="#modificaPrenotazione" text="Modifica" />
-      <Button fx:id="eliminaButton" layoutX="989.0" layoutY="621.0" mnemonicParsing="false" onAction="#eliminaPrenotazione" text="Elimina" />
-      <HBox layoutX="23.0" layoutY="98.0" prefHeight="46.0" prefWidth="522.0" spacing="30.0">
+      <VBox layoutX="23.0" layoutY="19.0" spacing="30.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="40.0">
          <children>
-            <VBox prefHeight="200.0" prefWidth="100.0">
+            <HBox alignment="CENTER_LEFT">
                <children>
-                  <Label text="Aula" />
-                  <TextField fx:id="aulaField" />
+                  <Label text="Gestione delle Prenotazioni">
+                     <font>
+                        <Font size="30.0" />
+                     </font>
+                  </Label>
+                  <Region prefHeight="18.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logout" text="Logout" />
+               </children>
+            </HBox>
+            <VBox spacing="20.0">
+               <children>
+                  <HBox prefHeight="46.0" prefWidth="522.0" spacing="30.0">
+                     <children>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <Label text="Aula" />
+                              <TextField fx:id="aulaField" />
+                           </children>
+                        </VBox>
+                        <VBox prefHeight="200.0" prefWidth="100.0">
+                           <children>
+                              <Label text="Docente" />
+                              <TextField fx:id="docenteField" />
+                           </children>
+                        </VBox>
+                        <Button fx:id="ricercaButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#ricercaPrenotazioni" text="Ricerca" textAlignment="CENTER">
+                           <HBox.margin>
+                              <Insets left="25.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="prenotazioniTable" prefHeight="550.0" prefWidth="1054.0">
+                     <columns>
+                        <TableColumn fx:id="IdColumn" prefWidth="50.39999312162399" text="ID" />
+                        <TableColumn fx:id="aulaColumn" prefWidth="119.19998168945312" text="Aula Prenotata" />
+                        <TableColumn fx:id="docenteColumn" prefWidth="152.79995727539062" text="Docente responsabile" />
+                        <TableColumn fx:id="attivitaColumn" prefWidth="128.0" text="Tipo di attività" />
+                        <TableColumn fx:id="nomeAttivitaColumn" prefWidth="206.4000244140625" text="Denominazione attività" />
+                        <TableColumn fx:id="dataColumn" prefWidth="94.4000244140625" text="Data" />
+                        <TableColumn fx:id="oraInizioColumn" prefWidth="92.79998779296875" text="Ora inizio" />
+                        <TableColumn fx:id="oraFineColumn" prefWidth="77.60003662109375" text="Ora fine" />
+                        <TableColumn fx:id="ricorrenzaColumn" prefWidth="110.40020751953125" text="Ricorrenza" />
+                     </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button fx:id="indietroButton" mnemonicParsing="false" onAction="#daGestionePrenotazioniAHomepage" text="Indietro" />
+                        <Region prefHeight="0.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="aggiungiButton" mnemonicParsing="false" onAction="#aggiungiPrenotazione" text="Aggiungi" />
+                        <Button fx:id="modificaButton" mnemonicParsing="false" onAction="#modificaPrenotazione" text="Modifica" />
+                        <Button fx:id="eliminaButton" mnemonicParsing="false" onAction="#eliminaPrenotazione" text="Elimina" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
-            <VBox prefHeight="200.0" prefWidth="100.0">
-               <children>
-                  <Label text="Docente" />
-                  <TextField fx:id="docenteField" />
-               </children>
-            </VBox>
-            <Button fx:id="ricercaButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#ricercaPrenotazioni" text="Ricerca" textAlignment="CENTER">
-               <HBox.margin>
-                  <Insets left="25.0" top="10.0" />
-               </HBox.margin>
-            </Button>
          </children>
-      </HBox>
-      <Button fx:id="logoutButton" layoutX="1025.0" layoutY="19.0" mnemonicParsing="false" onAction="#logout" text="Logout" />
+      </VBox>
    </children>
 </AnchorPane>

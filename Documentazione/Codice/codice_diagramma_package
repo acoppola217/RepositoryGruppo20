@@ -1,6 +1,5 @@
 @startuml
 left to right direction
-skinparam packageStyle folder
 skinparam linetype ortho
 
 package it {
@@ -11,9 +10,9 @@ package it {
       }
 
       package interfacciaUtente {
-        package view {
-        }
         package controller {
+        }
+        package view {
         }
       }
 
@@ -33,22 +32,21 @@ package it {
   }
 }
 
-main ..> interfacciaUtente
-main ..> gestori
-main ..> archivio
-main ..> entita
-main ..> eccezioni
+main ..> controller : <<use>>
+main ..> gestori : <<create>>
+main ..> archivio : <<create>>
+main ..> entita : <<use>>
 
-interfacciaUtente ..> gestori
-interfacciaUtente ..> entita
-interfacciaUtente ..> eccezioni
+controller ..> view : <<use>>
+controller ..> gestori : <<use>>
+controller ..> entita : <<use>>
+controller ..> eccezioni : <<use>>
 
-gestori ..> archivio
-gestori ..> eccezioni
+gestori ..> archivio : <<use>>
+gestori ..> entita : <<use>>
+gestori ..> eccezioni : <<throws>>
 
-archivio ..> entita
-archivio ..> eccezioni
-
-entita ..> eccezioni
+archivio ..> entita : <<use>>
+archivio ..> eccezioni : <<throws>>
 
 @enduml
