@@ -25,7 +25,7 @@ import java.util.List;
  */
 public class GestoreDocente {
 
-    private GestoreDati gestoreDati;  ///<< Gestore usato per accedere all'archivio.
+    private GestoreDati gestoreDati;  ///< Gestore usato per accedere all'archivio.
 
     /**
      * @brief Crea il gestore dei docenti.
@@ -50,6 +50,9 @@ public class GestoreDocente {
      * @param[in] cognome Cognome del docente.
      *
      * @post L'archivio non viene modificato.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail ha un formato non valido.
+     * @throws ElementoDuplicatoException Se esiste già un docente con la stessa e-mail, anche se eliminato.
      */
     public void verificaInserimento(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException {
 
@@ -67,10 +70,15 @@ public class GestoreDocente {
      * @param[in] cognome Cognome del docente.
      *
      * @pre Tutti i dati inseriti sono presenti e validi.
-     * @pre Non deve esistere già un docente con la stessa e-mail.
+     * @pre Non deve esistere già un docente con la stessa e-mail, anche se eliminato.
      * @post Il nuovo docente viene aggiunto all'archivio con stato di eliminazione false.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     * @post L'e-mail del docente viene memorizzata in minuscolo.
+     * 
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail ha un formato non valido.
+     * @throws ElementoDuplicatoException Se esiste già un docente con la stessa e-mail, anche se eliminato.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void inserisciDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
@@ -90,6 +98,9 @@ public class GestoreDocente {
      * @param[in] cognome Nuovo cognome.
      *
      * @post L'archivio non viene modificato.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto.
+     * @throws ElementoNonTrovatoException Se il docente con l'e-mail specificata non esiste o è eliminato.
      */
     public void verificaModifica(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException {
 
@@ -107,10 +118,14 @@ public class GestoreDocente {
      * @param[in] cognome Nuovo cognome.
      *
      * @pre I nuovi dati sono presenti e validi.
-     * @pre Deve esistere un docente con l'e-mail specificata.
+     * @pre Deve esistere un docente non eliminato con l'e-mail specificata.
      * @post Il nome e il cognome del docente vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto.
+     * @throws ElementoNonTrovatoException Se il docente con l'e-mail specificata non esiste o è eliminato.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void modificaDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
@@ -127,7 +142,11 @@ public class GestoreDocente {
      * @param[in] email E-mail del docente da eliminare.
      * @param[in] adesso Data e ora attuali, usate per stabilire quali prenotazioni non sono concluse.
      * 
+     * @pre adesso non è null.
      * @post L'archivio non viene modificato.
+     *
+     * @throws ElementoNonTrovatoException Se il docente con l'e-mail specificata non esiste o è eliminato.
+     * @throws CancellazioneNegataException Se il docente ha prenotazioni in corso o future.
      */
     public void verificaEliminazione(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException{
         //da implementare
@@ -147,11 +166,16 @@ public class GestoreDocente {
      * @param[in] email E-mail del docente da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
      *
-     * @pre Deve esistere un docente con l'e-mail specificata.
+     * @pre Deve esistere un docente non eliminato con l'e-mail specificata.
      * @pre Il docente non deve avere prenotazioni non ancora concluse.
+     * @pre adesso non è null.
      * @post Il docente risulta eliminato.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws ElementoNonTrovatoException Se il docente con l'e-mail specificata non esiste o è eliminato.
+     * @throws CancellazioneNegataException Se il docente ha prenotazioni in corso o future.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void eliminaDocente(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
@@ -166,6 +190,8 @@ public class GestoreDocente {
      * I docenti eliminati non vengono restituiti.
      *
      * @param[in] testo Testo da cercare.
+     * 
+     * @pre testo non è null.
      * @return La lista dei docenti trovati ordinata per cognome e nome; vuota se nessun docente corrisponde alla ricerca; se testo è vuoto, tutti i docenti non eliminati.
      */
     public List<Docente> ricercaDocente(String testo) {
