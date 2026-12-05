@@ -4,7 +4,7 @@ Applicazione desktop per la prenotazione delle aule universitarie.
 Progetto del corso di Ingegneria del Software, C.d.L. Ingegneria Informatica, A.A.2026/27, 
 Università degli studi di Salerno (gruppo 20).
 
-# Funzionalità
+## Funzionalità
 
 - Accesso dell'operatore con credenziali (massimo 3 tentativi)
 - Gestione di docenti e aule: inserimento, modifica, eliminazione, ricerca
@@ -13,14 +13,14 @@ Università degli studi di Salerno (gruppo 20).
 - Ricerca delle aule libere in una fascia oraria
 - Salvataggio dei dati su file
 
-# Tecnologie
+## Tecnologie
 
 - Java 8 e JavaFX (interfaccia in FXML)
 - Maven
 - JUnit per i test
 - Doxygen per la documentazione del codice
 
-# Architettura
+## Architettura
 
 Il sistema adotta un'architettura a livelli con interfaccia grafica 
 basata sul pattern MVC (Model-View-Controller).
@@ -31,7 +31,4 @@ delle entità e della gestione dei dati.
 
 ## Autori
 
-Gruppo 20: 
--Bossone Agata
--Coppola Andrea
--Cucciniello Chiara
+Gruppo 20: Bossone Agata, Coppola Andrea, Cucciniello Chiara.
