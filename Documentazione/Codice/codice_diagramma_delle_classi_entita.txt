@@ -1,0 +1,160 @@
+@startuml
+
+top to bottom direction
+skinparam pageMargin 10
+skinparam pageExternalColor white
+skinparam dpi 300
+scale max 2480 width
+scale max 3508 height
+
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam padding 2
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 9
+
+skinparam class {
+  BackgroundColor #F8F9FA
+  BorderColor #2C3E50
+  ArrowColor #2C3E50
+  HeaderBackgroundColor #E9ECEF
+}
+
+interface Serializable <<interface>>
+interface "Comparable<T>" as Comparable <<interface>> {
+  + compareTo(o: T): int
+}
+
+package "entita" {
+
+  enum TipoAttivita <<enumeration>> {
+    LEZIONE
+    ESAME
+    SEMINARIO
+    ALTRO
+    --
+    - etichetta: String {readOnly}
+    --
+    ~ TipoAttivita(etichetta: String)
+    + toString(): String
+  }
+
+  class Aula {
+    - id: String {readOnly}
+    - nome: String
+    - edificio: String
+    - piano: int
+    - capienza: int
+    - eliminato: boolean
+    --
+    + Aula(id: String, nome: String, edificio: String, piano: int, capienza: int)
+    + getId(): String
+    + getNome(): String
+    + getEdificio(): String
+    + getPiano(): int
+    + getCapienza(): int
+    + isEliminato(): boolean
+    + setNome(nome: String): void
+    + setEdificio(edificio: String): void
+    + setPiano(piano: int): void
+    + setCapienza(capienza: int): void
+    + setEliminato(eliminato: boolean): void
+    + equals(obj: Object): boolean
+    + hashCode(): int
+    + toString(): String
+  }
+
+  class Docente {
+    - email: String {readOnly}
+    - nome: String
+    - cognome: String
+    - eliminato: boolean
+    --
+    + Docente(email: String, nome: String, cognome: String)
+    + getEmail(): String
+    + getNome(): String
+    + getCognome(): String
+    + isEliminato(): boolean
+    + setNome(nome: String): void
+    + setCognome(cognome: String): void
+    + setEliminato(eliminato: boolean): void
+    + equals(obj: Object): boolean
+    + hashCode(): int
+    + compareTo(d: Docente): int
+    + toString(): String
+  }
+
+  class Prenotazione {
+    - id: int {readOnly}
+    - idSerie: int
+    - aula: Aula
+    - docente: Docente
+    - tipo: TipoAttivita
+    - nome: String
+    - data: LocalDate
+    - dataTermineSerie: LocalDate
+    - oraInizio: LocalTime
+    - oraFine: LocalTime
+    --
+    + Prenotazione(id: int, idSerie: int, aula: Aula, docente: Docente,\n  tipo: TipoAttivita, nome: String, data: LocalDate,\n  oraInizio: LocalTime, oraFine: LocalTime, dataTermineSerie: LocalDate)
+    + getId(): int
+    + getIdSerie(): int
+    + getAula(): Aula
+    + getDocente(): Docente
+    + getTipo(): TipoAttivita
+    + getNome(): String
+    + getData(): LocalDate
+    + getDataTermineSerie(): LocalDate
+    + getOraInizio(): LocalTime
+    + getOraFine(): LocalTime
+    + isRicorrente(): boolean
+    + setAula(aula: Aula): void
+    + setDocente(docente: Docente): void
+    + setTipo(tipo: TipoAttivita): void
+    + setNome(nome: String): void
+    + setData(data: LocalDate): void
+    + setOraInizio(oraInizio: LocalTime): void
+    + setOraFine(oraFine: LocalTime): void
+    + equals(obj: Object): boolean
+    + hashCode(): int
+    + toString(): String
+    + compareTo(p: Prenotazione): int
+    + appartieneSerie(p: Prenotazione): boolean
+    + staccaDallaSerie(): void
+    + siSovrappone(p: Prenotazione): boolean
+    + isIniziata(adesso: LocalDateTime): boolean
+    + isConclusa(adesso: LocalDateTime): boolean
+  }
+
+  class Credenziali {
+    - email: String {readOnly}
+    - password: String {readOnly}
+    --
+    + Credenziali(email: String, password: String)
+    + getEmail(): String
+    + getPassword(): String
+  }
+}
+
+' Realizzazione interfacce
+Aula ..|> Serializable : <<implements>>
+Docente ..|> Serializable : <<implements>>
+Docente ..|> Comparable : <<implements>>
+Prenotazione ..|> Serializable : <<implements>>
+Prenotazione ..|> Comparable : <<implements>>
+
+' Associazioni unidirezionali di Prenotazione
+Prenotazione "0..*" --> "1" Aula : -aula\n(si svolge in)
+Prenotazione "0..*" --> "1" Docente : -docente\n(tenuta da)
+Prenotazione "0..*" --> "1" TipoAttivita : -tipo\n(classificata come)
+
+' Auto-dipendenza
+Prenotazione ..> Prenotazione : <<use>>\nappartieneSerie / siSovrappone / compareTo
+
+' Ottimizzazione layout A4: affianca le entità collegate per bilanciare larghezza e altezza
+Aula -[hidden]right- Docente
+Docente -[hidden]right- TipoAttivita
+TipoAttivita -[hidden]down- Credenziali
+
+@enduml

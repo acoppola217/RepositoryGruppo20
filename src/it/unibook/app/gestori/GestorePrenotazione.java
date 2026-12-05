@@ -46,7 +46,7 @@ public class GestorePrenotazione {
         //da implementare
 
     }
-    
+
     /**
      * @brief Verifica i dati di una nuova prenotazione singola senza modificare l'archivio.
      *
@@ -63,6 +63,10 @@ public class GestorePrenotazione {
      * @param[in] adesso La data e l'ora attuali.
      *
      * @post L'archivio non viene modificato.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è nel passato.
+     * @throws ElementoNonTrovatoException Se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws SovrapposizionePrenotazioneException Se la prenotazione si sovrappone a un'altra della stessa aula o dello stesso docente.
      */
     public void verificaInserimento(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException {
         //da implementare
@@ -91,36 +95,16 @@ public class GestorePrenotazione {
      * @post La nuova prenotazione viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è nel passato.
+     * @throws ElementoNonTrovatoException Se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws SovrapposizionePrenotazioneException Se la prenotazione si sovrappone a un'altra della stessa aula o dello stesso docente.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
 
         //da implementare
 
-    }
-    
-    /**
-     * @brief Verifica i dati di una nuova serie di prenotazioni settimanali senza modificare l'archivio.
-     *
-     * Va chiamato dal controller prima di chiedere la conferma all'operatore.
-     * Esegue gli stessi controlli dell'inserimento della serie: genera le occorrenze
-     * e verifica i dati, la data di termine (non precedente alla prima occorrenza e non oltre un anno)
-     * e le sovrapposizioni di ciascuna occorrenza.
-     *
-     * @param[in] codiceAula Il codice dell'aula.
-     * @param[in] emailDocente L'e-mail del docente.
-     * @param[in] tipo Il tipo di attività.
-     * @param[in] nome Il nome dell'attività.
-     * @param[in] data Il giorno della prima prenotazione.
-     * @param[in] dataTermineSerie L'ultimo giorno della serie.
-     * @param[in] oraInizio L'ora di inizio.
-     * @param[in] oraFine L'ora di fine.
-     * @param[in] adesso La data e l'ora attuali.
-     *
-     * @post L'archivio non viene modificato.
-     */
-    public void verificaInserimento(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalDate dataTermineSerie, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException {
-
-        //da implementare
     }
 
     /**
@@ -152,13 +136,18 @@ public class GestorePrenotazione {
      * @post Tutte le prenotazioni della serie vengono aggiunte all'archivio, oppure non ne viene aggiunta nessuna.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio, la data di termine precede quella iniziale o è successiva di oltre un anno, oppure la prima prenotazione è nel passato.
+     * @throws ElementoNonTrovatoException Se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws SovrapposizionePrenotazioneException Se almeno un'occorrenza si sovrappone a un'altra prenotazione della stessa aula o dello stesso docente; non viene inserita nessuna occorrenza.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalDate dataTermineSerie, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
 
         //da implementare
 
     }
-    
+
     /**
      * @brief Verifica i nuovi dati di una prenotazione senza modificare l'archivio.
      *
@@ -179,6 +168,11 @@ public class GestorePrenotazione {
      * @param[in] adesso La data e l'ora attuali.
      *
      * @post L'archivio non viene modificato.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è spostata nel passato.
+     * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws ModificaNegataException Se la prenotazione è già iniziata, cioè in corso o conclusa.
+     * @throws SovrapposizionePrenotazioneException Se la modifica crea una sovrapposizione per la stessa aula o lo stesso docente.
      */
     public void verificaModifica(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException {
 
@@ -210,13 +204,19 @@ public class GestorePrenotazione {
      * @post Se apparteneva a una serie, la prenotazione diventa singola.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è spostata nel passato.
+     * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws ModificaNegataException Se la prenotazione è già iniziata, cioè in corso o conclusa.
+     * @throws SovrapposizionePrenotazioneException Se la modifica crea una sovrapposizione per la stessa aula o lo stesso docente.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void modificaPrenotazione(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException, ArchivioException {
 
         //da implementare
 
     }
-    
+
     /**
      * @brief Verifica le modifiche a tutte le occorrenze future di una serie senza modificare l'archivio.
      *
@@ -238,6 +238,11 @@ public class GestorePrenotazione {
      * @param[in] adesso La data e l'ora attuali.
      *
      * @post L'archivio non viene modificato.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio.
+     * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws ModificaNegataException Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa.
+     * @throws SovrapposizionePrenotazioneException Se almeno un'occorrenza futura modificata si sovrappone a un'altra prenotazione della stessa aula o dello stesso docente.
      */
     public void verificaModificaSerie(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException {
 
@@ -272,6 +277,12 @@ public class GestorePrenotazione {
      * @post Le date delle prenotazioni rimangono invariate.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio.
+     * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws ModificaNegataException Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa.
+     * @throws SovrapposizionePrenotazioneException Se almeno una modifica crea una sovrapposizione per la stessa aula o lo stesso docente; non viene modificata nessuna prenotazione.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void modificaSerieFutura(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException, ArchivioException {
 
@@ -290,6 +301,10 @@ public class GestorePrenotazione {
      * @post La prenotazione viene rimossa dall'archivio.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws ElementoNonTrovatoException Se la prenotazione non esiste.
+     * @throws CancellazioneNegataException Se la prenotazione selezionata è in corso o conclusa.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void eliminaPrenotazione(int id, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
@@ -311,6 +326,10 @@ public class GestorePrenotazione {
      * @post Le prenotazioni future della serie vengono rimosse dall'archivio.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
+     *
+     * @throws ElementoNonTrovatoException Se la prenotazione non esiste.
+     * @throws CancellazioneNegataException Se la prenotazione selezionata è in corso o conclusa.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void eliminaSerieFutura(int id, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
@@ -380,7 +399,7 @@ public class GestorePrenotazione {
         //da implementare
 
     }
-    
+
     /**
      * @brief Controlla che nessuna delle prenotazioni candidate si sovrapponga ad altre prenotazioni.
      *
@@ -402,13 +421,15 @@ public class GestorePrenotazione {
      * @post L'archivio non viene modificato.
      * @post Se esiste almeno una sovrapposizione viene lanciata SovrapposizionePrenotazioneException,
      *       che contiene tutte le prenotazioni in conflitto.
+     *
+     * @throws SovrapposizionePrenotazioneException Se almeno una candidata si sovrappone a un'altra candidata o a una prenotazione non esclusa dell'archivio, per la stessa aula o lo stesso docente.
      */
     private void verificaConflitti(List<Prenotazione> candidate, Set<Integer> idEsclusi) throws SovrapposizionePrenotazioneException {
 
         //da implementare
 
     }
-    
+
     /**
      * @brief Genera le occorrenze settimanali di una serie.
      *
@@ -447,6 +468,8 @@ public class GestorePrenotazione {
      * @param[in] dataTermineSerie L'ultimo giorno della serie.
      *
      * @pre data e dataTermineSerie non sono null.
+     *
+     * @throws DatiNonValidiException Se la data di termine precede quella iniziale o è successiva di oltre un anno.
      */
     private void validaDataTermine(LocalDate data, LocalDate dataTermineSerie) throws DatiNonValidiException {
 
@@ -491,6 +514,8 @@ public class GestorePrenotazione {
      * @pre nome non è vuoto.
      * @pre oraInizio precede oraFine.
      * @pre La prenotazione non è nel passato.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è nel passato.
      */
     private void validaDati(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException {
 
