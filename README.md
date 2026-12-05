@@ -31,4 +31,7 @@ delle entità e della gestione dei dati.
 
 ## Autori
 
-Gruppo 20: Bossone Agata, Coppola Andrea, Cucciniello Chiara
+Gruppo 20: 
+-Bossone Agata
+-Coppola Andrea
+-Cucciniello Chiara
