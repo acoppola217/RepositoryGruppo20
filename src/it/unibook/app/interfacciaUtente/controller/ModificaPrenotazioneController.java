@@ -33,17 +33,17 @@ public class ModificaPrenotazioneController implements Initializable {
     @FXML
     private TextField attivitaField;
     @FXML
-    private Button modificaButton;
-    @FXML
-    private Button annullaButton;
-    @FXML
-    private DatePicker dataInizio;
+    private DatePicker data;
     @FXML
     private TextField oraInizio;
     @FXML
     private DatePicker dataFine;
     @FXML
     private TextField oraFine;
+    @FXML
+    private Button annullaButton;
+    @FXML
+    private Button modificaButton;
     
     private GestorePrenotazione gestorePrenotazione;
 
@@ -56,11 +56,11 @@ public class ModificaPrenotazioneController implements Initializable {
     }    
 
     @FXML
-    private void inviaModificaPrenotazione(ActionEvent event) {
+    private void annullaModifica(ActionEvent event) {
     }
 
     @FXML
-    private void annullaModifica(ActionEvent event) {
+    private void inviaModificaPrenotazione(ActionEvent event) {
     }
     
     public void setGestorePrenotazione(GestorePrenotazione gp){

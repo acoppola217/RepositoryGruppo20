@@ -6,6 +6,8 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -14,56 +16,70 @@
   <items>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="398.0" prefWidth="438.0">
          <children>
-            <Label alignment="CENTER" layoutX="81.0" layoutY="174.0" prefHeight="55.0" prefWidth="226.0" text="UniBook">
-               <font>
-                  <Font size="48.0" />
-               </font>
-            </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="27.0" layoutY="244.0" prefHeight="44.0" prefWidth="330.0" text="Sistema di gestione per prenotazioni, aule e docenti" textAlignment="CENTER" wrapText="true">
-               <font>
-                  <Font size="15.0" />
-               </font></Label>
+            <VBox alignment="CENTER" layoutX="51.2" layoutY="62.4" maxWidth="-Infinity" prefHeight="286.0" prefWidth="306.0" spacing="15.0" AnchorPane.bottomAnchor="229.0" AnchorPane.leftAnchor="70.0" AnchorPane.rightAnchor="31.0" AnchorPane.topAnchor="229.0">
+               <children>
+                  <VBox alignment="CENTER_LEFT" prefHeight="205.0" prefWidth="326.0" spacing="15.0">
+                     <children>
+                        <ImageView fitHeight="120.0" fitWidth="359.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../../logo.jpeg" />
+                           </image>
+                        </ImageView>
+                        <Label maxWidth="-Infinity" prefHeight="22.0" prefWidth="361.0" text="Sistema di gestione per prenotazioni, aule e docenti" textAlignment="CENTER" wrapText="true">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </Label>
+                        <VBox prefHeight="104.0" prefWidth="326.0" spacing="10.0">
+                           <children>
+                              <Label text="✓  Prenota le aule in pochi clic" />
+                              <Label text="✓  Consulta le disponibilità dei docenti" />
+                              <Label text="✓  Gestisci le tue prenotazioni" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
          </children></AnchorPane>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
          <children>
-            <Label layoutX="110.0" layoutY="43.0" text="Bentornato!">
-               <font>
-                  <Font size="35.0" />
-               </font>
-            </Label>
-            <VBox layoutX="67.0" layoutY="121.0" prefHeight="302.0" prefWidth="270.0">
+            <VBox alignment="CENTER_LEFT" layoutX="67.0" layoutY="61.0" maxWidth="-Infinity" prefHeight="374.0" prefWidth="340.0" spacing="12.0" AnchorPane.bottomAnchor="100.0" AnchorPane.leftAnchor="150.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="100.0">
                <children>
-                  <Label alignment="CENTER" contentDisplay="CENTER" text="Accedi" textAlignment="CENTER">
+                  <Label maxWidth="-Infinity" prefWidth="340.0" text="Bentornato!">
                      <font>
-                        <Font size="21.0" />
+                        <Font size="28.0" />
                      </font>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="100.0" right="67.0" top="5.0" />
+                        <Insets />
                      </VBox.margin>
                   </Label>
-                  <Label text="Email">
+                  <Label maxWidth="-Infinity" prefWidth="340.0" text="Accedi con il tuo account per continuare." textAlignment="CENTER">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
                      <VBox.margin>
-                        <Insets left="5.0" />
+                        <Insets bottom="12.0" />
                      </VBox.margin>
                   </Label>
-                  <TextField fx:id="emailField" prefHeight="26.0" prefWidth="142.0">
+                  <VBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="44.0" prefWidth="340.0">
+                     <children>
+                        <Label alignment="TOP_LEFT" text="Email" />
+                        <TextField fx:id="emailField" alignment="TOP_LEFT" maxWidth="-Infinity" prefHeight="26.0" prefWidth="340.0" promptText="nome@esempio.it" />
+                     </children>
                      <VBox.margin>
-                        <Insets left="20.0" right="20.0" top="5.0" />
+                        <Insets />
                      </VBox.margin>
-                  </TextField>
-                  <Label text="Password">
+                  </VBox>
+                  <VBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="43.0" prefWidth="340.0">
+                     <children>
+                        <Label text="Password" />
+                        <PasswordField fx:id="passwordField" maxWidth="-Infinity" prefHeight="26.0" prefWidth="340.0" promptText="La tua password" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="invioCredenzialiButton" alignment="CENTER" contentDisplay="CENTER" maxWidth="-Infinity" mnemonicParsing="false" onAction="#invioCredenziali" prefHeight="42.0" prefWidth="340.0" text="Accedi">
                      <VBox.margin>
-                        <Insets left="5.0" top="15.0" />
-                     </VBox.margin>
-                  </Label>
-                  <PasswordField fx:id="passwordField">
-                     <VBox.margin>
-                        <Insets left="20.0" right="20.0" top="5.0" />
-                     </VBox.margin>
-                  </PasswordField>
-                  <Button fx:id="invioCredenzialiButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#invioCredenziali" prefHeight="32.0" prefWidth="50.0" text="Invio">
-                     <VBox.margin>
-                        <Insets left="220.0" top="40.0" />
+                        <Insets top="10.0" />
                      </VBox.margin>
                   </Button>
                </children>
