@@ -56,11 +56,9 @@ public class GestoreAula {
      * @param[in] capienza Numero di posti disponibili.
      *
      * @post L'archivio non viene modificato.
-     * 
-     * @throws DatiNonValidiException Se codice, nome o edificio sono null o vuoti, oppure se la capienza non è maggiore di 0.
-     * @throws ElementoDuplicatoException Se esiste già un'aula con lo stesso codice, anche se eliminata.
      *
-     * @see inserisciAula
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
+     * @throws ElementoDuplicatoException Se esiste già un'aula con lo stesso codice, anche se eliminata.
      */
     public void verificaInserimento(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException {
         //da implementare
@@ -74,14 +72,17 @@ public class GestoreAula {
      * @param[in] edificio Edificio in cui si trova.
      * @param[in] piano Piano in cui si trova.
      * @param[in] capienza Numero di posti disponibili.
-     * 
+     *
+     * @pre codice, nome ed edificio non sono null né vuoti.
+     * @pre capienza > 0.
+     * @pre Non deve esistere già un'aula con lo stesso codice.
      * @post La nuova aula viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
-     * 
-     *  @throws DatiNonValidiException Se codice, nome o edificio sono null o vuoti, oppure se la capienza non è maggiore di 0.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
      * @throws ElementoDuplicatoException Se esiste già un'aula con lo stesso codice, anche se eliminata.
-     * @throws ArchivioException Se il salvataggio su file non va a buon fine.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void inserisciAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
 
@@ -102,11 +103,9 @@ public class GestoreAula {
      * @param[in] capienza Nuovo numero di posti.
      *
      * @post L'archivio non viene modificato.
-     * 
-     * @throws DatiNonValidiException Se nome o edificio sono null o vuoti, oppure se la capienza non è maggiore di 0.
-     * @throws ElementoNonTrovatoException Se non esiste un'aula con il codice indicato, oppure se l'aula è eliminata.
      *
-     * @see modificaAula
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
+     * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
      */
     public void verificaModifica(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException {
 
@@ -125,13 +124,16 @@ public class GestoreAula {
      * @param[in] piano Nuovo piano.
      * @param[in] capienza Nuovo numero di posti.
      *
+     * @pre codice identifica un'aula presente e non eliminata.
+     * @pre nome ed edificio non sono null né vuoti.
+     * @pre capienza > 0.
      * @post I dati dell'aula vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
-     * 
-     * @throws DatiNonValidiException Se nome o edificio sono null o vuoti, oppure se la capienza non è maggiore di 0.
-     * @throws ElementoNonTrovatoException Se non esiste un'aula con il codice indicato, oppure se l'aula è eliminata.
-     * @throws ArchivioException Se il salvataggio su file non va a buon fine.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
+     * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
 
@@ -148,12 +150,11 @@ public class GestoreAula {
      * @param[in] codice Codice dell'aula da eliminare.
      * @param[in] adesso Data e ora attuali, usate per stabilire quali prenotazioni non sono concluse.
      *
+     * @pre adesso non è null.
      * @post L'archivio non viene modificato.
-     * 
-     * @throws ElementoNonTrovatoException Se non esiste un'aula con il codice indicato, oppure se l'aula è già eliminata.
-     * @throws CancellazioneNegataException Se l'aula ha prenotazioni in corso o future rispetto ad adesso.
      *
-     * @see eliminaAula
+     * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
+     * @throws CancellazioneNegataException Se l'aula ha prenotazioni in corso o future.
      */
     public void verificaEliminazione(String codice, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException {
 
@@ -172,14 +173,17 @@ public class GestoreAula {
      * @param[in] codice Codice dell'aula da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
      *
+     * @pre Deve esistere un'aula non eliminata con il codice specificato.
+     * @pre L'aula non deve avere prenotazioni non ancora concluse.
+     * @pre adesso non è null.
      * @post L'aula viene segnata come eliminata.
      * @post L'aula rimane nell'archivio per conservare lo storico.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
-     * 
-     * @throws ElementoNonTrovatoException Se non esiste un'aula con il codice indicato, oppure se l'aula è già eliminata.
-     * @throws CancellazioneNegataException Se l'aula ha prenotazioni in corso o future rispetto ad adesso.
-     * @throws ArchivioException Se il salvataggio su file non va a buon fine.
+     *
+     * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
+     * @throws CancellazioneNegataException Se l'aula ha prenotazioni in corso o future.
+     * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void eliminaAula(String codice, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
 
@@ -234,19 +238,18 @@ public class GestoreAula {
     /**
      * @brief Cerca le aule disponibili in una determinata fascia oraria.
      *
-     * Un'aula è disponibile se non ha prenotazioni che, nella data indicata,
-     * si sovrappongono alla fascia richiesta.
-     * Le aule eliminate non vengono restituite.
+     * Un'aula è disponibile se non ha prenotazioni che si sovrappongono alla fascia richiesta. 
+     * Le aule eliminate non possono essere prenotate.
      *
      * @param[in] data Giorno in cui cercare le aule.
      * @param[in] oraInizio Ora di inizio della fascia.
      * @param[in] oraFine Ora di fine della fascia.
-     * @return La lista delle aule disponibili nella fascia indicata, ordinata per codice; vuota se nessuna aula è disponibile.
-     * 
-     * @post L'archivio non viene modificato.
      *
-     * @throws DatiNonValidiException Se data, oraInizio o oraFine sono null,
-     *         oppure se oraFine non è successiva a oraInizio.
+     * @pre data, oraInizio e oraFine non sono null.
+     * @pre oraFine deve essere successiva a oraInizio.
+     * @return La lista delle aule disponibili nella fascia indicata, ordinata per codice.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è mancante o l'orario di fine non è successivo a quello di inizio.
      */
     public List<Aula> ricercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws DatiNonValidiException {
 
@@ -255,9 +258,9 @@ public class GestoreAula {
     }
 
     /**
-     * @brief Restituisce tutte le aule presenti non eliminate.
+     * @brief Restituisce tutte le aule presenti nell'archivio.
      *
-     * @return La lista delle aule ordinata per codice; vuota se non ci sono aule.
+     * @return La lista delle aule presenti nell'archivio.
      */
     public List<Aula> getAuleTotali() {
 
@@ -271,7 +274,9 @@ public class GestoreAula {
      * Le aule eliminate non vengono considerate disponibili.
      *
      * @param[in] data Giorno da controllare.
-     * @return La lista delle aule libere per tutta la giornata.
+     *
+     * @pre data non è null.
+     * @return La lista delle aule libere per tutta la giornata, ordinata per codice.
      */
     public List<Aula> getAuleLibereGiornata(LocalDate data) {
 

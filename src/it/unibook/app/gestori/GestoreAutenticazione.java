@@ -46,18 +46,16 @@ public class GestoreAutenticazione {
     /**
      * @brief Controlla le credenziali inserite dall'operatore.
      *
-     * @param[in] email email inserita.
+     * @param[in] email E-mail inserita.
      * @param[in] password Password inserita.
      *
-     * @pre Non deve essere stato raggiunto il numero massimo di tentativi errati. 
-     * 
+     * @pre Non deve essere stato raggiunto il numero massimo di tentativi.
      * @post Se le credenziali sono corrette, l'operatore viene autenticato e il contatore dei tentativi errati torna a 0.
-     * @post Se le credenziali sono errate, il contatore dei tentativi errati aumenta di 1.
-     * 
-     * @throws AutenticazioneException Se l'e-mail o la password non sono corrette
-     *         e all'operatore restano ancora tentativi.
-     * @throws MaxTentativiSuperatiException Se le credenziali sono errate ed è il terzo
-     *         tentativo errato consecutivo; in questo caso non viene lanciata AutenticazioneException.
+     * @post Se le credenziali sono errate, il contatore aumenta di 1.
+     * @post Al terzo tentativo errato viene raggiunto il limite massimo e viene impedito l'accesso.
+     *
+     * @throws AutenticazioneException Se l'e-mail o la password non sono corrette e l'operatore ha ancora tentativi a disposizione.
+     * @throws MaxTentativiSuperatiException Se viene raggiunto il terzo tentativo di accesso errato consecutivo.
      */
     public void autentica(String email, String password) throws AutenticazioneException, MaxTentativiSuperatiException {
 
