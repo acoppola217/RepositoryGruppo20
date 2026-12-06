@@ -36,7 +36,7 @@ package "entita" {
     --
     - etichetta: String {readOnly}
     --
-    ~ TipoAttivita(etichetta: String)
+    - TipoAttivita(etichetta: String)
     + toString(): String
   }
 

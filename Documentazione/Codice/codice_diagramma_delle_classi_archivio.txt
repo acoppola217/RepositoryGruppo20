@@ -76,7 +76,7 @@ Archivio "1" o--> "0..*" Aula : -aule\n(contiene)
 Archivio "1" o--> "0..*" Prenotazione : -prenotazioni\n(contiene)
 
 ' Dipendenze di GestoreDati
-GestoreDati ..> Credenziali : <<use>>\nleggiCredenziali
+GestoreDati ..> Credenziali : <<create>>\nleggiCredenziali
 GestoreDati ..> ArchivioException : <<throws>>
 GestoreDati ..> CredenzialiFileException : <<throws>>
 
