@@ -33,7 +33,7 @@ public class InserisciPrenotazioneController implements Initializable {
     @FXML
     private TextField docenteField; ///< Campo di testo per specificare il docente richiedente.
     @FXML
-    private ChoiceBox<TipoAttivita> tipoAttività; ///< Menu a tendina per selezionare la tipologia di attività.
+    private ChoiceBox<TipoAttivita> tipoAttivita; ///< Menu a tendina per selezionare la tipologia di attività.
     @FXML
     private TextField attivitaField; ///< Campo di testo per il nome dell'attività.
     @FXML
@@ -54,10 +54,10 @@ public class InserisciPrenotazioneController implements Initializable {
     private GestorePrenotazione gestorePrenotazione; ///< Gestore per la logica e la verifica dei conflitti delle prenotazioni.
 
     /**
-     * @brief Inizializza il controller e popola le opzioni della ChoiceBox tipoAttività.
+     * @brief Inizializza il controller e popola le opzioni della ChoiceBox tipoAttivita.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
-     * @post I controlli del form sono inizializzati e tipoAttività contiene i valori di TipoAttivita.
+     * @post I controlli del form sono inizializzati e tipoAttivita contiene i valori di TipoAttivita.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {

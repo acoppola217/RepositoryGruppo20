@@ -32,7 +32,7 @@ public class ModificaPrenotazioneController implements Initializable {
     @FXML
     private TextField docenteField; ///< Campo di testo per la modifica del docente associato.
     @FXML
-    private ChoiceBox<TipoAttivita> tipoAttività; ///< Menu a tendina per la modifica della tipologia di attività.
+    private ChoiceBox<TipoAttivita> tipoAttivita; ///< Menu a tendina per la modifica della tipologia di attività.
     @FXML
 private TextField attivitaField; ///< Campo di testo per la modifica del nome o descrizione dell'attività.
     @FXML
@@ -51,10 +51,10 @@ private TextField attivitaField; ///< Campo di testo per la modifica del nome o 
     private GestorePrenotazione gestorePrenotazione; ///< Gestore per la logica di aggiornamento e controllo conflitti delle prenotazioni.
 
     /**
-     * @brief Inizializza il controller e popola le opzioni della ChoiceBox tipoAttività.
+     * @brief Inizializza il controller e popola le opzioni della ChoiceBox tipoAttivita.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
-     * @post I controlli del modulo sono inizializzati e tipoAttività contiene i valori di TipoAttivita.
+     * @post I controlli del modulo sono inizializzati e tipoAttivita contiene i valori di TipoAttivita.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
