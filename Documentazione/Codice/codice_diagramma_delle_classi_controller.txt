@@ -33,11 +33,11 @@ package "controller" {
     - numDocentiLabel: Label
     - numPrenotazioniTotaliLabel: Label
     - numPrenotazioniGiornataLabel: Label
-    - codiceField: TableColumn<Aula, String>
-    - nomeField: TableColumn<Aula, String>
-    - pianoField: TableColumn<Aula, Integer>
-    - edificioField: TableColumn<Aula, String>
-    - capienzaField: TableColumn<Aula, Integer>
+    - codiceColumn: TableColumn<Aula, String>
+    - nomeColumn: TableColumn<Aula, String>
+    - pianoColumn: TableColumn<Aula, Integer>
+    - edificioColumn: TableColumn<Aula, String>
+    - capienzaColumn: TableColumn<Aula, Integer>
     - filtroData: DatePicker
     - ricercaButton: Button
     - prenotaButton: Button
@@ -64,7 +64,7 @@ package "controller" {
   }
 
   class GestionePrenotazioniController {
-    - IdColumn: TableColumn<Prenotazione, String>
+    - idColumn: TableColumn<Prenotazione, String>
     - prenotazioniTable: TableView<Prenotazione>
     - aulaColumn: TableColumn<Prenotazione, String>
     - docenteColumn: TableColumn<Prenotazione, String>
