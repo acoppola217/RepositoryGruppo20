@@ -451,7 +451,8 @@ public class GestorePrenotazione {
      * @pre Ogni prenotazione candidata ha aula, docente, data e orario impostati.
      * @post L'archivio non viene modificato.
      * @post Se esiste almeno una sovrapposizione viene lanciata SovrapposizionePrenotazioneException,
-     *       che contiene tutte le prenotazioni in conflitto.
+     *              il cui messaggio elenca tutte le prenotazioni in conflitto indicando per ciascuna
+     *              data, orario, aula, docente e attività.
      *
      * @throws SovrapposizionePrenotazioneException Se almeno una candidata si sovrappone a un'altra candidata o a una prenotazione non esclusa dell'archivio, per la stessa aula o lo stesso docente.
      */
