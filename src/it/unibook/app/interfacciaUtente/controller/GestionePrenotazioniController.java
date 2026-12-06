@@ -77,7 +77,7 @@ public class GestionePrenotazioniController implements Initializable {
     
 
     /**
-     * @brief Inizializza il controller alla creazione della scena FXML e carica le prenotazioni.
+     * @brief Inizializza il controller alla creazione della scena FXML e configura le colonne della tabella delle prenotazioni.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
      * @post I componenti della tabella e i filtri sono inizializzati.
@@ -146,6 +146,7 @@ public class GestionePrenotazioniController implements Initializable {
      * @param[in] gp Gestore delle prenotazioni.
      * @pre I gestori forniti non devono essere null.
      * @post Tutti i riferimenti ai gestori interni sono inizializzati.
+     * @post La tabella mostra l'elenco delle prenotazioni ordinate per data e ora.
      */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }

@@ -37,7 +37,7 @@ public class GestioneAuleController implements Initializable {
     @FXML
     private TableColumn<Aula, String> codiceColumn; ///< Colonna relativa al codice identificativo dell'aula.
     @FXML
-    private TableColumn<Aula, String> nomeColumn; //< Colonna relativa al nome dell'aula.
+    private TableColumn<Aula, String> nomeColumn; ///< Colonna relativa al nome dell'aula.
     @FXML
     private TableColumn<Aula, Integer> pianoColumn; ///< Colonna relativa al piano in cui è situata l'aula.
     @FXML
@@ -73,7 +73,7 @@ public class GestioneAuleController implements Initializable {
     
 
     /**
-     * @brief Inizializza il controller dopo il caricamento del file FXML e carica l'elenco delle aule.
+     * @brief Inizializza il controller dopo il caricamento del file FXML e configura le colonne della tabella delle aule.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
      * @post I componenti grafici della vista sono pronti per l'interazione.
@@ -97,7 +97,7 @@ public class GestioneAuleController implements Initializable {
     /**
      * @brief Apre l'interfaccia dedicata alla modifica dell'aula attualmente selezionata nella tabella.
      * @param[in] event Evento generato dal clic sul pulsante modifica.
-     * @pre Un'aula deve essere selezionata in auleeTable.
+     * @pre Un'aula deve essere selezionata in auleTable.
      * @post Viene visualizzata la schermata di modifica aula.
      * @see ModificaAulaController
      */
@@ -108,7 +108,7 @@ public class GestioneAuleController implements Initializable {
     /**
      * @brief Elimina l'aula selezionata nella tabella previa conferma.
      * @param[in] event Evento generato dal clic sul pulsante elimina.
-     * @pre Un'aula deve essere selezionata in auleeTable.
+     * @pre Un'aula deve essere selezionata in auleTable.
      * @post All'aula selezionata viene impostato il flag eliminata e viene rimossa dalla visualizzazione della tabella.
      */
     @FXML
@@ -124,6 +124,7 @@ public class GestioneAuleController implements Initializable {
      * @param[in] gp Istanza del gestore delle prenotazioni.
      * @pre Tutti i parametri passati devono essere istanze valide (non null).
      * @post Gli attributi interni dei gestori sono inizializzati e pronti all'uso.
+     * @post La tabella mostra l'elenco delle aule non eliminate.
      */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
@@ -143,7 +144,7 @@ public class GestioneAuleController implements Initializable {
      * @brief Filtra l'elenco delle aule visualizzate in base ai criteri inseriti nei campi di ricerca.
      * @param[in] event Evento generato dal clic sul pulsante ricerca.
      * @pre gestoreAula deve essere diverso da null.
-     * @post La tabella auleeTable mostra solo le aule corrispondenti ai filtri di nome, codice e capienza.
+     * @post La tabella auleTable mostra solo le aule corrispondenti ai filtri di nome, codice e capienza.
      */
     @FXML
     private void ricercaAule(ActionEvent event) {

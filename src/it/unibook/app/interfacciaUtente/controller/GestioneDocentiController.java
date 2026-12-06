@@ -52,7 +52,7 @@ public class GestioneDocentiController implements Initializable {
     @FXML
     private TextField emailField; ///< Campo di testo per la ricerca per indirizzo email.
     @FXML
-    private Button ricercaButton; //< Pulsante per avviare la ricerca filtrata dei docenti.
+    private Button ricercaButton; ///< Pulsante per avviare la ricerca filtrata dei docenti.
     @FXML
     private Button logoutButton; ///< Pulsante per effettuare il logout dalla sessione.
     
@@ -63,7 +63,7 @@ public class GestioneDocentiController implements Initializable {
     
 
     /**
-     * @brief Inizializza il controller, configura i componenti dell'interfaccia e carica l'elenco dei docenti.
+     * @brief Inizializza il controller alla creazione della scena FXML e configura le colonne della tabella dei docenti.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
      * @post I controlli della vista sono inizializzati.
@@ -132,6 +132,7 @@ public class GestioneDocentiController implements Initializable {
      * @param[in] gp Gestore delle prenotazioni.
      * @pre I gestori forniti devono essere istanze valide.
      * @post I campi interni dei gestori sono valorizzati.
+     * @post La tabella mostra l'elenco dei docenti non eliminati.
      */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
