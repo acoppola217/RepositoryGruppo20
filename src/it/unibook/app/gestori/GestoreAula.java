@@ -258,9 +258,11 @@ public class GestoreAula {
     }
 
     /**
-     * @brief Restituisce tutte le aule presenti nell'archivio.
+     * @brief Restituisce tutte le aule non eliminate.
+     * 
+     * Le aule eliminate logicamente restano nell'archivio ma non vengono restituite.
      *
-     * @return La lista delle aule presenti nell'archivio.
+     * @return La lista delle aule non eliminate, ordinata per codice.
      */
     public List<Aula> getAuleTotali() {
 
