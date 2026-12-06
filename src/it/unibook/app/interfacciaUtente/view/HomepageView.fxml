@@ -158,11 +158,11 @@
             </Label>
             <VBox layoutX="14.399999618530273" layoutY="227.0" maxWidth="-Infinity" prefWidth="700.0" spacing="15.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="250.0">
                <children>
-                  <HBox maxWidth="1.7976931348623157E308" prefHeight="43.0" prefWidth="718.0">
+                  <HBox maxWidth="1.7976931348623157E308" prefHeight="43.0" prefWidth="718.0" spacing="10.0">
                      <children>
                         <Label fx:id="auleLibereLabel" maxWidth="-Infinity" prefHeight="19.0" prefWidth="122.0" text="Aule disponibili">
                            <HBox.margin>
-                              <Insets left="3.0" right="200.0" top="5.0" />
+                              <Insets left="3.0" top="5.0" />
                            </HBox.margin>
                            <font>
                               <Font size="13.0" />
@@ -171,7 +171,7 @@
                         <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
                         <VBox maxWidth="-Infinity" prefHeight="43.0" prefWidth="126.0">
                            <HBox.margin>
-                              <Insets left="120.0" />
+                              <Insets />
                            </HBox.margin>
                            <children>
                               <Label text="Data" />
@@ -210,9 +210,9 @@
                               <Insets left="15.0" />
                            </HBox.margin>
                         </VBox>
-                        <Button fx:id="ricercaButton" maxWidth="-Infinity" mnemonicParsing="false" onAction="#ricercaAuleDisponibili" prefHeight="26.0" prefWidth="69.0" text="Cerca">
+                        <Button fx:id="ricercaButton" maxWidth="-Infinity" mnemonicParsing="false" onAction="#ricercaAuleDisponibili" prefHeight="26.0" prefWidth="62.0" text="Cerca">
                            <HBox.margin>
-                              <Insets left="30.0" top="17.5" />
+                              <Insets top="17.5" />
                            </HBox.margin>
                         </Button>
                      </children>
