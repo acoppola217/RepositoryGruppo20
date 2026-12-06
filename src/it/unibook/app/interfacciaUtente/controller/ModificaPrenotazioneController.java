@@ -40,7 +40,7 @@ private TextField attivitaField; ///< Campo di testo per la modifica del nome o 
     @FXML
     private TextField oraInizio; ///< Campo di testo per la modifica dell'orario di inizio.
     @FXML
-    private DatePicker dataFine; ///< Selettore per la modifica dell'eventuale data di fine ricorrenza.
+    private DatePicker dataFine; ///< Selettore per la visualizzazione dell'eventuale data di fine ricorrenza.
     @FXML
     private TextField oraFine; ///< Campo di testo per la modifica dell'orario di fine.
     @FXML
