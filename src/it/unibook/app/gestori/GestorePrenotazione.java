@@ -106,6 +106,37 @@ public class GestorePrenotazione {
         //da implementare
 
     }
+    
+    /**
+     * @brief Verifica i dati di una nuova serie di prenotazioni settimanali senza modificare l'archivio.
+     *
+     * Va chiamato dal controller prima di chiedere la conferma all'operatore.
+     * Esegue gli stessi controlli di inserisciPrenotazione per le serie: valida i dati
+     * e la data di termine, genera le occorrenze settimanali dalla data iniziale fino
+     * alla data di termine compresa e verifica che nessuna di esse si sovrapponga
+     * ad altre prenotazioni della stessa aula o dello stesso docente.
+     *
+     * @param[in] codiceAula Il codice dell'aula.
+     * @param[in] emailDocente L'e-mail del docente.
+     * @param[in] tipo Il tipo di attività.
+     * @param[in] nome Il nome dell'attività.
+     * @param[in] data Il giorno della prima prenotazione.
+     * @param[in] dataTermineSerie L'ultimo giorno della serie.
+     * @param[in] oraInizio L'ora di inizio.
+     * @param[in] oraFine L'ora di fine.
+     * @param[in] adesso La data e l'ora attuali.
+     *
+     * @post L'archivio non viene modificato.
+     *
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio, la data di termine precede quella iniziale o è successiva di oltre un anno, oppure la prima prenotazione è nel passato.
+     * @throws ElementoNonTrovatoException Se l'aula o il docente indicati non esistono o sono eliminati.
+     * @throws SovrapposizionePrenotazioneException Se almeno un'occorrenza si sovrappone a un'altra prenotazione della stessa aula o dello stesso docente.
+     */
+    public void verificaInserimento(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalDate dataTermineSerie, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException {
+
+        //da implementare
+
+    }
 
     /**
      * @brief Inserisce una serie di prenotazioni settimanali.
