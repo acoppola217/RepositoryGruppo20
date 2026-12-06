@@ -1,7 +1,10 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file HomepageController.java
+ * @brief Controller JavaFX per la pagina principale (Homepage) dell'applicazione UniBook.
+ * 
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.interfacciaUtente.controller;
 
@@ -24,97 +27,158 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 /**
- * FXML Controller class
- *
- * @author chicc
+ * @class HomepageController
+ * @brief Gestore degli eventi e dei dati riepilogativi della schermata principale.
+ * @invariant I gestori di sistema devono essere iniettati tramite setGestori() per popolare correttamente la dashboard.
  */
 public class HomepageController implements Initializable {
 
     @FXML
-    private Button logoutButton;
+    private Button logoutButton; ///< Pulsante per terminare la sessione utente.
     @FXML
-    private Button gestioneDocentiButton;
+    private Button gestioneDocentiButton; ///< Pulsante di navigazione verso la gestione docenti.
     @FXML
-    private Button gestioneAuleeButton;
+    private Button gestioneAuleeButton; ///< Pulsante di navigazione verso la gestione aule.
     @FXML
-    private Button gestionePrenotazioniButton;
+    private Button gestionePrenotazioniButton; ///< Pulsante di navigazione verso la gestione prenotazioni.
     @FXML
-    private Label numDocentiLabel;
+    private Label numDocentiLabel; ///< Etichetta che mostra il numero totale di docenti registrati.
     @FXML
-    private Label numAuleeLabel;
+    private Label numAuleeLabel; ///< Etichetta che mostra il numero totale di aule censite.
     @FXML
-    private Label numPrenotazioniTotaliLabel;
+    private Label numPrenotazioniTotaliLabel; ///< Etichetta che mostra il totale complessivo delle prenotazioni.
     @FXML
-    private Label numPrenotazioniGiornataLabel;
+    private Label numPrenotazioniGiornataLabel; ///< Etichetta che mostra il numero di prenotazioni nella giornata odierna.
     @FXML
-    private TableView<Aula> auleeDisponibiliTable;
+    private TableView<Aula> auleeDisponibiliTable; ///< Tabella che elenca le aule libere in giornata.
     @FXML
-    private TableColumn<Aula, String> codiceField;
+    private TableColumn<Aula, String> codiceField; ///< Colonna del codice dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, String> nomeField;
+    private TableColumn<Aula, String> nomeField; ///< Colonna del nome dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, Integer> pianoField;
+    private TableColumn<Aula, Integer> pianoField; ///< Colonna del piano dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, String> edificioField;
+    private TableColumn<Aula, String> edificioField; ///< Colonna dell'edificio dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, Integer> capienzaField;
+    private TableColumn<Aula, Integer> capienzaField; ///< Colonna della capienza dell'aula disponibile.
     @FXML
-    private DatePicker filtroData;
+    private DatePicker filtroData; ///< Selettore della data per la verifica di disponibilità delle aule.
     @FXML
-    private Button ricercaButton;
+    private Button ricercaButton; ///< Pulsante per avviare la ricerca delle aule libere.
     @FXML
-    private Button prenotaButton;
+    private Button prenotaButton; ///< Pulsante per procedere alla prenotazione rapida dell'aula selezionata.
     @FXML
-    private TextField oraInizio;
+    private TextField oraInizio; ///< Campo di testo per l'orario di inizio della fascia da verificare.
     @FXML
-    private TextField oraFine;
+    private TextField oraFine; ///< Campo di testo per l'orario di fine della fascia da verificare.
     @FXML
-    private Label auleLibereLabel;
+    private Label auleLibereLabel; ///< Etichetta di intestazione o ricerca relativa alle aule libere visualizzate.
     
-    private GestoreAutenticazione gestoreAutenticazione;
-    private GestoreDocente gestoreDocente;
-    private GestoreAula gestoreAula;
-    private GestorePrenotazione gestorePrenotazione;
+    private GestoreAutenticazione gestoreAutenticazione; ///< Gestore dell'autenticazione utente.
+    private GestoreDocente gestoreDocente; ///< Gestore dei docenti.
+    private GestoreAula gestoreAula; ///< Gestore delle aule.
+    private GestorePrenotazione gestorePrenotazione; ///< Gestore delle prenotazioni.
     
 
     /**
-     * Initializes the controller class.
+     * @brief Inizializza il controller della Homepage e configura la tabella delle aule disponibili.
+     * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
+     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
+     * @post I componenti grafici della dashboard sono inizializzati.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
 
+    /**
+     * @brief Esegue il logout dell'utente e ritorna alla schermata di autenticazione.
+     * @param[in] event Evento generato dal clic sul pulsante logout.
+     * @pre gestoreAutenticazione deve essere inizializzato.
+     * @post La sessione corrente viene chiusa e viene visualizzata la vista di login.
+     * @see LoginController
+     */
     @FXML
     private void logout(ActionEvent event) {
     }
 
+    /**
+     * @brief Naviga dalla Homepage alla schermata di gestione dei docenti.
+     * @param[in] event Evento generato dal clic sul pulsante gestione docenti.
+     * @post La scena corrente cambia in GestioneDocenti.
+     * @see GestioneDocentiController
+     */
     @FXML
     private void daHomepageAGestioneDocenti(ActionEvent event) {
     }
 
+    /**
+     * @brief Naviga dalla Homepage alla schermata di gestione delle aule.
+     * @param[in] event Evento generato dal clic sul pulsante gestione aule.
+     * @post La scena corrente cambia in GestioneAule.
+     * @see GestioneAuleController
+     */
     @FXML
     private void daHomepageAGestioneAulee(ActionEvent event) {
     }
 
+    /**
+     * @brief Naviga dalla Homepage alla schermata di gestione delle prenotazioni.
+     * @param[in] event Evento generato dal clic sul pulsante gestione prenotazioni.
+     * @post La scena corrente cambia in GestionePrenotazioni.
+     * @see GestionePrenotazioniController
+     */
     @FXML
     private void daHomepageAGestionePrenotazioni(ActionEvent event) {
     }
 
+    /**
+     * @brief Ricerca le aule libere in base alla data e all'intervallo orario specificati.
+     * @param[in] event Evento generato dal clic sul pulsante ricerca.
+     * @pre filtroData, oraInizio e oraFine devono contenere valori validi; gestoreAula e gestorePrenotazione non devono essere null.
+     * @post La tabella auleeDisponibiliTable viene popolata con le aule disponibili nell'intervallo richiesto.
+     */
     @FXML
     private void ricercaAuleeDisponibili(ActionEvent event) {
     }
 
+    /**
+     * @brief Apre la schermata di inserimento prenotazione, precompilando eventualmente i dati selezionati.
+     * @param[in] event Evento generato dal clic sul pulsante prenota.
+     * @post Viene caricata la vista InserisciPrenotazione.
+     * @see InserisciPrenotazioneController
+     */
     @FXML
     private void vaiAAggiungiPrenotazione(ActionEvent event) {
     }
     
+    /**
+     * @brief Aggiorna i contatori statistici mostrati nelle etichette di riepilogo della dashboard.
+     * @pre I gestori (docenti, aule, prenotazioni) devono essere stati inizializzati.
+     * @post Le label numDocentiLabel, numAuleeLabel, numPrenotazioniTotaliLabel e numPrenotazioniGiornataLabel riflettono lo stato attuale del sistema.
+     */
     private void aggiornaRiepilogo(){
     }
     
+    /**
+     * @brief Inietta i gestori di business nel controller e aggiorna i dati della dashboard.
+     * @param[in] ga Gestore dell'autenticazione.
+     * @param[in] gd Gestore dei docenti.
+     * @param[in] gau Gestore delle aule.
+     * @param[in] gp Gestore delle prenotazioni.
+     * @pre Tutti i gestori passati devono essere istanze valide.
+     * @post I gestori interni sono impostati e il riepilogo della dashboard è aggiornato.
+     */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
     
+    /**
+     * @brief Popola la tabella delle aule disponibili e aggiorna l'intestazione descrittiva.
+     * @param[in] aulee Lista delle aule risultate libere da mostrare in tabella.
+     * @param[in] titolo Testo descrittivo da assegnare all'etichetta auleLibereLabel.
+     * @pre aulee e titolo non devono essere null.
+     * @post auleeDisponibiliTable contiene gli elementi di aulee e auleLibereLabel mostra titolo.
+     */
     private void mostraAuleeDisponibili(List<Aula> aulee, String titolo){
     }
 }

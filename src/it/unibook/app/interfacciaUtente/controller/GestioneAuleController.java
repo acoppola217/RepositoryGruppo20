@@ -1,8 +1,13 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file GestioneAuleController.java
+ * @brief Controller JavaFX per la schermata di gestione delle aule.
+ * 
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
+ *
  */
+
 package it.unibook.app.interfacciaUtente.controller;
 
 import it.unibook.app.entita.Aula;
@@ -21,80 +26,133 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 /**
- * FXML Controller class
- *
- * @author chicc
+ * @class GestioneAuleController
+ * @brief Gestore degli eventi dell'interfaccia grafica per l'anagrafica delle aule.
+ * @invariant I riferimenti ai gestori di business devono essere inizializzati 
+ *  tramite setGestori() prima di eseguire operazioni sui dati.
+ * 
  */
 public class GestioneAuleController implements Initializable {
 
     @FXML
-    private TableView<Aula> auleeTable;
+    private TableView<Aula> auleeTable; ///< Tabella principale per la visualizzazione dell'elenco delle aule.
     @FXML
-    private TableColumn<Aula, String> codiceColumn;
+    private TableColumn<Aula, String> codiceColumn; ///< Colonna relativa al codice identificativo dell'aula.
     @FXML
-    private TableColumn<Aula, String> nomeColumn;
+    private TableColumn<Aula, String> nomeColumn; //< Colonna relativa al nome dell'aula.
     @FXML
-    private TableColumn<Aula, Integer> pianoColumn;
+    private TableColumn<Aula, Integer> pianoColumn; ///< Colonna relativa al piano in cui è situata l'aula.
     @FXML
-    private TableColumn<Aula, String> edificioColumn;
+    private TableColumn<Aula, String> edificioColumn; ///< Colonna relativa all'edificio di appartenenza dell'aula.
     @FXML
-    private TableColumn<Aula, Integer> capienzaColumn;
+    private TableColumn<Aula, Integer> capienzaColumn; ///< Colonna relativa alla capienza massima di posti dell'aula.
     @FXML
-    private Button indietroButton;
+    private Button indietroButton; ///< Pulsante per tornare alla schermata principale (Homepage).
     @FXML
-    private Button aggiungiButton;
+    private Button aggiungiButton; ///< Pulsante per aprire la vista di inserimento di una nuova aula.
     @FXML
-    private Button modificaButton;
+    private Button modificaButton; ///< Pulsante per aprire la vista di modifica dell'aula selezionata.
     @FXML
-    private Button eliminaButton;
+    private Button eliminaButton; ///< Pulsante per rimuovere l'aula selezionata dal sistema.
     @FXML
-    private TextField nomeField;
+    private TextField nomeField; ///< Campo di testo per filtrare le aule per nome.
     @FXML
-    private TextField codiceField;
+    private TextField codiceField; ///< Campo di testo per filtrare le aule per codice.
     @FXML
-    private TextField capienzaField;
+    private TextField capienzaField; ///< Campo di testo per filtrare le aule per capienza minima.
     @FXML
-    private Button ricercaButton;
+    private Button ricercaButton; ///< Pulsante per eseguire la ricerca filtrata delle aule.
     @FXML
-    private Button logoutButton;
+    private Button logoutButton; ///< Pulsante per effettuare la disconnessione dell'utente.
     
-    private GestoreAutenticazione gestoreAutenticazione;
-    private GestoreDocente gestoreDocente;
-    private GestoreAula gestoreAula;
-    private GestorePrenotazione gestorePrenotazione;
+    private GestoreAutenticazione gestoreAutenticazione; ///< Gestore per le operazioni di autenticazione e sessione.
+    private GestoreDocente gestoreDocente; ///< Gestore per la logica relativa ai docenti.
+    private GestoreAula gestoreAula; ///< Gestore per la logica relativa alle aule.
+    private GestorePrenotazione gestorePrenotazione; ///< Gestore per la logica relativa alle prenotazioni.
     
 
+    
     /**
-     * Initializes the controller class.
+     * @brief Inizializza il controller dopo il caricamento del file FXML e carica l'elenco delle aule.
+     * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
+     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
+     * @post I componenti grafici della vista sono pronti per l'interazione.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
 
+    /**
+     * @brief Reindirizza l'utente dalla schermata di gestione aule alla Homepage.
+     * @param[in] event Evento generato dal clic sul pulsante indietro.
+     * @post La scena attiva viene cambiata nella vista Homepage.
+     * @see HomepageController
+     */
     @FXML
     private void daGestioneAuleeAHomepage(ActionEvent event) {
     }
 
+    /**
+     * @brief Apre l'interfaccia dedicata all'inserimento di una nuova aula.
+     * @param[in] event Evento generato dal clic sul pulsante aggiungi.
+     * @post Viene visualizzata la schermata di inserimento aula.
+     * @see InserisciAulaController
+     */
     @FXML
     private void aggiungiAula(ActionEvent event) {
     }
 
+    /**
+     * @brief Apre l'interfaccia dedicata alla modifica dell'aula attualmente selezionata nella tabella.
+     * @param[in] event Evento generato dal clic sul pulsante modifica.
+     * @pre Un'aula deve essere selezionata in auleeTable.
+     * @post Viene visualizzata la schermata di modifica aula.
+     * @see ModificaAulaController
+     */
     @FXML
     private void modificaAula(ActionEvent event) {
     }
 
+    /**
+     * @brief Elimina l'aula selezionata nella tabella previa conferma.
+     * @param[in] event Evento generato dal clic sul pulsante elimina.
+     * @pre Un'aula deve essere selezionata in auleeTable.
+     * @post All'aula selezionata viene impostato il flag eliminata e viene rimossa dalla visualizzazione della tabella.
+     */
     @FXML
     private void eliminaAula(ActionEvent event) {
     }
 
+    /**
+     * @brief Filtra l'elenco delle aule visualizzate in base ai criteri inseriti nei campi di ricerca.
+     * @param[in] event Evento generato dal clic sul pulsante ricerca.
+     * @pre gestoreAula deve essere diverso da null.
+     * @post La tabella auleeTable mostra solo le aule corrispondenti ai filtri di nome, codice o capienza.
+     */
     @FXML
     private void ricercaAulee(ActionEvent event) {
     }
     
+    /**
+     * @brief Inietta i gestori della logica applicativa nel controller.
+     * @param[in] ga Istanza del gestore dell'autenticazione.
+     * @param[in] gd Istanza del gestore dei docenti.
+     * @param[in] gau Istanza del gestore delle aule.
+     * @param[in] gp Istanza del gestore delle prenotazioni.
+     * @pre Tutti i parametri passati devono essere istanze valide (non null).
+     * @post Gli attributi interni dei gestori sono inizializzati e pronti all'uso.
+     */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
 
+    /**
+     * @brief Termina la sessione corrente e riporta l'utente alla schermata di login.
+     * @param[in] event Evento generato dal clic sul pulsante logout.
+     * @pre gestoreAutenticazione deve essere inizializzato.
+     * @post La sessione utente viene invalidata e viene caricata la schermata di login.
+     * @see LoginController
+     */
     @FXML
     private void logout(ActionEvent event) {
     }

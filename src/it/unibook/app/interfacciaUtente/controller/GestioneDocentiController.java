@@ -1,7 +1,11 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file GestioneDocentiController.java
+ * @brief Controller JavaFX per la schermata di gestione dei docenti.
+ *
+ * @author gruppo20
+ * @date 07 Dicembre 2026
+ * @version 1.0
+ *
  */
 package it.unibook.app.interfacciaUtente.controller;
 
@@ -21,74 +25,124 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 /**
- * FXML Controller class
- *
- * @author chicc
+ * @class GestioneDocentiController
+ * @brief Gestore degli eventi dell'interfaccia grafica per l'anagrafica dei docenti.
+ * @invariant I gestori della logica applicativa devono essere impostati prima di invocare operazioni sui dati.
  */
 public class GestioneDocentiController implements Initializable {
 
     @FXML
-    private TableView<Docente> docentiTable;
+    private TableView<Docente> docentiTable; ///< Tabella per la visualizzazione dell'elenco dei docenti.
     @FXML
-    private TableColumn<Docente, String> nomeColumn;
+    private TableColumn<Docente, String> nomeColumn; ///< Colonna relativa al nome del docente.
     @FXML
-    private TableColumn<Docente, String> cognomeColumn;
+    private TableColumn<Docente, String> cognomeColumn; ///< Colonna relativa al cognome del docente.
     @FXML
-    private TableColumn<Docente, String> emailColumn;
+    private TableColumn<Docente, String> emailColumn; ///< Colonna relativa all'indirizzo email del docente.
     @FXML
-    private Button indietroButton;
+    private Button indietroButton; ///< Pulsante per tornare alla Homepage.
     @FXML
-    private Button aggiungiButton;
+    private Button aggiungiButton; ///< Pulsante per aprire la schermata di inserimento docente.
     @FXML
-    private Button modificaButton;
+    private Button modificaButton; ///< Pulsante per aprire la schermata di modifica del docente selezionato.
     @FXML
-    private Button eliminaButton;
+    private Button eliminaButton; ///< Pulsante per eliminare il docente selezionato.
     @FXML
-    private TextField cognomeField;
+    private TextField cognomeField; ///< Campo di testo per la ricerca per cognome.
     @FXML
-    private TextField emailField;
+    private TextField emailField; ///< Campo di testo per la ricerca per indirizzo email.
     @FXML
-    private Button ricercaButton;
+    private Button ricercaButton; //< Pulsante per avviare la ricerca filtrata dei docenti.
     @FXML
-    private Button logoutButton;
+    private Button logoutButton; ///< Pulsante per effettuare il logout dalla sessione.
     
-    private GestoreAutenticazione gestoreAutenticazione;
-    private GestoreDocente gestoreDocente;
-    private GestoreAula gestoreAula;
-    private GestorePrenotazione gestorePrenotazione;
+    private GestoreAutenticazione gestoreAutenticazione; ///< Gestore per l'autenticazione utente.
+    private GestoreDocente gestoreDocente; ///< Gestore per la logica dei docenti.
+    private GestoreAula gestoreAula; ///< Gestore per la logica delle aule.
+    private GestorePrenotazione gestorePrenotazione; ///< Gestore per la logica delle prenotazioni.
     
 
     /**
-     * Initializes the controller class.
+     * @brief Inizializza il controller, configura i componenti dell'interfaccia e carica l'elenco dei docenti.
+     * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
+     * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
+     * @post I controlli della vista sono inizializzati.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
     }    
 
+    /**
+     * @brief Torna dalla schermata di gestione docenti alla Homepage.
+     * @param[in] event Evento generato dal clic sul pulsante indietro.
+     * @post Viene visualizzata la schermata Homepage.
+     * @see HomepageController
+     */
     @FXML
     private void daGestioneDocentiAHomepage(ActionEvent event) {
     }
 
+    /**
+     * @brief Apre la schermata per registrare un nuovo docente.
+     * @param[in] event Evento generato dal clic sul pulsante aggiungi.
+     * @post Viene caricata la vista di inserimento docente.
+     * @see InserisciDocenteController
+     */
     @FXML
     private void aggiungiDocente(ActionEvent event) {
     }
 
+    /**
+     * @brief Apre la schermata per modificare un docente selezionato nella tabella.
+     * @param[in] event Evento generato dal clic sul pulsante modifica.
+     * @pre Un docente deve essere selezionato in docentiTable.
+     * @post Viene caricata la vista di modifica docente.
+     * @see ModificaDocenteController
+     */
     @FXML
     private void modificaDocente(ActionEvent event) {
     }
 
+    /**
+     * @brief Rimuove il docente selezionato nella tabella dal sistema previa conferma.
+     * @param[in] event Evento generato dal clic sul pulsante elimina.
+     * @pre Un docente deve essere selezionato in docentiTable.
+     * @post Al docente selezionato viene impostato il flag eliminato e rimosso dalla visualizzazione della tabella.
+     */
     @FXML
     private void eliminaDocente(ActionEvent event) {
     }
 
+    /**
+     * @brief Filtra i docenti nella tabella in base a cognome o email inseriti.
+     * @param[in] event Evento generato dal clic sul pulsante ricerca.
+     * @pre gestoreDocente deve essere diverso da null.
+     * @post docentiTable viene aggiornata con i soli docenti che soddisfano i criteri di ricerca.
+     */
     @FXML
     private void ricercaDocenti(ActionEvent event) {
     }
     
+    /**
+     * @brief Imposta i riferimenti ai gestori della logica applicativa.
+     * @param[in] ga Gestore dell'autenticazione.
+     * @param[in] gd Gestore dei docenti.
+     * @param[in] gau Gestore delle aule.
+     * @param[in] gp Gestore delle prenotazioni.
+     * @pre I gestori forniti devono essere istanze valide.
+     * @post I campi interni dei gestori sono valorizzati.
+     */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
     }
 
+    /**
+     * @brief Esegue la disconnessione dell'utente e torna alla vista di login.
+     * @param[in] event Evento generato dal clic sul pulsante logout.
+     * @pre gestoreAutenticazione deve essere inizializzato.
+     * @post La sessione viene chiusa e viene mostrata la schermata di login.
+     * @see LoginController
+     */
     @FXML
     private void logout(ActionEvent event) {
     }
