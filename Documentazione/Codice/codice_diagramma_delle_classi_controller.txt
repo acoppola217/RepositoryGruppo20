@@ -14,239 +14,239 @@ package "controller" {
 
   ' --- COLONNA / RIGA 1: Login, Home, Prenotazioni ---
   class LoginController {
-- emailField: TextField
-- passwordField: PasswordField
-- invioCredenzialiButton: Button
-- gestoreAutenticazione: GestoreAutenticazione
-- gestoreDocente: GestoreDocente
-- gestoreAula: GestoreAula
-- gestorePrenotazione: GestorePrenotazione
+    - emailField: TextField
+    - passwordField: PasswordField
+    - invioCredenzialiButton: Button
+    - gestoreAutenticazione: GestoreAutenticazione
+    - gestoreDocente: GestoreDocente
+    - gestoreAula: GestoreAula
+    - gestorePrenotazione: GestorePrenotazione
     + initialize(url: URL, rb: ResourceBundle): void
-- invioCredenziali(event: ActionEvent): void
+    - invioCredenziali(event: ActionEvent): void
     + setGestori(ga: GestoreAutenticazione, gd: GestoreDocente, gau: GestoreAula, gp: GestorePrenotazione): void
   }
 
   class HomepageController {
-- logoutButton: Button
-- gestioneDocentiButton: Button
-- gestioneAuleeButton: Button
-- gestionePrenotazioniButton: Button
-- numDocentiLabel: Label
-- numAuleeLabel: Label
-- numPrenotazioniTotaliLabel: Label
-- numPrenotazioniGiornataLabel: Label
-- auleeDisponibiliTable: TableView<Aula>
-- codiceField: TableColumn<Aula, String>
-- nomeField: TableColumn<Aula, String>
-- pianoField: TableColumn<Aula, Integer>
-- edificioField: TableColumn<Aula, String>
-- capienzaField: TableColumn<Aula, Integer>
-- filtroData: DatePicker
-- ricercaButton: Button
-- prenotaButton: Button
-- oraInizio: TextField
-- oraFine: TextField
-- auleLibereLabel: Label
-- gestoreAutenticazione: GestoreAutenticazione
-- gestoreDocente: GestoreDocente
-- gestoreAula: GestoreAula
-- gestorePrenotazione: GestorePrenotazione
+    - logoutButton: Button
+    - gestioneDocentiButton: Button
+    - gestionePrenotazioniButton: Button
+    - numDocentiLabel: Label
+    - numPrenotazioniTotaliLabel: Label
+    - numPrenotazioniGiornataLabel: Label
+    - codiceField: TableColumn<Aula, String>
+    - nomeField: TableColumn<Aula, String>
+    - pianoField: TableColumn<Aula, Integer>
+    - edificioField: TableColumn<Aula, String>
+    - capienzaField: TableColumn<Aula, Integer>
+    - filtroData: DatePicker
+    - ricercaButton: Button
+    - prenotaButton: Button
+    - oraInizio: TextField
+    - oraFine: TextField
+    - auleLibereLabel: Label
+    - gestioneAuleButton: Button
+    - numAuleLabel: Label
+    - auleDisponibiliTable: TableView<Aula>
+    - gestoreAutenticazione: GestoreAutenticazione
+    - gestoreDocente: GestoreDocente
+    - gestoreAula: GestoreAula
+    - gestorePrenotazione: GestorePrenotazione
     + initialize(url: URL, rb: ResourceBundle): void
-- logout(event: ActionEvent): void
-- daHomepageAGestioneDocenti(event: ActionEvent): void
-- daHomepageAGestioneAulee(event: ActionEvent): void
-- daHomepageAGestionePrenotazioni(event: ActionEvent): void
-- ricercaAuleeDisponibili(event: ActionEvent): void
-- vaiAAggiungiPrenotazione(event: ActionEvent): void
-- aggiornaRiepilogo(): void
+    - logout(event: ActionEvent): void
+    - daHomepageAGestioneDocenti(event: ActionEvent): void
+    - daHomepageAGestionePrenotazioni(event: ActionEvent): void
+    - vaiAAggiungiPrenotazione(event: ActionEvent): void
+    - aggiornaRiepilogo(): void
     + setGestori(ga: GestoreAutenticazione, gd: GestoreDocente, gau: GestoreAula, gp: GestorePrenotazione): void
-- mostraAuleeDisponibili(aulee: List<Aula>, titolo: String): void
+    - mostraAuleDisponibili(aule: List<Aula>, titolo: String): void
+    - daHomepageAGestioneAule(event: ActionEvent): void
+    - ricercaAuleDisponibili(event: ActionEvent): void
   }
 
   class GestionePrenotazioniController {
-- IdColumn: TableColumn<Prenotazione, String>
-- prenotazioniTable: TableView<Prenotazione>
-- aulaColumn: TableColumn<Prenotazione, String>
-- docenteColumn: TableColumn<Prenotazione, String>
-- attivitaColumn: TableColumn<Prenotazione, TipoAttivita>
-- nomeAttivitaColumn: TableColumn<Prenotazione, String>
-- oraInizioColumn: TableColumn<Prenotazione, LocalTime>
-- oraFineColumn: TableColumn<Prenotazione, LocalTime>
-- aggiungiButton: Button
-- indietroButton: Button
-- modificaButton: Button
-- eliminaButton: Button
-- aulaField: TextField
-- docenteField: TextField
-- ricercaButton: Button
-- dataColumn: TableColumn<Prenotazione, LocalDate>
-- ricorrenzaColumn: TableColumn<Prenotazione, String>
-- logoutButton: Button
-- gestoreAutenticazione: GestoreAutenticazione
-- gestoreDocente: GestoreDocente
-- gestoreAula: GestoreAula
-- gestorePrenotazione: GestorePrenotazione
+    - IdColumn: TableColumn<Prenotazione, String>
+    - prenotazioniTable: TableView<Prenotazione>
+    - aulaColumn: TableColumn<Prenotazione, String>
+    - docenteColumn: TableColumn<Prenotazione, String>
+    - attivitaColumn: TableColumn<Prenotazione, TipoAttivita>
+    - nomeAttivitaColumn: TableColumn<Prenotazione, String>
+    - oraInizioColumn: TableColumn<Prenotazione, LocalTime>
+    - oraFineColumn: TableColumn<Prenotazione, LocalTime>
+    - aggiungiButton: Button
+    - indietroButton: Button
+    - modificaButton: Button
+    - eliminaButton: Button
+    - aulaField: TextField
+    - docenteField: TextField
+    - ricercaButton: Button
+    - dataColumn: TableColumn<Prenotazione, LocalDate>
+    - ricorrenzaColumn: TableColumn<Prenotazione, String>
+    - logoutButton: Button
+    - gestoreAutenticazione: GestoreAutenticazione
+    - gestoreDocente: GestoreDocente
+    - gestoreAula: GestoreAula
+    - gestorePrenotazione: GestorePrenotazione
     + initialize(url: URL, rb: ResourceBundle): void
-- aggiungiPrenotazione(event: ActionEvent): void
-- daGestionePrenotazioniAHomepage(event: ActionEvent): void
-- modificaPrenotazione(event: ActionEvent): void
-- eliminaPrenotazione(event: ActionEvent): void
-- ricercaPrenotazioni(event: ActionEvent): void
+    - aggiungiPrenotazione(event: ActionEvent): void
+    - daGestionePrenotazioniAHomepage(event: ActionEvent): void
+    - modificaPrenotazione(event: ActionEvent): void
+    - eliminaPrenotazione(event: ActionEvent): void
+    - ricercaPrenotazioni(event: ActionEvent): void
     + setGestori(ga: GestoreAutenticazione, gd: GestoreDocente, gau: GestoreAula, gp: GestorePrenotazione): void
-- logout(event: ActionEvent): void
+    - logout(event: ActionEvent): void
   }
 
   ' --- COLONNA 1 (Sotto): Aule ---
   class GestioneAuleController {
-- auleeTable: TableView<Aula>
-- codiceColumn: TableColumn<Aula, String>
-- nomeColumn: TableColumn<Aula, String>
-- pianoColumn: TableColumn<Aula, Integer>
-- edificioColumn: TableColumn<Aula, String>
-- capienzaColumn: TableColumn<Aula, Integer>
-- indietroButton: Button
-- aggiungiButton: Button
-- modificaButton: Button
-- eliminaButton: Button
-- nomeField: TextField
-- codiceField: TextField
-- capienzaField: TextField
-- ricercaButton: Button
-- logoutButton: Button
-- gestoreAutenticazione: GestoreAutenticazione
-- gestoreDocente: GestoreDocente
-- gestoreAula: GestoreAula
-- gestorePrenotazione: GestorePrenotazione
+    - codiceColumn: TableColumn<Aula, String>
+    - nomeColumn: TableColumn<Aula, String>
+    - pianoColumn: TableColumn<Aula, Integer>
+    - edificioColumn: TableColumn<Aula, String>
+    - capienzaColumn: TableColumn<Aula, Integer>
+    - indietroButton: Button
+    - aggiungiButton: Button
+    - modificaButton: Button
+    - eliminaButton: Button
+    - nomeField: TextField
+    - codiceField: TextField
+    - capienzaField: TextField
+    - ricercaButton: Button
+    - logoutButton: Button
+    - auleTable: TableView<Aula>
+    - gestoreAutenticazione: GestoreAutenticazione
+    - gestoreDocente: GestoreDocente
+    - gestoreAula: GestoreAula
+    - gestorePrenotazione: GestorePrenotazione
     + initialize(url: URL, rb: ResourceBundle): void
-- daGestioneAuleeAHomepage(event: ActionEvent): void
-- aggiungiAula(event: ActionEvent): void
-- modificaAula(event: ActionEvent): void
-- eliminaAula(event: ActionEvent): void
-- ricercaAulee(event: ActionEvent): void
+    - aggiungiAula(event: ActionEvent): void
+    - modificaAula(event: ActionEvent): void
+    - eliminaAula(event: ActionEvent): void
     + setGestori(ga: GestoreAutenticazione, gd: GestoreDocente, gau: GestoreAula, gp: GestorePrenotazione): void
-- logout(event: ActionEvent): void
+    - logout(event: ActionEvent): void
+    - ricercaAule(event: ActionEvent): void
+    - daGestioneAuleAHomepage(event: ActionEvent): void
   }
 
   class InserisciAulaController {
-- codiceField: TextField
-- nomeField: TextField
-- pianoField: TextField
-- edificioField: TextField
-- capienzaField: TextField
-- invioButton: Button
-- annullaButton: Button
-- gestoreAula: GestoreAula
+    - codiceField: TextField
+    - nomeField: TextField
+    - pianoField: TextField
+    - edificioField: TextField
+    - capienzaField: TextField
+    - invioButton: Button
+    - annullaButton: Button
+    - gestoreAula: GestoreAula
     + initialize(url: URL, rb: ResourceBundle): void
-- inviaInserimentoAula(event: ActionEvent): void
-- annullaInserimento(event: ActionEvent): void
+    - inviaInserimentoAula(event: ActionEvent): void
+    - annullaInserimento(event: ActionEvent): void
     + setGestoreAula(ga: GestoreAula): void
   }
 
   class ModificaAulaController {
-- codiceField: TextField
-- nomeField: TextField
-- pianoField: TextField
-- edificioField: TextField
-- capienzaField: TextField
-- annullaButton: Button
-- modificaButton: Button
-- gestoreAula: GestoreAula
+    - codiceField: TextField
+    - nomeField: TextField
+    - pianoField: TextField
+    - edificioField: TextField
+    - capienzaField: TextField
+    - annullaButton: Button
+    - modificaButton: Button
+    - gestoreAula: GestoreAula
     + initialize(url: URL, rb: ResourceBundle): void
-- inviaModificaAula(event: ActionEvent): void
-- annullaModifica(event: ActionEvent): void
+    - inviaModificaAula(event: ActionEvent): void
+    - annullaModifica(event: ActionEvent): void
     + setGestoreAula(ga: GestoreAula): void
   }
 
   ' --- COLONNA 2 (Sotto): Docenti ---
   class GestioneDocentiController {
-- docentiTable: TableView<Docente>
-- nomeColumn: TableColumn<Docente, String>
-- cognomeColumn: TableColumn<Docente, String>
-- emailColumn: TableColumn<Docente, String>
-- indietroButton: Button
-- aggiungiButton: Button
-- modificaButton: Button
-- eliminaButton: Button
-- cognomeField: TextField
-- emailField: TextField
-- ricercaButton: Button
-- logoutButton: Button
-- gestoreAutenticazione: GestoreAutenticazione
-- gestoreDocente: GestoreDocente
-- gestoreAula: GestoreAula
-- gestorePrenotazione: GestorePrenotazione
+    - docentiTable: TableView<Docente>
+    - nomeColumn: TableColumn<Docente, String>
+    - cognomeColumn: TableColumn<Docente, String>
+    - emailColumn: TableColumn<Docente, String>
+    - indietroButton: Button
+    - aggiungiButton: Button
+    - modificaButton: Button
+    - eliminaButton: Button
+    - cognomeField: TextField
+    - emailField: TextField
+    - ricercaButton: Button
+    - logoutButton: Button
+    - gestoreAutenticazione: GestoreAutenticazione
+    - gestoreDocente: GestoreDocente
+    - gestoreAula: GestoreAula
+    - gestorePrenotazione: GestorePrenotazione
     + initialize(url: URL, rb: ResourceBundle): void
-- daGestioneDocentiAHomepage(event: ActionEvent): void
-- aggiungiDocente(event: ActionEvent): void
-- modificaDocente(event: ActionEvent): void
-- eliminaDocente(event: ActionEvent): void
-- ricercaDocenti(event: ActionEvent): void
+    - daGestioneDocentiAHomepage(event: ActionEvent): void
+    - aggiungiDocente(event: ActionEvent): void
+    - modificaDocente(event: ActionEvent): void
+    - eliminaDocente(event: ActionEvent): void
+    - ricercaDocenti(event: ActionEvent): void
     + setGestori(ga: GestoreAutenticazione, gd: GestoreDocente, gau: GestoreAula, gp: GestorePrenotazione): void
-- logout(event: ActionEvent): void
+    - logout(event: ActionEvent): void
   }
 
   class InserisciDocenteController {
-- annullaButton: Button
-- invioButton: Button
-- nomeField: TextField
-- cognomeField: TextField
-- emailField: TextField
-- gestoreDocente: GestoreDocente
+    - annullaButton: Button
+    - invioButton: Button
+    - nomeField: TextField
+    - cognomeField: TextField
+    - emailField: TextField
+    - gestoreDocente: GestoreDocente
     + initialize(url: URL, rb: ResourceBundle): void
-- annullaInserimento(event: ActionEvent): void
-- inviaInserimentoDocente(event: ActionEvent): void
+    - annullaInserimento(event: ActionEvent): void
+    - inviaInserimentoDocente(event: ActionEvent): void
     + setGestoreDocente(gd: GestoreDocente): void
   }
 
   class ModificaDocenteController {
-- annullaButton: Button
-- modificaButton: Button
-- nomeField: TextField
-- cognomeField: TextField
-- emailField: TextField
-- gestoreDocente: GestoreDocente
+    - annullaButton: Button
+    - modificaButton: Button
+    - nomeField: TextField
+    - cognomeField: TextField
+    - emailField: TextField
+    - gestoreDocente: GestoreDocente
     + initialize(url: URL, rb: ResourceBundle): void
-- annullaModifica(event: ActionEvent): void
-- inviaModificaDocente(event: ActionEvent): void
+    - annullaModifica(event: ActionEvent): void
+    - inviaModificaDocente(event: ActionEvent): void
     + setGestoreDocente(gd: GestoreDocente): void
   }
 
   ' --- COLONNA 3 (Sotto): Prenotazioni Form ---
   class InserisciPrenotazioneController {
-- aulaField: TextField
-- docenteField: TextField
-- tipoAttività: ChoiceBox<TipoAttivita>
-- attivitaField: TextField
-- invioButton: Button
-- annullaButton: Button
-- oraInizio: TextField
-- dataFine: DatePicker
-- oraFine: TextField
-- checkSerie: CheckBox
-- data: DatePicker
-- gestorePrenotazione: GestorePrenotazione
+    - aulaField: TextField
+    - docenteField: TextField
+    - tipoAttività: ChoiceBox<TipoAttivita>
+    - attivitaField: TextField
+    - invioButton: Button
+    - annullaButton: Button
+    - oraInizio: TextField
+    - dataFine: DatePicker
+    - oraFine: TextField
+    - checkSerie: CheckBox
+    - data: DatePicker
+    - gestorePrenotazione: GestorePrenotazione
     + initialize(url: URL, rb: ResourceBundle): void
-- inviaInserimentoPrenotazione(event: ActionEvent): void
-- annullaInserimento(event: ActionEvent): void
-- creaSerieRicorrente(event: ActionEvent): void
+    - inviaInserimentoPrenotazione(event: ActionEvent): void
+    - annullaInserimento(event: ActionEvent): void
+    - creaSerieRicorrente(event: ActionEvent): void
     + setGestorePrenotazione(gp: GestorePrenotazione): void
   }
 
   class ModificaPrenotazioneController {
-- aulaField: TextField
-- docenteField: TextField
-- tipoAttività: ChoiceBox<TipoAttivita>
-- attivitaField: TextField
-- modificaButton: Button
-- annullaButton: Button
-- dataInizio: DatePicker
-- oraInizio: TextField
-- dataFine: DatePicker
-- oraFine: TextField
-- gestorePrenotazione: GestorePrenotazione
+    - aulaField: TextField
+    - docenteField: TextField
+    - tipoAttività: ChoiceBox<TipoAttivita>
+    - attivitaField: TextField
+    - modificaButton: Button
+    - annullaButton: Button
+    - dataInizio: DatePicker
+    - oraInizio: TextField
+    - dataFine: DatePicker
+    - oraFine: TextField
+    - gestorePrenotazione: GestorePrenotazione
     + initialize(url: URL, rb: ResourceBundle): void
-- inviaModificaPrenotazione(event: ActionEvent): void
-- annullaModifica(event: ActionEvent): void
+    - inviaModificaPrenotazione(event: ActionEvent): void
+    - annullaModifica(event: ActionEvent): void
     + setGestorePrenotazione(gp: GestorePrenotazione): void
   }
 
