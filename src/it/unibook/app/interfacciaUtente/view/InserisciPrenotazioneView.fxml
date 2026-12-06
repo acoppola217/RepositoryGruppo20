@@ -49,7 +49,7 @@
                                     <Insets left="5.0" />
                                  </HBox.margin>
                               </Label>
-                              <TextField fx:id="docenteField" prefHeight="26.0" prefWidth="120.0" promptText="es. Mario Rossi">
+                              <TextField fx:id="docenteField" prefHeight="26.0" prefWidth="120.0" promptText="es. mario.rossi@unisa.it">
                                  <HBox.margin>
                                     <Insets left="2.0" />
                                  </HBox.margin>
