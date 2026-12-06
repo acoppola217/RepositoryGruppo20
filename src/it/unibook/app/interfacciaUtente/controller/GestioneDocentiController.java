@@ -97,7 +97,7 @@ public class GestioneDocentiController implements Initializable {
      * @brief Apre la schermata per modificare un docente selezionato nella tabella.
      * @param[in] event Evento generato dal clic sul pulsante modifica.
      * @pre Un docente deve essere selezionato in docentiTable.
-     * @post Viene caricata la vista di modifica docente.
+     * @post Viene aperta la vista di modifica docente, a cui vengono passati gestoreDocente e il docente selezionato tramite setDocente.
      * @see ModificaDocenteController
      */
     @FXML
@@ -108,7 +108,8 @@ public class GestioneDocentiController implements Initializable {
      * @brief Rimuove il docente selezionato nella tabella dal sistema previa conferma.
      * @param[in] event Evento generato dal clic sul pulsante elimina.
      * @pre Un docente deve essere selezionato in docentiTable.
-     * @post Al docente selezionato viene impostato il flag eliminato e rimosso dalla visualizzazione della tabella.
+     * @post Se il docente non ha prenotazioni in corso o future e l'operatore conferma, viene contrassegnato come eliminato e scompare dalla tabella.
+     * @post Se ha prenotazioni in corso o future viene mostrato il motivo del rifiuto; se l'operatore annulla, l'archivio resta invariato.
      */
     @FXML
     private void eliminaDocente(ActionEvent event) {

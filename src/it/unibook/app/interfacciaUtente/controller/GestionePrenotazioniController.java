@@ -109,9 +109,13 @@ public class GestionePrenotazioniController implements Initializable {
 
     /**
      * @brief Apre la schermata per la modifica di una prenotazione selezionata nella tabella.
+     * 
+     * Se la prenotazione appartiene a una serie, chiede prima all'operatore se modificare
+     * solo l'occorrenza selezionata o tutte le occorrenze future.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante modifica.
-     * @pre Una prenotazione deve essere selezionata in prenotazioniTable.
-     * @post Viene visualizzata la schermata di modifica prenotazione.
+     * @pre Una prenotazione non ancora iniziata è selezionata in prenotazioniTable.
+     * @post Viene visualizzata la schermata di modifica prenotazione, preparata con setPrenotazione oppure, se l'operatore ha scelto tutte le occorrenze future, con setSerieFutura.
      * @see ModificaPrenotazioneController
      */
     @FXML
@@ -119,10 +123,15 @@ public class GestionePrenotazioniController implements Initializable {
     }
 
     /**
-     * @brief Elimina la prenotazione selezionata dal sistema previa conferma.
+     * @brief Elimina la prenotazione,  o le occorrenze future della sua serie, previa conferma.
+     * 
+     * Se la prenotazione appartiene a una serie, chiede prima all'operatore se eliminare
+     * solo l'occorrenza selezionata o tutte le occorrenze future.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante elimina.
-     * @pre Una prenotazione deve essere selezionata in prenotazioniTable.
-     * @post La prenotazione viene rimossa da gestorePrenotazione e dalla tabella.
+     * @pre Una prenotazione futura è selezionata in prenotazioniTable.
+     * @post Se l'operatore conferma, viene eliminata la prenotazione selezionata tramite eliminaPrenotazione oppure, se ha scelto tutte le occorrenze future, la serie tramite eliminaSerieFutura; la tabella viene aggiornata.
+     * @post Se l'operatore annulla, l'archivio resta invariato.
      */
     @FXML
     private void eliminaPrenotazione(ActionEvent event) {

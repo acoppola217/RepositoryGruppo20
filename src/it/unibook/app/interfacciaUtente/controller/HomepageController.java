@@ -128,7 +128,7 @@ public class HomepageController implements Initializable {
     /**
      * @brief Apre la schermata di inserimento prenotazione, precompilando eventualmente i dati selezionati.
      * @param[in] event Evento generato dal clic sul pulsante prenota.
-     * @post Viene caricata la vista InserisciPrenotazione.
+     * @post Viene aperta la vista di inserimento prenotazione; se è selezionata un'aula, il form viene compilato tramite precompila.
      * @see InserisciPrenotazioneController
      */
     @FXML

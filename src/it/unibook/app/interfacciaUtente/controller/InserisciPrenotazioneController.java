@@ -8,9 +8,12 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.entita.Aula;
 import it.unibook.app.entita.TipoAttivita;
 import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -67,8 +70,9 @@ public class InserisciPrenotazioneController implements Initializable {
     /**
      * @brief Valida i dati inseriti e, previa conferma, registra la prenotazione (singola o ricorrente) nel sistema.
      * @param[in] event Evento generato dal clic sul pulsante invio.
-     * @pre gestorePrenotazione non deve essere null; aula, docente, data e orari devono essere validi e privi di conflitti.
-     * @post La prenotazione viene salvata tramite gestorePrenotazione e la finestra viene chiusa.
+     * @pre gestorePrenotazione non deve essere null.
+     * @post Se i dati sono validi, non ci sono sovrapposizioni e l'operatore conferma, la prenotazione (o la serie) viene salvata e la finestra viene chiusa.
+     * @post Altrimenti viene mostrato un messaggio di errore e la finestra resta aperta con i dati inseriti.
      */
     @FXML
     private void inviaInserimentoPrenotazione(ActionEvent event) {
@@ -99,5 +103,22 @@ public class InserisciPrenotazioneController implements Initializable {
      * @post L'attributo interno gestorePrenotazione è inizializzato.
      */
     public void setGestorePrenotazione(GestorePrenotazione gp){
+    }
+    
+    /**
+     * @brief Compila in anticipo il form con l'aula selezionata nella homepage e, se presenti, con data e orari della ricerca.
+     *
+     * Viene chiamato solo quando il form è aperto dal comando "Prenota" della homepage con un'aula selezionata;
+     * negli altri casi il form si apre vuoto.
+     *
+     * @param[in] aula L'aula selezionata nella tabella delle aule disponibili.
+     * @param[in] data La data della ricerca, oppure null se non è stata fatta una ricerca.
+     * @param[in] oraInizio L'ora di inizio della ricerca, oppure null.
+     * @param[in] oraFine L'ora di fine della ricerca, oppure null.
+     * @pre aula non è null.
+     * @post Il campo aula contiene il codice di aula; data e orari sono compilati se non sono null.
+     * @see HomepageController
+     */
+    public void precompila(Aula aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine){
     }
 }

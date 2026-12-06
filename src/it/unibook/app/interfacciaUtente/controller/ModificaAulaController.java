@@ -8,6 +8,7 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.entita.Aula;
 import it.unibook.app.gestori.GestoreAula;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -40,7 +41,8 @@ public class ModificaAulaController implements Initializable {
     private Button modificaButton; ///< Pulsante per confermare e salvare l'aggiornamento dell'aula.
     
     private GestoreAula gestoreAula; ///< Gestore per la logica di validazione e aggiornamento delle aule.
-
+    private Aula aula; ///< Aula selezionata nella tabella, di cui si stanno modificando i dati.
+        
     /**
      * @brief Inizializza il controller della vista di modifica aula.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
@@ -55,8 +57,9 @@ public class ModificaAulaController implements Initializable {
     /**
      * @brief Valida i nuovi valori inseriti e, previa conferma, aggiorna i dati dell'aula tramite gestoreAula.
      * @param[in] event Evento generato dal clic sul pulsante modifica.
-     * @pre gestoreAula non deve essere null; i campi compilati devono contenere dati sintatticamente validi.
-     * @post Se i dati sono validi, le modifiche all'aula vengono salvate nel sistema e la finestra viene chiusa.
+     * @pre gestoreAula non deve essere null ed è stato chiamato setAula.
+     * @post Se i dati sono validi e l'operatore conferma, nome, edificio, piano e capienza dell'aula vengono aggiornati e la finestra viene chiusa.
+     * @post Altrimenti viene mostrato un messaggio di errore e la finestra resta aperta con i dati inseriti.
      * @see GestioneAuleController
      */
     @FXML
@@ -79,5 +82,14 @@ public class ModificaAulaController implements Initializable {
      * @post L'attributo interno gestoreAula è inizializzato.
      */
     public void setGestoreAula(GestoreAula ga){
+    }
+    
+    /**
+     * @brief Imposta l'aula da modificare e compila il form con i suoi dati.
+     * @param[in] a L'aula selezionata nella tabella.
+     * @pre a non è null e non è eliminata.
+     * @post I campi codice, nome, piano, edificio e capienza contengono i dati di a; il campo codice non è modificabile.
+     */
+    public void setAula(Aula a){
     }
 }

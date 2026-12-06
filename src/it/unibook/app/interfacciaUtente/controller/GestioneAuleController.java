@@ -98,7 +98,7 @@ public class GestioneAuleController implements Initializable {
      * @brief Apre l'interfaccia dedicata alla modifica dell'aula attualmente selezionata nella tabella.
      * @param[in] event Evento generato dal clic sul pulsante modifica.
      * @pre Un'aula deve essere selezionata in auleTable.
-     * @post Viene visualizzata la schermata di modifica aula.
+     * @post Viene aperta la vista di modifica aula, a cui vengono passati gestoreAula e l'aula selezionata tramite setAula.
      * @see ModificaAulaController
      */
     @FXML
@@ -109,7 +109,8 @@ public class GestioneAuleController implements Initializable {
      * @brief Elimina l'aula selezionata nella tabella previa conferma.
      * @param[in] event Evento generato dal clic sul pulsante elimina.
      * @pre Un'aula deve essere selezionata in auleTable.
-     * @post All'aula selezionata viene impostato il flag eliminata e viene rimossa dalla visualizzazione della tabella.
+     * @post Se l'aula non ha prenotazioni in corso o future e l'operatore conferma, viene contrassegnata come eliminata e scompare dalla tabella.
+     * @post Se ha prenotazioni in corso o future viene mostrato il motivo del rifiuto; se l'operatore annulla, l'archivio resta invariato.
      */
     @FXML
     private void eliminaAula(ActionEvent event) {
