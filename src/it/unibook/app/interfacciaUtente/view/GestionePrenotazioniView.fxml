@@ -52,7 +52,7 @@
                   </HBox>
                   <TableView fx:id="prenotazioniTable" prefHeight="550.0" prefWidth="1054.0">
                      <columns>
-                        <TableColumn fx:id="IdColumn" prefWidth="50.39999312162399" text="ID" />
+                        <TableColumn fx:id="idColumn" prefWidth="50.39999312162399" text="ID" />
                         <TableColumn fx:id="aulaColumn" prefWidth="119.19998168945312" text="Aula Prenotata" />
                         <TableColumn fx:id="docenteColumn" prefWidth="152.79995727539062" text="Docente responsabile" />
                         <TableColumn fx:id="attivitaColumn" prefWidth="128.0" text="Tipo di attività" />

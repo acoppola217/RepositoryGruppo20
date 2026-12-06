@@ -34,7 +34,7 @@ import javafx.scene.control.TextField;
 public class GestionePrenotazioniController implements Initializable {
     
     @FXML
-    private TableColumn<Prenotazione, String> IdColumn; ///< Colonna relativa all'identificativo univoco della prenotazione.
+    private TableColumn<Prenotazione, String> idColumn; ///< Colonna relativa all'identificativo univoco della prenotazione.
     @FXML
     private TableView<Prenotazione> prenotazioniTable; ///< Tabella principale contenente l'elenco delle prenotazioni.
     @FXML
