@@ -151,10 +151,12 @@ package "controller" {
     - annullaButton: Button
     - modificaButton: Button
     - gestoreAula: GestoreAula
+    - aula: Aula
     + initialize(url: URL, rb: ResourceBundle): void
     - inviaModificaAula(event: ActionEvent): void
     - annullaModifica(event: ActionEvent): void
     + setGestoreAula(ga: GestoreAula): void
+    + setAula(a: Aula): void
   }
 
   ' --- COLONNA 2 (Sotto): Docenti ---
@@ -205,17 +207,19 @@ package "controller" {
     - cognomeField: TextField
     - emailField: TextField
     - gestoreDocente: GestoreDocente
+    - docente: Docente
     + initialize(url: URL, rb: ResourceBundle): void
     - annullaModifica(event: ActionEvent): void
     - inviaModificaDocente(event: ActionEvent): void
     + setGestoreDocente(gd: GestoreDocente): void
+    + setDocente(d: Docente): void
   }
 
   ' --- COLONNA 3 (Sotto): Prenotazioni Form ---
   class InserisciPrenotazioneController {
     - aulaField: TextField
     - docenteField: TextField
-    - tipoAttività: ChoiceBox<TipoAttivita>
+    - tipoAttivita: ChoiceBox<TipoAttivita>
     - attivitaField: TextField
     - invioButton: Button
     - annullaButton: Button
@@ -230,24 +234,29 @@ package "controller" {
     - annullaInserimento(event: ActionEvent): void
     - creaSerieRicorrente(event: ActionEvent): void
     + setGestorePrenotazione(gp: GestorePrenotazione): void
+    + precompila(aula: Aula, data: LocalDate, oraInizio: LocalTime, oraFine: LocalTime): void
   }
 
   class ModificaPrenotazioneController {
     - aulaField: TextField
     - docenteField: TextField
-    - tipoAttività: ChoiceBox<TipoAttivita>
+    - tipoAttivita: ChoiceBox<TipoAttivita>
     - attivitaField: TextField
-    - modificaButton: Button
-    - annullaButton: Button
-    - dataInizio: DatePicker
+    - data: DatePicker
     - oraInizio: TextField
     - dataFine: DatePicker
     - oraFine: TextField
+    - annullaButton: Button
+    - modificaButton: Button
     - gestorePrenotazione: GestorePrenotazione
+    - prenotazione: Prenotazione
+    - modificaSerie: boolean
     + initialize(url: URL, rb: ResourceBundle): void
-    - inviaModificaPrenotazione(event: ActionEvent): void
     - annullaModifica(event: ActionEvent): void
+    - inviaModificaPrenotazione(event: ActionEvent): void
     + setGestorePrenotazione(gp: GestorePrenotazione): void
+    + setPrenotazione(p: Prenotazione): void
+    + setSerieFutura(p: Prenotazione): void
   }
 
   ' =========================================================
