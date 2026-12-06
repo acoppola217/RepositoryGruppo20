@@ -38,19 +38,13 @@ public class HomepageController implements Initializable {
     @FXML
     private Button gestioneDocentiButton; ///< Pulsante di navigazione verso la gestione docenti.
     @FXML
-    private Button gestioneAuleeButton; ///< Pulsante di navigazione verso la gestione aule.
-    @FXML
     private Button gestionePrenotazioniButton; ///< Pulsante di navigazione verso la gestione prenotazioni.
     @FXML
     private Label numDocentiLabel; ///< Etichetta che mostra il numero totale di docenti registrati.
     @FXML
-    private Label numAuleeLabel; ///< Etichetta che mostra il numero totale di aule censite.
-    @FXML
     private Label numPrenotazioniTotaliLabel; ///< Etichetta che mostra il totale complessivo delle prenotazioni.
     @FXML
     private Label numPrenotazioniGiornataLabel; ///< Etichetta che mostra il numero di prenotazioni nella giornata odierna.
-    @FXML
-    private TableView<Aula> auleeDisponibiliTable; ///< Tabella che elenca le aule libere in giornata.
     @FXML
     private TableColumn<Aula, String> codiceField; ///< Colonna del codice dell'aula disponibile.
     @FXML
@@ -73,11 +67,18 @@ public class HomepageController implements Initializable {
     private TextField oraFine; ///< Campo di testo per l'orario di fine della fascia da verificare.
     @FXML
     private Label auleLibereLabel; ///< Etichetta di intestazione o ricerca relativa alle aule libere visualizzate.
+    @FXML
+    private Button gestioneAuleButton; ///< Pulsante di navigazione verso la gestione aule.
+    @FXML
+    private Label numAuleLabel; ///< Etichetta che mostra il numero totale di aule registrate.
+    @FXML
+    private TableView<Aula> auleDisponibiliTable; ///< Tabella che elenca le aule libere nella fascia oraria ricercata.
     
     private GestoreAutenticazione gestoreAutenticazione; ///< Gestore dell'autenticazione utente.
     private GestoreDocente gestoreDocente; ///< Gestore dei docenti.
     private GestoreAula gestoreAula; ///< Gestore delle aule.
     private GestorePrenotazione gestorePrenotazione; ///< Gestore delle prenotazioni.
+    
     
 
     /**
@@ -112,15 +113,6 @@ public class HomepageController implements Initializable {
     private void daHomepageAGestioneDocenti(ActionEvent event) {
     }
 
-    /**
-     * @brief Naviga dalla Homepage alla schermata di gestione delle aule.
-     * @param[in] event Evento generato dal clic sul pulsante gestione aule.
-     * @post La scena corrente cambia in GestioneAule.
-     * @see GestioneAuleController
-     */
-    @FXML
-    private void daHomepageAGestioneAulee(ActionEvent event) {
-    }
 
     /**
      * @brief Naviga dalla Homepage alla schermata di gestione delle prenotazioni.
@@ -132,15 +124,6 @@ public class HomepageController implements Initializable {
     private void daHomepageAGestionePrenotazioni(ActionEvent event) {
     }
 
-    /**
-     * @brief Ricerca le aule libere in base alla data e all'intervallo orario specificati.
-     * @param[in] event Evento generato dal clic sul pulsante ricerca.
-     * @pre filtroData, oraInizio e oraFine devono contenere valori validi; gestoreAula e gestorePrenotazione non devono essere null.
-     * @post La tabella auleeDisponibiliTable viene popolata con le aule disponibili nell'intervallo richiesto.
-     */
-    @FXML
-    private void ricercaAuleeDisponibili(ActionEvent event) {
-    }
 
     /**
      * @brief Apre la schermata di inserimento prenotazione, precompilando eventualmente i dati selezionati.
@@ -155,7 +138,7 @@ public class HomepageController implements Initializable {
     /**
      * @brief Aggiorna i contatori statistici mostrati nelle etichette di riepilogo della dashboard.
      * @pre I gestori (docenti, aule, prenotazioni) devono essere stati inizializzati.
-     * @post Le label numDocentiLabel, numAuleeLabel, numPrenotazioniTotaliLabel e numPrenotazioniGiornataLabel riflettono lo stato attuale del sistema.
+     * @post Le label numDocentiLabel, numAuleLabel, numPrenotazioniTotaliLabel e numPrenotazioniGiornataLabel riflettono lo stato attuale del sistema.
      */
     private void aggiornaRiepilogo(){
     }
@@ -174,11 +157,31 @@ public class HomepageController implements Initializable {
     
     /**
      * @brief Popola la tabella delle aule disponibili e aggiorna l'intestazione descrittiva.
-     * @param[in] aulee Lista delle aule risultate libere da mostrare in tabella.
+     * @param[in] aule Lista delle aule risultate libere da mostrare in tabella.
      * @param[in] titolo Testo descrittivo da assegnare all'etichetta auleLibereLabel.
-     * @pre aulee e titolo non devono essere null.
-     * @post auleeDisponibiliTable contiene gli elementi di aulee e auleLibereLabel mostra titolo.
+     * @pre aule e titolo non devono essere null.
+     * @post auleDisponibiliTable contiene gli elementi di aule e auleLibereLabel mostra titolo.
      */
-    private void mostraAuleeDisponibili(List<Aula> aulee, String titolo){
+    private void mostraAuleDisponibili(List<Aula> aule, String titolo){
+    }
+
+    /**
+     * @brief Naviga dalla Homepage alla schermata di gestione delle prenotazioni.
+     * @param[in] event Evento generato dal clic sul pulsante gestione prenotazioni.
+     * @post La scena corrente cambia in GestionePrenotazioni.
+     * @see GestionePrenotazioniController
+     */
+    @FXML
+    private void daHomepageAGestioneAule(ActionEvent event) {
+    }
+
+    /**
+     * @brief Ricerca le aule libere in base alla data e all'intervallo orario specificati.
+     * @param[in] event Evento generato dal clic sul pulsante ricerca.
+     * @pre filtroData, oraInizio e oraFine devono contenere valori validi; gestoreAula e gestorePrenotazione non devono essere null.
+     * @post La tabella auleDisponibiliTable viene popolata con le aule disponibili nell'intervallo richiesto.
+     */
+    @FXML
+    private void ricercaAuleDisponibili(ActionEvent event) {
     }
 }

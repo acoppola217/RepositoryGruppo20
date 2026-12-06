@@ -35,8 +35,6 @@ import javafx.scene.control.TextField;
 public class GestioneAuleController implements Initializable {
 
     @FXML
-    private TableView<Aula> auleeTable; ///< Tabella principale per la visualizzazione dell'elenco delle aule.
-    @FXML
     private TableColumn<Aula, String> codiceColumn; ///< Colonna relativa al codice identificativo dell'aula.
     @FXML
     private TableColumn<Aula, String> nomeColumn; //< Colonna relativa al nome dell'aula.
@@ -64,14 +62,16 @@ public class GestioneAuleController implements Initializable {
     private Button ricercaButton; ///< Pulsante per eseguire la ricerca filtrata delle aule.
     @FXML
     private Button logoutButton; ///< Pulsante per effettuare la disconnessione dell'utente.
+    @FXML
+    private TableView<Aula> auleTable; ///< Tabella principale per la visualizzazione dell'elenco delle aule.
     
     private GestoreAutenticazione gestoreAutenticazione; ///< Gestore per le operazioni di autenticazione e sessione.
     private GestoreDocente gestoreDocente; ///< Gestore per la logica relativa ai docenti.
     private GestoreAula gestoreAula; ///< Gestore per la logica relativa alle aule.
     private GestorePrenotazione gestorePrenotazione; ///< Gestore per la logica relativa alle prenotazioni.
     
-
     
+
     /**
      * @brief Inizializza il controller dopo il caricamento del file FXML e carica l'elenco delle aule.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
@@ -83,15 +83,6 @@ public class GestioneAuleController implements Initializable {
         // TODO
     }    
 
-    /**
-     * @brief Reindirizza l'utente dalla schermata di gestione aule alla Homepage.
-     * @param[in] event Evento generato dal clic sul pulsante indietro.
-     * @post La scena attiva viene cambiata nella vista Homepage.
-     * @see HomepageController
-     */
-    @FXML
-    private void daGestioneAuleeAHomepage(ActionEvent event) {
-    }
 
     /**
      * @brief Apre l'interfaccia dedicata all'inserimento di una nuova aula.
@@ -124,15 +115,6 @@ public class GestioneAuleController implements Initializable {
     private void eliminaAula(ActionEvent event) {
     }
 
-    /**
-     * @brief Filtra l'elenco delle aule visualizzate in base ai criteri inseriti nei campi di ricerca.
-     * @param[in] event Evento generato dal clic sul pulsante ricerca.
-     * @pre gestoreAula deve essere diverso da null.
-     * @post La tabella auleeTable mostra solo le aule corrispondenti ai filtri di nome, codice o capienza.
-     */
-    @FXML
-    private void ricercaAulee(ActionEvent event) {
-    }
     
     /**
      * @brief Inietta i gestori della logica applicativa nel controller.
@@ -155,5 +137,25 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void logout(ActionEvent event) {
+    }
+
+    /**
+     * @brief Filtra l'elenco delle aule visualizzate in base ai criteri inseriti nei campi di ricerca.
+     * @param[in] event Evento generato dal clic sul pulsante ricerca.
+     * @pre gestoreAula deve essere diverso da null.
+     * @post La tabella auleeTable mostra solo le aule corrispondenti ai filtri di nome, codice e capienza.
+     */
+    @FXML
+    private void ricercaAule(ActionEvent event) {
+    }
+
+    /**
+     * @brief Reindirizza l'utente dalla schermata di gestione aule alla Homepage.
+     * @param[in] event Evento generato dal clic sul pulsante indietro.
+     * @post La scena attiva viene cambiata nella vista Homepage.
+     * @see HomepageController
+     */
+    @FXML
+    private void daGestioneAuleAHomepage(ActionEvent event) {
     }
 }

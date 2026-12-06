@@ -43,7 +43,7 @@
                               <Insets bottom="5.0" top="5.0" />
                            </VBox.margin>
                         </Button>
-                        <Button fx:id="gestioneAuleeButton" layoutX="10.0" layoutY="15.0" mnemonicParsing="false" onAction="#daHomepageAGestioneAulee" prefHeight="40.0" prefWidth="350.0" text="Gestione delle Aule">
+                        <Button fx:id="gestioneAuleButton" layoutX="10.0" layoutY="15.0" mnemonicParsing="false" onAction="#daHomepageAGestioneAule" prefHeight="40.0" prefWidth="350.0" text="Gestione delle Aule">
                            <VBox.margin>
                               <Insets bottom="5.0" top="5.0" />
                            </VBox.margin>
@@ -94,7 +94,7 @@
                   </VBox>
                   <VBox prefHeight="100.0" prefWidth="140.0">
                      <children>
-                        <Label fx:id="numAuleeLabel" contentDisplay="CENTER" prefHeight="54.0" prefWidth="90.0" text="n" textAlignment="CENTER">
+                        <Label fx:id="numAuleLabel" contentDisplay="CENTER" prefHeight="54.0" prefWidth="90.0" text="n" textAlignment="CENTER">
                            <font>
                               <Font size="44.0" />
                            </font>
@@ -160,7 +160,7 @@
                <children>
                   <HBox maxWidth="1.7976931348623157E308" prefHeight="43.0" prefWidth="718.0">
                      <children>
-                        <Label fx:id="auleLibereLabel" maxWidth="-Infinity" prefHeight="19.0" prefWidth="122.0" text="Aulee disponibili">
+                        <Label fx:id="auleLibereLabel" maxWidth="-Infinity" prefHeight="19.0" prefWidth="122.0" text="Aule disponibili">
                            <HBox.margin>
                               <Insets left="3.0" right="200.0" top="5.0" />
                            </HBox.margin>
@@ -210,14 +210,14 @@
                               <Insets left="15.0" />
                            </HBox.margin>
                         </VBox>
-                        <Button fx:id="ricercaButton" maxWidth="-Infinity" mnemonicParsing="false" onAction="#ricercaAuleeDisponibili" prefHeight="26.0" prefWidth="69.0" text="Cerca">
+                        <Button fx:id="ricercaButton" maxWidth="-Infinity" mnemonicParsing="false" onAction="#ricercaAuleDisponibili" prefHeight="26.0" prefWidth="69.0" text="Cerca">
                            <HBox.margin>
                               <Insets left="30.0" top="17.5" />
                            </HBox.margin>
                         </Button>
                      </children>
                   </HBox>
-                  <TableView fx:id="auleeDisponibiliTable" prefHeight="350.0" prefWidth="718.0">
+                  <TableView fx:id="auleDisponibiliTable" prefHeight="350.0" prefWidth="718.0">
                     <columns>
                       <TableColumn fx:id="codiceField" editable="false" prefWidth="75.0" text="Codice" />
                       <TableColumn fx:id="nomeField" editable="false" prefWidth="75.0" text="Nome" />

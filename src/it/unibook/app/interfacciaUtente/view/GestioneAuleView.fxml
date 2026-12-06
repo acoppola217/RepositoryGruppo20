@@ -49,14 +49,14 @@
                               <TextField fx:id="capienzaField" />
                            </children>
                         </VBox>
-                        <Button fx:id="ricercaButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#ricercaAulee" text="Ricerca" textAlignment="CENTER">
+                        <Button fx:id="ricercaButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#ricercaAule" text="Ricerca" textAlignment="CENTER">
                            <HBox.margin>
                               <Insets left="25.0" top="10.0" />
                            </HBox.margin>
                         </Button>
                      </children>
                   </HBox>
-                  <TableView fx:id="auleeTable" prefHeight="466.0" prefWidth="999.0">
+                  <TableView fx:id="auleTable" prefHeight="466.0" prefWidth="999.0">
                     <columns>
                       <TableColumn fx:id="codiceColumn" prefWidth="75.0" text="Codice" />
                       <TableColumn fx:id="nomeColumn" prefWidth="75.0" text="Nome" />
@@ -70,7 +70,7 @@
                   </TableView>
                   <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="10.0">
                      <children>
-                        <Button fx:id="indietroButton" mnemonicParsing="false" onAction="#daGestioneAuleeAHomepage" text="Indietro" />
+                        <Button fx:id="indietroButton" mnemonicParsing="false" onAction="#daGestioneAuleAHomepage" text="Indietro" />
                         <Region prefHeight="0.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
                         <Button fx:id="aggiungiButton" mnemonicParsing="false" onAction="#aggiungiAula" text="Aggiungi" />
                         <Button fx:id="modificaButton" mnemonicParsing="false" onAction="#modificaAula" text="Modifica" />
