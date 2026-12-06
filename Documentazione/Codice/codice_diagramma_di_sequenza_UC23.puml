@@ -1,0 +1,57 @@
+@startuml UC23_RiepilogoAttivita
+title UC23 - Riepilogo delle attività
+
+hide footbox
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+skinparam monochrome true
+skinparam shadowing false
+
+actor Operatore
+participant ":LoginController" as LC
+participant ":HomepageController" as HC
+participant ":GestoreDocente" as GDO
+participant ":GestoreAula" as GAU
+participant ":GestorePrenotazione" as GP
+participant ":GestoreDati" as GD
+participant ":Archivio" as A
+
+activate LC
+create HC
+LC -> HC : <<create>>
+LC -> HC : setGestori(ga, gd, gau, gp)
+activate HC
+HC -> HC : aggiornaRiepilogo()
+
+HC -> GDO : getDocentiTotali()
+activate GDO
+GDO -> GD : getArchivio()
+GD --> GDO : archivio
+GDO -> A : getDocenti().values()
+A --> GDO : docenti
+GDO --> HC : docentiNonEliminati
+deactivate GDO
+
+HC -> GAU : getAuleTotali()
+activate GAU
+GAU -> GD : getArchivio()
+GD --> GAU : archivio
+GAU -> A : getAule().values()
+A --> GAU : aule
+GAU --> HC : auleNonEliminate
+deactivate GAU
+
+HC -> GP : getPrenotazioniInProgramma(adesso),\ngetPrenotazioniGiornata(oggi)
+activate GP
+GP -> GD : getArchivio()
+GD --> GP : archivio
+GP -> A : getPrenotazioni().values()
+A --> GP : prenotazioni
+GP --> HC : inProgramma, giornata
+deactivate GP
+
+HC --> Operatore
+deactivate HC
+deactivate LC
+
+@enduml

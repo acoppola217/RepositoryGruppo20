@@ -1,0 +1,51 @@
+@startuml
+title UC14 - Inserimento prenotazione
+hide footbox
+skinparam sequenceMessageAlign center
+
+actor Operatore
+participant ":GestionePrenotazioniController" as GPC
+participant ":InserisciPrenotazioneController" as IPC
+participant ":GestorePrenotazione" as GP
+participant ":GestoreDati" as GD
+participant ":Archivio" as AR
+participant "candidata:Prenotazione" as C
+participant "p:Prenotazione" as P
+
+Operatore -> GPC : aggiungiPrenotazione(event)
+activate GPC
+create IPC
+GPC -> IPC : «create»
+deactivate GPC
+
+Operatore -> IPC : inviaInserimentoPrenotazione(event)
+activate IPC
+IPC -> GP : verificaInserimento(codiceAula,\nemailDocente, tipo, nome,\ndata, oraInizio, oraFine, adesso)
+activate GP
+GP -> GP : validaDati(...)
+GP -> GD : getArchivio()
+GD --> GP : archivio
+GP -> AR : getAule().get(codiceAula),\ngetDocenti().get(emailDocente)
+AR --> GP : aula, docente
+create C
+GP -> C : «create»\nPrenotazione(0, 0, aula, docente,\ntipo, nome, data, oraInizio,\noraFine, null)
+GP -> GP : verificaConflitti(candidate, {})
+GP --> IPC
+deactivate GP
+
+opt l'operatore conferma
+    IPC -> GP : inserisciPrenotazione(codiceAula,\nemailDocente, tipo, nome,\ndata, oraInizio, oraFine, adesso)
+    activate GP
+    GP -> AR : nuovoIDPrenotazione()
+    AR --> GP : id
+    create P
+    GP -> P : «create»\nPrenotazione(id, 0, aula, docente,\ntipo, nome, data, oraInizio,\noraFine, null)
+    GP -> AR : getPrenotazioni().put(id, p)
+    GP -> GD : salvaArchivio()
+    GP --> IPC
+    deactivate GP
+end
+
+IPC --> Operatore
+deactivate IPC
+@enduml

@@ -1,0 +1,54 @@
+@startuml UC20_ModificaPrenotazione
+title UC20 - Modifica prenotazione
+
+hide footbox
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+skinparam monochrome true
+skinparam shadowing false
+
+actor Operatore
+participant ":GestionePrenotazioniController" as GPC
+participant ":ModificaPrenotazioneController" as MPC
+participant ":GestorePrenotazione" as GP
+participant ":GestoreDati" as GD
+participant ":Archivio" as A
+participant "p:Prenotazione" as P
+
+Operatore -> GPC : modificaPrenotazione(event)
+activate GPC
+create MPC
+GPC -> MPC : <<create>>
+deactivate GPC
+
+Operatore -> MPC : inviaModificaPrenotazione(event)
+activate MPC
+MPC -> GP : verificaModifica(id, codiceAula,\nemailDocente, tipo, nome,\ndata, oraInizio, oraFine, adesso)
+activate GP
+GP -> GP : validaDati(...)
+GP -> GD : getArchivio()
+GD --> GP : archivio
+GP -> A : getPrenotazioni().get(id),\ngetAule().get(codiceAula),\ngetDocenti().get(emailDocente)
+A --> GP : p, aula, docente
+GP -> P : isIniziata(adesso)
+P --> GP : false
+GP -> GP : verificaConflitti(candidate, {id})
+GP --> MPC
+deactivate GP
+
+opt l'operatore conferma
+  MPC -> GP : modificaPrenotazione(id, codiceAula,\nemailDocente, tipo, nome,\ndata, oraInizio, oraFine, adesso)
+  activate GP
+  opt p.isRicorrente()
+    GP -> P : staccaDallaSerie()
+  end
+  GP -> P : setAula(aula), setDocente(docente),\nsetTipo(tipo), setNome(nome),\nsetData(data), setOraInizio(oraInizio),\nsetOraFine(oraFine)
+  GP -> GD : salvaArchivio()
+  GP --> MPC
+  deactivate GP
+end
+
+MPC --> Operatore
+deactivate MPC
+
+@enduml

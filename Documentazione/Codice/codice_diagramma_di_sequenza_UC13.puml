@@ -1,0 +1,39 @@
+@startuml
+title UC13 - Ricerca aule disponibili
+hide footbox
+skinparam sequenceMessageAlign center
+
+actor Operatore
+participant ":HomepageController" as HC
+participant ":GestoreAula" as GA
+participant ":GestoreDati" as GD
+participant ":Archivio" as AR
+participant "a:Aula" as A
+participant "p:Prenotazione" as P
+
+Operatore -> HC : ricercaAuleDisponibili(event)
+activate HC
+HC -> GA : ricercaAuleDisponibili(data,\noraInizio, oraFine)
+activate GA
+GA -> GD : getArchivio()
+GD --> GA : archivio
+GA -> AR : getAule().values(),\ngetPrenotazioni().values()
+AR --> GA : aule, prenotazioni
+
+loop per ogni aula a
+    GA -> A : isEliminato()
+    A --> GA : eliminata
+    opt a non eliminata
+        loop per ogni prenotazione p
+            GA -> P : getAula(), getData(),\ngetOraInizio(), getOraFine()
+            P --> GA : aula, data,\ninizio, fine
+        end
+    end
+end
+
+GA --> HC : auleLibere
+deactivate GA
+HC -> HC : mostraAuleDisponibili(auleLibere, titolo)
+HC --> Operatore
+deactivate HC
+@enduml

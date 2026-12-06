@@ -1,0 +1,37 @@
+@startuml UC22_VerificaSovrapposizioni
+title UC22 - Verifica delle sovrapposizioni
+
+skinparam defaultFontSize 11
+skinparam monochrome true
+skinparam shadowing false
+
+start
+:ricevi i dati della prenotazione
+da inserire o modificare;
+
+partition "verificaConflitti(candidate, idEsclusi)" {
+  :recupera le prenotazioni dall'archivio;
+  :escludi quelle con ID in idEsclusi
+  e aggiungi le candidate;
+  :conflitti = lista vuota;
+  while (c'è un'altra candidata c?) is (sì)
+    while (c'è un'altra prenotazione p,\ndiversa da c, da confrontare?) is (sì)
+      if (c.siSovrappone(p)?\nstessa aula o stesso docente,\nstessa data e intervalli\norari che si intersecano) then (sì)
+        :aggiungi p a conflitti;
+      else (no)
+      endif
+    endwhile (no)
+  endwhile (no)
+}
+
+if (conflitti è vuota?) then (sì)
+  :autorizza l'operazione
+  (il caso d'uso chiamante prosegue);
+else (no)
+  :rifiuta l'operazione e mostra
+  data, orario, aula, docente
+  e attività dei conflitti;
+endif
+stop
+
+@enduml

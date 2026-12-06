@@ -1,0 +1,45 @@
+@startuml UC05_CancellazioneDocente
+title UC05 - Cancellazione docente
+
+hide footbox
+skinparam defaultFontSize 11
+skinparam sequenceMessageAlign center
+skinparam monochrome true
+skinparam shadowing false
+
+actor Operatore
+participant ":GestioneDocentiController" as GDC
+participant ":GestoreDocente" as GDO
+participant ":GestoreDati" as GD
+participant ":Archivio" as A
+participant "d:Docente" as D
+participant "p:Prenotazione" as P
+
+Operatore -> GDC : eliminaDocente(event)
+activate GDC
+GDC -> GDO : verificaEliminazione(email, adesso)
+activate GDO
+GDO -> GD : getArchivio()
+GD --> GDO : archivio
+GDO -> A : getDocenti().get(email),\ngetPrenotazioni().values()
+A --> GDO : d, prenotazioni
+loop per ogni prenotazione p
+  GDO -> P : getDocente(), isConclusa(adesso)
+  P --> GDO : docente, conclusa
+end
+GDO --> GDC
+deactivate GDO
+
+opt l'operatore conferma
+  GDC -> GDO : eliminaDocente(email, adesso)
+  activate GDO
+  GDO -> D : setEliminato(true)
+  GDO -> GD : salvaArchivio()
+  GDO --> GDC
+  deactivate GDO
+end
+
+GDC --> Operatore
+deactivate GDC
+
+@enduml

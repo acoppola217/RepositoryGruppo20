@@ -1,0 +1,61 @@
+@startuml
+title UC01 - Autenticazione
+hide footbox
+skinparam sequenceMessageAlign center
+
+actor Operatore
+participant ":Main" as Main
+participant ":GestoreDati" as GD
+participant "c:Credenziali" as C
+participant ":GestoreAutenticazione" as GA
+participant ":GestoreDocente" as GDoc
+participant ":GestoreAula" as GAu
+participant ":GestorePrenotazione" as GP
+participant ":LoginController" as LC
+participant ":HomepageController" as HC
+
+activate Main
+create GD
+Main -> GD : «create»
+Main -> GD : leggiCredenziali()
+activate GD
+create C
+GD -> C : «create»
+GD --> Main : c
+deactivate GD
+
+Main -> GD : caricaArchivio()
+activate GD
+GD --> Main
+deactivate GD
+
+create GA
+Main -> GA : «create»\nGestoreAutenticazione(c)
+create GDoc
+Main -> GDoc : «create»\nGestoreDocente(gestoreDati)
+create GAu
+Main -> GAu : «create»\nGestoreAula(gestoreDati)
+create GP
+Main -> GP : «create»\nGestorePrenotazione(gestoreDati)
+
+create LC
+Main -> LC : «create»
+Main -> LC : setGestori(ga, gd, gau, gp)
+activate LC
+LC --> Main
+deactivate LC
+deactivate Main
+
+Operatore -> LC : invioCredenziali(event)
+activate LC
+LC -> GA : autentica(email, password)
+activate GA
+GA -> C : getEmail(), getPassword()
+C --> GA : email, password
+GA --> LC
+deactivate GA
+create HC
+LC -> HC : «create»
+LC --> Operatore
+deactivate LC
+@enduml
