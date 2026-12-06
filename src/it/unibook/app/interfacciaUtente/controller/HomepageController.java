@@ -40,21 +40,21 @@ public class HomepageController implements Initializable {
     @FXML
     private Button gestionePrenotazioniButton; ///< Pulsante di navigazione verso la gestione prenotazioni.
     @FXML
-    private Label numDocentiLabel; ///< Etichetta che mostra il numero totale di docenti registrati.
+    private Label numDocentiLabel; ///< Etichetta che mostra il numero di docenti non eliminati.
     @FXML
-    private Label numPrenotazioniTotaliLabel; ///< Etichetta che mostra il totale complessivo delle prenotazioni.
+    private Label numPrenotazioniTotaliLabel; ///< Etichetta che mostra il numero di prenotazioni in programma, cioè non ancora concluse.
     @FXML
     private Label numPrenotazioniGiornataLabel; ///< Etichetta che mostra il numero di prenotazioni nella giornata odierna.
     @FXML
-    private TableColumn<Aula, String> codiceField; ///< Colonna del codice dell'aula disponibile.
+    private TableColumn<Aula, String> codiceColumn; ///< Colonna del codice dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, String> nomeField; ///< Colonna del nome dell'aula disponibile.
+    private TableColumn<Aula, String> nomeColumn; ///< Colonna del nome dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, Integer> pianoField; ///< Colonna del piano dell'aula disponibile.
+    private TableColumn<Aula, Integer> pianoColumn; ///< Colonna del piano dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, String> edificioField; ///< Colonna dell'edificio dell'aula disponibile.
+    private TableColumn<Aula, String> edificioColumn; ///< Colonna dell'edificio dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, Integer> capienzaField; ///< Colonna della capienza dell'aula disponibile.
+    private TableColumn<Aula, Integer> capienzaColumn; ///< Colonna della capienza dell'aula disponibile.
     @FXML
     private DatePicker filtroData; ///< Selettore della data per la verifica di disponibilità delle aule.
     @FXML
@@ -70,7 +70,7 @@ public class HomepageController implements Initializable {
     @FXML
     private Button gestioneAuleButton; ///< Pulsante di navigazione verso la gestione aule.
     @FXML
-    private Label numAuleLabel; ///< Etichetta che mostra il numero totale di aule registrate.
+    private Label numAuleLabel; ///< Etichetta che mostra il numero di aule non eliminate.
     @FXML
     private TableView<Aula> auleDisponibiliTable; ///< Tabella che elenca le aule libere nella fascia oraria ricercata.
     
@@ -166,10 +166,10 @@ public class HomepageController implements Initializable {
     }
 
     /**
-     * @brief Naviga dalla Homepage alla schermata di gestione delle prenotazioni.
-     * @param[in] event Evento generato dal clic sul pulsante gestione prenotazioni.
-     * @post La scena corrente cambia in GestionePrenotazioni.
-     * @see GestionePrenotazioniController
+     * @brief Naviga dalla Homepage alla schermata di gestione delle aule.
+     * @param[in] event Evento generato dal clic sul pulsante gestione aule.
+     * @post La scena corrente cambia in GestioneAule.
+     * @see GestioneAuleController
      */
     @FXML
     private void daHomepageAGestioneAule(ActionEvent event) {
@@ -178,8 +178,9 @@ public class HomepageController implements Initializable {
     /**
      * @brief Ricerca le aule libere in base alla data e all'intervallo orario specificati.
      * @param[in] event Evento generato dal clic sul pulsante ricerca.
-     * @pre filtroData, oraInizio e oraFine devono contenere valori validi; gestoreAula e gestorePrenotazione non devono essere null.
-     * @post La tabella auleDisponibiliTable viene popolata con le aule disponibili nell'intervallo richiesto.
+     * @pre gestoreAula non è null.
+     * @post Se data e orari sono validi, auleDisponibiliTable contiene le aule libere nell'intervallo richiesto e auleLibereLabel indica data e fascia oraria.
+     * @post Altrimenti viene mostrato un messaggio di errore e la tabella resta invariata.
      */
     @FXML
     private void ricercaAuleDisponibili(ActionEvent event) {

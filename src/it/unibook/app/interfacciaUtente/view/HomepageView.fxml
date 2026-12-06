@@ -82,7 +82,7 @@
                               <Insets left="3.0" />
                            </VBox.margin>
                         </Label>
-                        <Label text="Docenti registrati">
+                        <Label text="Docenti">
                            <VBox.margin>
                               <Insets left="3.0" />
                            </VBox.margin>
@@ -102,7 +102,7 @@
                               <Insets left="3.0" />
                            </VBox.margin>
                         </Label>
-                        <Label text="Aule registrate">
+                        <Label text="Aule">
                            <VBox.margin>
                               <Insets left="3.0" />
                            </VBox.margin>
@@ -125,7 +125,7 @@
                               <Insets left="3.0" />
                            </VBox.margin>
                         </Label>
-                        <Label prefHeight="18.0" prefWidth="105.0" text="Prenotazioni totali">
+                        <Label prefHeight="35.0" prefWidth="105.0" text="Prenotazioni in programma" wrapText="true">
                            <VBox.margin>
                               <Insets left="3.0" />
                            </VBox.margin>
@@ -219,11 +219,11 @@
                   </HBox>
                   <TableView fx:id="auleDisponibiliTable" prefHeight="350.0" prefWidth="718.0">
                     <columns>
-                      <TableColumn fx:id="codiceField" editable="false" prefWidth="75.0" text="Codice" />
-                      <TableColumn fx:id="nomeField" editable="false" prefWidth="75.0" text="Nome" />
-                        <TableColumn fx:id="pianoField" editable="false" prefWidth="75.0" text="Piano" />
-                        <TableColumn fx:id="edificioField" editable="false" prefWidth="75.0" text="Edificio" />
-                        <TableColumn fx:id="capienzaField" editable="false" prefWidth="75.0" text="Capienza" />
+                      <TableColumn fx:id="codiceColumn" editable="false" prefWidth="75.0" text="Codice" />
+                      <TableColumn fx:id="nomeColumn" editable="false" prefWidth="75.0" text="Nome" />
+                        <TableColumn fx:id="pianoColumn" editable="false" prefWidth="75.0" text="Piano" />
+                        <TableColumn fx:id="edificioColumn" editable="false" prefWidth="75.0" text="Edificio" />
+                        <TableColumn fx:id="capienzaColumn" editable="false" prefWidth="75.0" text="Capienza" />
                     </columns>
                      <columnResizePolicy>
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
