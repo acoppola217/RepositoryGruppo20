@@ -2,10 +2,7 @@
 title UC20 - Modifica prenotazione
 
 hide footbox
-skinparam defaultFontSize 11
 skinparam sequenceMessageAlign center
-skinparam monochrome true
-skinparam shadowing false
 
 actor Operatore
 participant ":GestionePrenotazioniController" as GPC
@@ -13,6 +10,7 @@ participant ":ModificaPrenotazioneController" as MPC
 participant ":GestorePrenotazione" as GP
 participant ":GestoreDati" as GD
 participant ":Archivio" as A
+participant "candidata:Prenotazione" as C
 participant "p:Prenotazione" as P
 
 Operatore -> GPC : modificaPrenotazione(event)
@@ -32,6 +30,8 @@ GP -> A : getPrenotazioni().get(id),\ngetAule().get(codiceAula),\ngetDocenti().g
 A --> GP : p, aula, docente
 GP -> P : isIniziata(adesso)
 P --> GP : false
+create C
+GP -> C : <<create>>\nPrenotazione(0, 0, aula, docente,\ntipo, nome, data, oraInizio,\noraFine, null)
 GP -> GP : verificaConflitti(candidate, {id})
 GP --> MPC
 deactivate GP
@@ -39,7 +39,9 @@ deactivate GP
 opt l'operatore conferma
   MPC -> GP : modificaPrenotazione(id, codiceAula,\nemailDocente, tipo, nome,\ndata, oraInizio, oraFine, adesso)
   activate GP
-  opt p.isRicorrente()
+  GP -> P : isRicorrente()
+  P --> GP : ricorrente
+  opt ricorrente
     GP -> P : staccaDallaSerie()
   end
   GP -> P : setAula(aula), setDocente(docente),\nsetTipo(tipo), setNome(nome),\nsetData(data), setOraInizio(oraInizio),\nsetOraFine(oraFine)
@@ -52,3 +54,5 @@ MPC --> Operatore
 deactivate MPC
 
 @enduml
+
+
