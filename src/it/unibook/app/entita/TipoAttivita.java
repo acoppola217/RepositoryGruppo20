@@ -35,7 +35,7 @@ public enum TipoAttivita {
      */
     TipoAttivita(String etichetta) {
 
-        //da implementare
+        this.etichetta = etichetta;
 
     }
 
@@ -46,7 +46,7 @@ public enum TipoAttivita {
     @Override
     public String toString() {
 
-        //da implementare
+        return etichetta;
 
     }
 }

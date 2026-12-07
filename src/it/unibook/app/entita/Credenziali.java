@@ -31,7 +31,8 @@ public class Credenziali {
      */
     public Credenziali(String email, String password) {
 
-        //da implementare
+        this.email = email;
+        this.password = password;
 
     }
 
@@ -41,7 +42,7 @@ public class Credenziali {
      */
     public String getEmail() {
 
-        //da implementare
+        return email;
 
     }
 
@@ -51,7 +52,7 @@ public class Credenziali {
      */
     public String getPassword(){
 
-        //da implementare
+        return password;
 
     }
 }

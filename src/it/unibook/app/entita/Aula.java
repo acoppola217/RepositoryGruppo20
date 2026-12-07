@@ -44,7 +44,12 @@ public class Aula implements Serializable {
      */
     public Aula(String id, String nome, String edificio, int piano, int capienza) {
 
-        //da implementare
+        this.id = id;
+        this.nome = nome;
+        this.edificio = edificio;
+        this.piano = piano;
+        this.capienza = capienza;
+        this.eliminato = false;
 
     }
 
@@ -54,7 +59,7 @@ public class Aula implements Serializable {
      */
     public String getId() {
 
-        //da implementare
+        return id;
 
     }
 
@@ -64,7 +69,7 @@ public class Aula implements Serializable {
      */
     public String getNome() {
 
-        //da implementare
+        return nome;
 
     }
 
@@ -74,7 +79,7 @@ public class Aula implements Serializable {
      */
     public String getEdificio() {
 
-        //da implementare
+        return edificio;
 
     }
 
@@ -84,7 +89,7 @@ public class Aula implements Serializable {
      */
     public int getPiano() {
 
-        //da implementare
+        return piano;
 
     }
 
@@ -94,7 +99,7 @@ public class Aula implements Serializable {
      */
     public int getCapienza() {
 
-        //da implementare
+        return capienza;
 
     }
 
@@ -104,7 +109,7 @@ public class Aula implements Serializable {
      */
     public boolean isEliminato() {
 
-        //da implementare
+        return eliminato;
 
     }
 
@@ -115,7 +120,7 @@ public class Aula implements Serializable {
      */
     public void setNome(String nome) {
 
-        //da implementare
+        this.nome = nome;
 
     }
 
@@ -126,7 +131,7 @@ public class Aula implements Serializable {
      */
     public void setEdificio(String edificio) {
 
-        //da implementare
+        this.edificio = edificio;
 
     }
 
@@ -136,7 +141,7 @@ public class Aula implements Serializable {
      */
     public void setPiano(int piano) {
 
-        //da implementare
+        this.piano = piano;
 
     }
 
@@ -147,7 +152,7 @@ public class Aula implements Serializable {
      */
     public void setCapienza(int capienza) {
 
-        //da implementare
+        this.capienza = capienza;
 
     }
 
@@ -162,7 +167,7 @@ public class Aula implements Serializable {
      */
     public void setEliminato(boolean eliminato) {
 
-        //da implementare
+        this.eliminato = eliminato;
 
     }
 
@@ -177,7 +182,14 @@ public class Aula implements Serializable {
     @Override
     public boolean equals(Object obj) {
 
-        //da implementare
+        if(this == obj)
+            return true;
+        
+        if(obj == null || this.getClass() != obj.getClass())
+            return false;
+        
+        Aula a = (Aula) obj;
+        return this.id.equals(a.id);
 
     }
 
@@ -188,18 +200,18 @@ public class Aula implements Serializable {
     @Override
     public int hashCode() {
 
-        //da implementare
+        return 7 + 31 * id.hashCode();
 
     }
 
     /**
      * @brief Restituisce una descrizione dell'aula.
-     * @return Una stringa contenente il codice e il nome dell'aula.
+     * @return Una stringa con codice, nome, edificio, piano e capienza, ciascuno con la propria etichetta e separati da " | ".
      */
     @Override
     public String toString() {
 
-        //da implementare
+        return "Codice: " + id + " | Nome: " + nome + " | Edificio: " + edificio + " | Piano: " + piano + " | Capienza: " + capienza;
 
     }
 }

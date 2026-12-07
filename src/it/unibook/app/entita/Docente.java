@@ -39,7 +39,10 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public Docente(String email, String nome, String cognome) {
 
-        //da implementare
+        this.email = email;
+        this.nome = nome;
+        this.cognome = cognome;
+        this.eliminato = false;
 
     }
 
@@ -49,7 +52,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public String getEmail() {
 
-        //da implementare
+        return email;
 
     }
 
@@ -59,7 +62,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public String getNome() {
 
-        //da implementare
+        return nome;
 
     }
 
@@ -69,7 +72,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public String getCognome() {
 
-        //da implementare
+        return cognome;
 
     }
 
@@ -79,7 +82,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public boolean isEliminato() {
 
-        //da implementare
+        return eliminato;
 
     }
 
@@ -90,7 +93,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public void setNome(String nome) {
 
-        //da implementare
+        this.nome = nome;
 
     }
 
@@ -101,7 +104,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public void setCognome(String cognome) {
 
-        //da implementare
+        this.cognome = cognome;
 
     }
 
@@ -116,7 +119,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     public void setEliminato(boolean eliminato) {
 
-        //da implementare
+        this.eliminato = eliminato;
 
     }
 
@@ -131,8 +134,14 @@ public class Docente implements Serializable, Comparable<Docente> {
     @Override
     public boolean equals(Object obj) {
 
-        //da implementare
-
+        if(this == obj)
+            return true;
+        
+        if(obj == null || this.getClass() != obj.getClass())
+            return false;
+        
+        Docente d = (Docente) obj;
+        return this.email.equals(d.email);
     }
 
     /**
@@ -142,7 +151,7 @@ public class Docente implements Serializable, Comparable<Docente> {
     @Override
     public int hashCode() {
 
-        //da implementare
+        return 7 + 31 * email.hashCode();
 
     }
 
@@ -157,7 +166,15 @@ public class Docente implements Serializable, Comparable<Docente> {
     @Override
     public int compareTo(Docente d) {
 
-        //da implementare
+        int val = cognome.compareTo(d.cognome);
+        if (val != 0)
+            return val;
+
+        val = nome.compareTo(d.nome);
+        if (val != 0)
+            return val;
+
+        return email.compareTo(d.email);
 
     }
 
@@ -168,7 +185,7 @@ public class Docente implements Serializable, Comparable<Docente> {
     @Override
     public String toString() {
 
-        //da implementare
+        return "Cognome: " + cognome + " | Nome: " + nome + " | Email: " + email;
 
     }
 

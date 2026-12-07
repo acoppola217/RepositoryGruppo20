@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.io.Serializable;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * @brief Rappresenta la prenotazione di un'aula da parte di un docente.
@@ -63,7 +64,16 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public Prenotazione(int id, int idSerie, Aula aula, Docente docente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDate dataTermineSerie) {
 
-        //da implementare
+        this.id = id;
+        this.idSerie = idSerie;
+        this.aula = aula;
+        this.docente = docente;
+        this.tipo = tipo;
+        this.nome = nome;
+        this.data = data;
+        this.oraInizio = oraInizio;
+        this.oraFine = oraFine;
+        this.dataTermineSerie = dataTermineSerie;
 
     }
 
@@ -73,9 +83,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return L'ID.
      */
     public int getId() {
-
-        //da implementare
-
+        
+        return id;
+        
     }
 
     /**
@@ -85,7 +95,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public int getIdSerie() {
 
-        //da implementare
+        return idSerie;
 
     }
 
@@ -96,7 +106,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public Aula getAula() {
 
-        //da implementare
+        return aula;
 
     }
 
@@ -107,7 +117,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public Docente getDocente() {
 
-        //da implementare
+        return docente;
 
     }
 
@@ -118,7 +128,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public TipoAttivita getTipo() {
 
-        //da implementare
+        return tipo;
 
     }
 
@@ -129,7 +139,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public String getNome() {
 
-        //da implementare
+        return nome;
 
     }
 
@@ -140,7 +150,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public LocalDate getData() {
 
-        //da implementare
+        return data;
 
     }
 
@@ -151,7 +161,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public LocalDate getDataTermineSerie() {
 
-        //da implementare
+        return dataTermineSerie;
 
     }
 
@@ -162,7 +172,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public LocalTime getOraInizio() {
 
-        //da implementare
+        return oraInizio;
 
     }
 
@@ -173,7 +183,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public LocalTime getOraFine() {
 
-        //da implementare
+        return oraFine;
 
     }
     
@@ -183,7 +193,9 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     */
     public boolean isRicorrente() {
     
-        //da implementare
+        if (idSerie != 0)
+            return true;
+        return false;
     
     }
 
@@ -197,8 +209,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void setAula(Aula aula) {
 
-        //da implementare
-
+        this.aula = aula;
     }
 
     /**
@@ -211,7 +222,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void setDocente(Docente docente) {
 
-        //da implementare
+        this.docente = docente;
 
     }
 
@@ -225,7 +236,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void setTipo(TipoAttivita tipo) {
 
-        //da implementare
+       this.tipo = tipo;
 
     }
 
@@ -239,8 +250,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void setNome(String nome) {
 
-        //da implementare
-
+        this.nome = nome;
+        
     }
 
     /**
@@ -253,7 +264,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void setData(LocalDate data) {
 
-        //da implementare
+        this.data = data;
 
     }
 
@@ -268,7 +279,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void setOraInizio(LocalTime oraInizio) {
 
-        //da implementare
+        this.oraInizio = oraInizio;
 
     }
 
@@ -283,7 +294,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void setOraFine(LocalTime oraFine) {
 
-        //da implementare
+        this.oraFine = oraFine;
 
     }
 
@@ -296,7 +307,14 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     @Override
     public boolean equals(Object obj) {
 
-        //da implementare
+        if(this == obj)
+            return true;
+        
+        if(obj == null || this.getClass() != obj.getClass())
+            return false;
+        
+        Prenotazione p = (Prenotazione) obj;
+        return (this.id == p.id);
 
     }
 
@@ -308,19 +326,27 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     @Override
     public int hashCode() {
 
-        //da implementare
+        return 7 + 31 * id;
 
     }
 
     /**
      * @brief Restituisce le informazioni della prenotazione sotto forma di stringa.
      *
-     * @return Una stringa con aula, docente, data e orario.
+     * @return Una stringa con prefisso PR/PS, ID prenotazione, tipo e nome dell'attività, ID aula, email docente, data, orario di inizio e di fine e, se la prenotazione è ricorrente, data di fine della serie.
      */
     @Override
     public String toString() {
 
-        //da implementare
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String prefisso = isRicorrente() ? "PR" : "PS";
+
+        String s = prefisso + " | ID: " + id + " | Attività: " + tipo + " - " + nome + " | ID aula: " + aula.getId() + " | Email docente: " + docente.getEmail() + " " + " | Data: " + data.format(formato) + " | Orario: " + oraInizio + "-" + oraFine;
+
+        if (isRicorrente())
+            s += " | Fino al: " + dataTermineSerie.format(formato);
+
+        return s;
 
     }
 
@@ -337,7 +363,19 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     @Override
     public int compareTo(Prenotazione p) {
 
-        //da implementare
+        int val = data.compareTo(p.data);
+        if (val != 0)
+            return val;
+
+        val = oraInizio.compareTo(p.oraInizio);
+        if (val != 0)
+            return val;
+
+        val = aula.getId().compareTo(p.aula.getId());
+        if (val != 0)
+            return val;
+
+        return Integer.compare(id, p.id);
 
     }
 
@@ -351,7 +389,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public boolean appartieneSerie(Prenotazione p) {
 
-        //da implementare
+        return idSerie != 0 && idSerie == p.idSerie;
 
     }
 
@@ -363,7 +401,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public void staccaDallaSerie() {
 
-        //da implementare
+        idSerie = 0;
+        dataTermineSerie = null;
 
     }
 
@@ -379,7 +418,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public boolean siSovrappone(Prenotazione p) {
 
-        //da implementare
+        return ((this.aula.equals(p.aula) || this.docente.equals(p.docente)) && this.data.equals(p.data) && this.oraInizio.isBefore(p.oraFine) && p.oraInizio.isBefore(this.oraFine));
 
     }
 
@@ -393,7 +432,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public boolean isIniziata(LocalDateTime adesso) {
 
-        //da implementare
+        LocalDateTime dataOraInizio = LocalDateTime.of(data, oraInizio);
+        return !adesso.isBefore(dataOraInizio);
 
     }
 
@@ -407,7 +447,8 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public boolean isConclusa(LocalDateTime adesso) {
 
-        //da implementare
+        LocalDateTime dataOraFine = LocalDateTime.of(data, oraInizio);
+        return !adesso.isBefore(dataOraFine);
 
     }
 }
