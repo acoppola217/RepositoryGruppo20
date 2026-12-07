@@ -36,6 +36,7 @@ main ..> controller : <<use>>
 main ..> gestori : <<create>>
 main ..> archivio : <<create>>
 main ..> entita : <<use>>
+main ..> eccezioni : <<catch>>
 
 controller ..> view : <<use>>
 controller ..> gestori : <<use>>
