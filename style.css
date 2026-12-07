@@ -1,0 +1,619 @@
+/*
+ * unibook.css – Foglio di stile dell'interfaccia di UniBook (JavaFX 8)
+ *
+ * Collegamento: sull'elemento radice di ogni FXML
+ *     stylesheets="@unibook.css"
+ *
+ * Le regole su #id funzionano subito, perché fx:id diventa l'id del nodo.
+ * Le regole su classi (.sidebar, .card, .stat, ...) richiedono di
+ * aggiungere styleClass="..." al contenitore nel FXML (vedi le note
+ * all'inizio di ogni sezione).
+ */
+
+/* ===================================================================
+ * 1. PALETTE (colori del logo, attenuati)
+ * =================================================================== */
+.root {
+    ub-navy:        #2A4790;
+    ub-navy-light:  #3253A3;
+    ub-navy-dark:   #1B2F63;
+    ub-navy-soft:   #E8EDF7;
+    ub-navy-softer: #F8FAFD;
+    ub-amber:       #A9651F;
+    ub-amber-light: #E2A157;
+    ub-amber-soft:  #FBF1E4;
+    ub-amber-deep:  #8F541A;
+    ub-green-soft:  #E9F4EF;
+    ub-green:       #2E6B4F;
+    ub-bg:          #F3F5FA;
+    ub-surface:     #FFFFFF;
+    ub-border:      #E3E8F1;
+    ub-divider:     #EEF1F6;
+    ub-text:        #1F2A44;
+    ub-muted:       #5F6982;
+    ub-on-navy:     #D5DCEE;
+    ub-danger:      #B24A44;
+    ub-danger-soft: #FBEDEC;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: ub-bg;
+    -fx-accent: ub-navy;
+    -fx-focus-color: ub-navy;
+    -fx-faint-focus-color: rgba(42, 71, 144, 0.14);
+    -fx-text-base-color: ub-text;
+}
+
+.label {
+    -fx-text-fill: ub-text;
+}
+
+.split-pane {
+    -fx-background-color: ub-bg;
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* ===================================================================
+ * 2. BARRA LATERALE BLU (Homepage, parte sinistra dello SplitPane)
+ *    FXML: AnchorPane di sinistra  -> styleClass="sidebar"
+ *          VBox che contiene il logo -> styleClass="logo-badge" (facoltativo)
+ * =================================================================== */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, ub-navy 0%, ub-navy-dark 100%);
+}
+
+.sidebar .label {
+    -fx-text-fill: ub-on-navy;
+}
+
+.logo-badge {
+    -fx-background-color: #F7F7F7;
+    -fx-background-radius: 14;
+    -fx-padding: 12 16 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(8, 18, 48, 0.30), 18, 0, 0, 6);
+}
+
+#gestioneDocentiButton,
+#gestioneAuleButton,
+#gestionePrenotazioniButton {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-text-fill: ub-on-navy;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 11 14 11 14;
+    -fx-cursor: hand;
+}
+
+#gestioneDocentiButton:hover,
+#gestioneAuleButton:hover,
+#gestionePrenotazioniButton:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-text-fill: #FFFFFF;
+}
+
+#gestioneDocentiButton:pressed,
+#gestioneAuleButton:pressed,
+#gestionePrenotazioniButton:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.22);
+}
+
+.sidebar #logoutButton {
+    -fx-background-color: rgba(255, 255, 255, 0.10);
+    -fx-text-fill: ub-on-navy;
+    -fx-border-color: transparent;
+}
+
+.sidebar #logoutButton:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ===================================================================
+ * 3. CONTENITORI
+ *    .contenuto : area destra della Homepage o radice delle pagine Gestione
+ *    .card      : riquadro bianco (ricerca + tabella, form)
+ *    .titolo / .sottotitolo / .testo-secondario : testi
+ * =================================================================== */
+.contenuto {
+    -fx-background-color: ub-bg;
+}
+
+.card {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: ub-border;
+    -fx-border-radius: 16;
+    -fx-padding: 18 20 18 20;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 68, 0.07), 20, 0, 0, 6);
+}
+
+.titolo {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: ub-text;
+}
+
+.sottotitolo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: ub-text;
+}
+
+.testo-secondario {
+    -fx-font-size: 12px;
+    -fx-text-fill: ub-muted;
+}
+
+/* ===================================================================
+ * 4. CARD DELLE STATISTICHE (Homepage)
+ *    FXML: le quattro VBox dei contatori -> styleClass="stat"
+ *          l'ultima (prenotazioni di oggi) -> styleClass="stat, stat-hero"
+ * =================================================================== */
+.stat {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: ub-border;
+    -fx-border-radius: 16;
+    -fx-padding: 16 18 16 18;
+    -fx-spacing: 4;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 68, 0.06), 18, 0, 0, 6);
+}
+
+.stat .label {
+    -fx-text-fill: ub-muted;
+}
+
+#numDocentiLabel,
+#numAuleLabel,
+#numPrenotazioniTotaliLabel,
+#numPrenotazioniGiornataLabel {
+    -fx-text-fill: ub-text;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.stat-hero {
+    -fx-background-color: linear-gradient(to bottom right, ub-navy 0%, ub-navy-dark 100%);
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(gaussian, rgba(27, 47, 99, 0.30), 22, 0, 0, 8);
+}
+
+.stat-hero .label {
+    -fx-text-fill: #C9D3EC;
+}
+
+.stat-hero #numPrenotazioniGiornataLabel {
+    -fx-text-fill: #FFFFFF;
+}
+
+#auleLibereLabel {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: ub-text;
+}
+
+/* ===================================================================
+ * 5. PULSANTI
+ * =================================================================== */
+.button {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: ub-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: ub-text;
+    -fx-font-weight: bold;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: ub-navy-softer;
+    -fx-border-color: #C9D3E6;
+}
+
+.button:pressed {
+    -fx-background-color: ub-navy-soft;
+}
+
+.button:focused {
+    -fx-border-color: ub-navy;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Conferma (blu) */
+#invioCredenzialiButton,
+#invioButton,
+#aggiungiButton,
+.primario {
+    -fx-background-color: linear-gradient(to bottom, ub-navy-light 0%, ub-navy 100%);
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(42, 71, 144, 0.28), 14, 0, 0, 5);
+}
+
+#invioCredenzialiButton:hover,
+#invioButton:hover,
+#aggiungiButton:hover,
+.primario:hover {
+    -fx-background-color: linear-gradient(to bottom, ub-navy 0%, ub-navy-dark 100%);
+}
+
+#invioCredenzialiButton {
+    -fx-font-size: 15px;
+    -fx-padding: 12 18 12 18;
+}
+
+/* Prenota (arancio, unico accento caldo) */
+#prenotaButton {
+    -fx-background-color: linear-gradient(to bottom, #B8722A 0%, ub-amber 100%);
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-padding: 11 24 11 24;
+    -fx-effect: dropshadow(gaussian, rgba(169, 101, 31, 0.32), 14, 0, 0, 5);
+}
+
+#prenotaButton:hover {
+    -fx-background-color: linear-gradient(to bottom, ub-amber 0%, ub-amber-deep 100%);
+}
+
+/* Cerca (blu tenue) */
+#ricercaButton {
+    -fx-background-color: ub-navy-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: ub-navy;
+}
+
+#ricercaButton:hover {
+    -fx-background-color: #DCE4F3;
+}
+
+/* Modifica (secondario) */
+#modificaButton {
+    -fx-text-fill: ub-navy;
+}
+
+/* Elimina (rosso tenue) */
+#eliminaButton {
+    -fx-background-color: ub-danger-soft;
+    -fx-border-color: transparent;
+    -fx-text-fill: ub-danger;
+}
+
+#eliminaButton:hover {
+    -fx-background-color: #F6DAD8;
+}
+
+/* Indietro, Annulla, Logout su sfondo chiaro (trasparenti) */
+#indietroButton,
+#annullaButton,
+#logoutButton {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: ub-muted;
+}
+
+#indietroButton:hover,
+#annullaButton:hover,
+#logoutButton:hover {
+    -fx-background-color: ub-navy-soft;
+    -fx-text-fill: ub-navy;
+}
+
+/* ===================================================================
+ * 6. CAMPI DI INSERIMENTO
+ * =================================================================== */
+.text-field,
+.password-field,
+.date-picker > .text-field {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: ub-border;
+    -fx-border-radius: 10;
+    -fx-padding: 9 12 9 12;
+    -fx-prompt-text-fill: #9AA3B8;
+    -fx-highlight-fill: ub-navy-soft;
+    -fx-highlight-text-fill: ub-text;
+}
+
+.text-field:hover,
+.password-field:hover {
+    -fx-border-color: #C9D3E6;
+}
+
+.text-field:focused,
+.password-field:focused,
+.date-picker:focused > .text-field {
+    -fx-border-color: ub-navy;
+    -fx-effect: dropshadow(gaussian, rgba(42, 71, 144, 0.18), 8, 0.3, 0, 0);
+}
+
+.text-field:readonly {
+    -fx-background-color: ub-navy-softer;
+    -fx-text-fill: ub-muted;
+}
+
+.text-field:disabled,
+.choice-box:disabled,
+.date-picker:disabled {
+    -fx-opacity: 0.55;
+}
+
+.date-picker {
+    -fx-background-color: transparent;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0 10 0 6;
+}
+
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: ub-navy;
+}
+
+.choice-box {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: ub-border;
+    -fx-border-radius: 10;
+    -fx-padding: 4 6 4 6;
+}
+
+.choice-box:hover {
+    -fx-border-color: #C9D3E6;
+}
+
+.choice-box:focused {
+    -fx-border-color: ub-navy;
+}
+
+.choice-box > .open-button > .arrow {
+    -fx-background-color: ub-muted;
+}
+
+.check-box > .box {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 6;
+    -fx-border-color: #C9D3E6;
+    -fx-border-radius: 6;
+    -fx-padding: 4;
+}
+
+.check-box:selected > .box {
+    -fx-background-color: ub-navy;
+    -fx-border-color: ub-navy;
+}
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Calendario del DatePicker */
+.date-picker-popup {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: ub-border;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(31, 42, 68, 0.15), 20, 0, 0, 6);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: linear-gradient(to bottom right, ub-navy 0%, ub-navy-dark 100%);
+    -fx-background-radius: 12 12 0 0;
+}
+
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup > .month-year-pane .left-arrow,
+.date-picker-popup > .month-year-pane .right-arrow {
+    -fx-background-color: #FFFFFF;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-radius: 8;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: ub-navy-soft;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: ub-navy;
+    -fx-text-fill: #FFFFFF;
+}
+
+.date-picker-popup .today {
+    -fx-border-color: ub-amber-light;
+    -fx-border-radius: 8;
+}
+
+/* ===================================================================
+ * 7. TABELLE
+ * =================================================================== */
+.table-view {
+    -fx-background-color: ub-surface;
+    -fx-background-radius: 14;
+    -fx-border-color: ub-border;
+    -fx-border-radius: 14;
+    -fx-padding: 0;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view:focused {
+    -fx-background-insets: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: ub-navy-softer;
+    -fx-background-radius: 14 14 0 0;
+    -fx-border-color: transparent transparent ub-divider transparent;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 40;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: ub-muted;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 0 14 0 14;
+}
+
+.table-row-cell {
+    -fx-background-color: ub-surface;
+    -fx-border-color: transparent transparent ub-divider transparent;
+    -fx-cell-size: 44;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: ub-navy-softer;
+}
+
+.table-row-cell:selected,
+.table-row-cell:selected:hover {
+    -fx-background-color: #EEF2FA;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: ub-navy;
+    -fx-font-weight: bold;
+}
+
+.table-cell {
+    -fx-text-fill: ub-text;
+    -fx-padding: 0 14 0 14;
+    -fx-alignment: center-left;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: ub-muted;
+}
+
+/* Pillole per Tipo e Ricorrenza (richiedono una cellFactory che metta
+ * nella cella un Label con styleClass "pill" + "pill-lezione" ecc.) */
+.pill {
+    -fx-background-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.pill-lezione   { -fx-background-color: ub-navy-soft;  -fx-text-fill: ub-navy; }
+.pill-esame     { -fx-background-color: ub-amber-soft; -fx-text-fill: ub-amber-deep; }
+.pill-seminario { -fx-background-color: ub-green-soft; -fx-text-fill: ub-green; }
+.pill-serie     { -fx-background-color: #F1F2F6;       -fx-text-fill: ub-muted; }
+
+/* Codice aula in evidenza (cellFactory con styleClass "codice") */
+.codice {
+    -fx-background-color: ub-navy-soft;
+    -fx-background-radius: 6;
+    -fx-padding: 3 9 3 9;
+    -fx-text-fill: ub-navy;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* ===================================================================
+ * 8. BARRE DI SCORRIMENTO SOTTILI
+ * =================================================================== */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #CBD3E3;
+    -fx-background-radius: 6;
+    -fx-background-insets: 3;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #AEB9D0;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ===================================================================
+ * 9. FINESTRE DI DIALOGO (Alert di conferma ed errore)
+ *    Nel codice: alert.getDialogPane().getStylesheets()
+ *                     .add(getClass().getResource("unibook.css").toExternalForm());
+ * =================================================================== */
+.dialog-pane {
+    -fx-background-color: ub-surface;
+}
+
+.dialog-pane > .header-panel {
+    -fx-background-color: linear-gradient(to bottom right, ub-navy 0%, ub-navy-dark 100%);
+    -fx-padding: 14 18 14 18;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .content {
+    -fx-padding: 18;
+}
+
+.dialog-pane > .button-bar .button:default {
+    -fx-background-color: linear-gradient(to bottom, ub-navy-light 0%, ub-navy 100%);
+    -fx-border-color: transparent;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ===================================================================
+ * 10. INTESTAZIONE BLU DEI FORM e LOGIN
+ *     .form-header : HBox in cima ai form Inserisci/Modifica
+ *     .brand       : pannello sinistro del Login
+ * =================================================================== */
+.form-header,
+.brand {
+    -fx-background-color: linear-gradient(to bottom right, ub-navy 0%, ub-navy-dark 100%);
+}
+
+.form-header {
+    -fx-padding: 16 22 16 22;
+    -fx-spacing: 12;
+}
+
+.form-header .label,
+.brand .label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.form-header #indietroButton,
+.form-header #annullaButton {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: #FFFFFF;
+}

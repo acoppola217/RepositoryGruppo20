@@ -135,11 +135,11 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:ad0c353c70d6bf8746e999f44bfa07482" id="r_ad0c353c70d6bf8746e999f44bfa07482"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad0c353c70d6bf8746e999f44bfa07482">verificaModificaSerie</a> (int id, String codiceAula, String emailDocente, <a class="el" href="enumit_1_1unibook_1_1app_1_1entita_1_1_tipo_attivita.html">TipoAttivita</a> tipo, String nome, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso)  throws <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html">DatiNonValidiException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_modifica_negata_exception.html">ModificaNegataException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_sovrapposizione_prenotazione_exception.html">SovrapposizionePrenotazioneException</a> </td></tr>
 <tr class="memdesc:ad0c353c70d6bf8746e999f44bfa07482"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica le modifiche a tutte le occorrenze future di una serie senza modificare l'archivio.  <br /></td></tr>
 <tr class="memitem:aadbce83a1000ff9c147ac2b436eeed8f" id="r_aadbce83a1000ff9c147ac2b436eeed8f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aadbce83a1000ff9c147ac2b436eeed8f">modificaSerieFutura</a> (int id, String codiceAula, String emailDocente, <a class="el" href="enumit_1_1unibook_1_1app_1_1entita_1_1_tipo_attivita.html">TipoAttivita</a> tipo, String nome, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso)  throws <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html">DatiNonValidiException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_modifica_negata_exception.html">ModificaNegataException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_sovrapposizione_prenotazione_exception.html">SovrapposizionePrenotazioneException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_archivio_exception.html">ArchivioException</a> </td></tr>
-<tr class="memdesc:aadbce83a1000ff9c147ac2b436eeed8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica la prenotazione scelta e tutte le successive della serie.  <br /></td></tr>
+<tr class="memdesc:aadbce83a1000ff9c147ac2b436eeed8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica tutte le occorrenze future della serie a cui appartiene la prenotazione indicata.  <br /></td></tr>
 <tr class="memitem:adca7eddc7c33c8351ea2cfc4ae9d353c" id="r_adca7eddc7c33c8351ea2cfc4ae9d353c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adca7eddc7c33c8351ea2cfc4ae9d353c">eliminaPrenotazione</a> (int id, LocalDateTime adesso)  throws <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_cancellazione_negata_exception.html">CancellazioneNegataException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_archivio_exception.html">ArchivioException</a> </td></tr>
 <tr class="memdesc:adca7eddc7c33c8351ea2cfc4ae9d353c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una singola prenotazione futura.  <br /></td></tr>
 <tr class="memitem:a7e0ef4b4c6367d2749ed193f6d61e0e2" id="r_a7e0ef4b4c6367d2749ed193f6d61e0e2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e0ef4b4c6367d2749ed193f6d61e0e2">eliminaSerieFutura</a> (int id, LocalDateTime adesso)  throws <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html">ElementoNonTrovatoException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_cancellazione_negata_exception.html">CancellazioneNegataException</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_archivio_exception.html">ArchivioException</a> </td></tr>
-<tr class="memdesc:a7e0ef4b4c6367d2749ed193f6d61e0e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina la prenotazione scelta e tutte le successive della serie.  <br /></td></tr>
+<tr class="memdesc:a7e0ef4b4c6367d2749ed193f6d61e0e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina tutte le occorrenze future della serie a cui appartiene la prenotazione indicata.  <br /></td></tr>
 <tr class="memitem:a87b61ad5037b173fe3cd331e68108147" id="r_a87b61ad5037b173fe3cd331e68108147"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unibook_1_1app_1_1entita_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a87b61ad5037b173fe3cd331e68108147">ricercaPerAula</a> (String codiceAula)</td></tr>
 <tr class="memdesc:a87b61ad5037b173fe3cd331e68108147"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le prenotazioni di un'aula il cui codice contiene il testo indicato.  <br /></td></tr>
 <tr class="memitem:aba977de8cddd621cb20ef9f753f58a80" id="r_aba977de8cddd621cb20ef9f753f58a80"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unibook_1_1app_1_1entita_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aba977de8cddd621cb20ef9f753f58a80">ricercaPerDocente</a> (String emailDocente)</td></tr>
@@ -209,7 +209,7 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>La prenotazione esiste e non è ancora iniziata.</dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>adesso non è null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>La prenotazione viene rimossa dall'archivio. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -245,8 +245,8 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
       </table>
 </div><div class="memdoc">
 
-<p>Elimina la prenotazione scelta e tutte le successive della serie. </p>
-<p>Vengono eliminate la prenotazione selezionata e tutte le occorrenze successive appartenenti alla stessa serie.</p>
+<p>Elimina tutte le occorrenze future della serie a cui appartiene la prenotazione indicata. </p>
+<p>Vengono eliminate tutte le occorrenze della serie che non sono ancora iniziate, compresa quella identificata dall'ID.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">id</td><td>L'ID di una prenotazione della serie. </td></tr>
@@ -254,9 +254,9 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>La prenotazione esiste e appartiene a una serie. </dd>
+<dl class="section pre"><dt>Precondizione</dt><dd>La prenotazione appartiene a una serie. </dd>
 <dd>
-La prenotazione scelta e le occorrenze da eliminare non sono iniziate.</dd></dl>
+adesso non è null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Le prenotazioni future della serie vengono rimosse dall'archivio. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -416,21 +416,7 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>codiceAula ed emailDocente non sono null né vuoti. </dd>
-<dd>
-tipo, nome, data, dataTermineSerie, oraInizio, oraFine e adesso non sono null. </dd>
-<dd>
-nome non è vuoto. </dd>
-<dd>
-oraInizio precede oraFine. </dd>
-<dd>
-dataTermineSerie non precede data e non è successiva di oltre un anno a data. </dd>
-<dd>
-La prima prenotazione non è nel passato. </dd>
-<dd>
-L'aula e il docente esistono e non sono eliminati. </dd>
-<dd>
-Nessuna prenotazione della serie si sovrappone a prenotazioni della stessa aula o dello stesso docente.</dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>adesso non è null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Tutte le prenotazioni della serie vengono aggiunte all'archivio, oppure non ne viene aggiunta nessuna. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -511,19 +497,7 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>codiceAula ed emailDocente non sono null né vuoti. </dd>
-<dd>
-tipo, nome, data, oraInizio, oraFine e adesso non sono null. </dd>
-<dd>
-nome non è vuoto. </dd>
-<dd>
-oraInizio precede oraFine. </dd>
-<dd>
-La prenotazione non è nel passato. </dd>
-<dd>
-L'aula e il docente esistono e non sono eliminati. </dd>
-<dd>
-Non ci sono altre prenotazioni sovrapposte nella stessa aula o con lo stesso docente.</dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>adesso non è null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>La nuova prenotazione viene aggiunta all'archivio. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -611,13 +585,7 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>La prenotazione esiste e non è ancora iniziata. </dd>
-<dd>
-I nuovi dati sono validi. </dd>
-<dd>
-La nuova aula e il nuovo docente esistono e non sono eliminati. </dd>
-<dd>
-Non ci sono sovrapposizioni con altre prenotazioni.</dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>adesso non è null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>I dati della prenotazione vengono aggiornati. </dd>
 <dd>
 Se apparteneva a una serie, la prenotazione diventa singola. </dd>
@@ -687,7 +655,7 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
       </table>
 </div><div class="memdoc">
 
-<p>Modifica la prenotazione scelta e tutte le successive della serie. </p>
+<p>Modifica tutte le occorrenze future della serie a cui appartiene la prenotazione indicata. </p>
 <p>Le date delle prenotazioni rimangono invariate. Vengono modificate solo le occorrenze della serie che non sono ancora iniziate, compresa quella identificata dall'ID.</p>
 <p>Se una delle modifiche provoca una sovrapposizione o un altro problema, nessuna prenotazione viene modificata.</p>
 <dl class="params"><dt>Parametri</dt><dd>
@@ -703,15 +671,9 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>La prenotazione esiste e appartiene a una serie. </dd>
+<dl class="section pre"><dt>Precondizione</dt><dd>La prenotazione appartiene a una serie. </dd>
 <dd>
-La prenotazione scelta e le occorrenze da modificare non sono iniziate. </dd>
-<dd>
-I nuovi dati sono validi. </dd>
-<dd>
-La nuova aula e il nuovo docente esistono e non sono eliminati. </dd>
-<dd>
-Non ci sono sovrapposizioni con altre prenotazioni.</dd></dl>
+adesso non è null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Le prenotazioni future della serie vengono aggiornate, oppure nessuna viene modificata. </dd>
 <dd>
 Le date delle prenotazioni rimangono invariate. </dd>
@@ -721,7 +683,7 @@ Le modifiche vengono salvate su file. </dd>
 Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio, oppure con la nuova ora di inizio una delle occorrenze da modificare risulterebbe precedente ad adesso. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html" title="Segnala che il docente, l&#39;aula o la prenotazione indicati non esistono.">ElementoNonTrovatoException</a></td><td>Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_modifica_negata_exception.html" title="Segnala che la prenotazione selezionata non può essere modificata.">ModificaNegataException</a></td><td>Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_sovrapposizione_prenotazione_exception.html" title="Segnala che l&#39;operazione creerebbe due prenotazioni sovrapposte.">SovrapposizionePrenotazioneException</a></td><td>Se almeno una modifica crea una sovrapposizione per la stessa aula o lo stesso docente; non viene modificata nessuna prenotazione. </td></tr>
@@ -1094,7 +1056,7 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
 <dl class="section post"><dt>Postcondizione</dt><dd>L'archivio non viene modificato.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio, oppure con la nuova ora di inizio una delle occorrenze da modificare risulterebbe precedente ad adesso. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html" title="Segnala che il docente, l&#39;aula o la prenotazione indicati non esistono.">ElementoNonTrovatoException</a></td><td>Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_modifica_negata_exception.html" title="Segnala che la prenotazione selezionata non può essere modificata.">ModificaNegataException</a></td><td>Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_sovrapposizione_prenotazione_exception.html" title="Segnala che l&#39;operazione creerebbe due prenotazioni sovrapposte.">SovrapposizionePrenotazioneException</a></td><td>Se almeno un'occorrenza futura modificata si sovrappone a un'altra prenotazione della stessa aula o dello stesso docente. </td></tr>

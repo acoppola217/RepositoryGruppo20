@@ -139,7 +139,7 @@ Membri pubblici</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Gestore dei docenti. </p>
-<p>Si occupa di inserire, modificare, eliminare e cercare i docenti. Controlla che i dati siano corretti e che le operazioni rispettino le regole del sistema. Dopo ogni modifica salva i dati nell'archivio. </p>
+<p>Si occupa di inserire, modificare, eliminare e cercare i docenti. Le e-mail vengono confrontate senza distinzione tra maiuscole e minuscole. Controlla che i dati siano corretti e che le operazioni rispettino le regole del sistema. Dopo ogni modifica salva i dati nell'archivio. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="aac6be28332fe082c44f0c3767d8243dc" name="aac6be28332fe082c44f0c3767d8243dc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aac6be28332fe082c44f0c3767d8243dc">&#9670;&#160;</a></span>GestoreDocente()</h2>
@@ -197,11 +197,7 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>Deve esistere un docente non eliminato con l'e-mail specificata. </dd>
-<dd>
-Il docente non deve avere prenotazioni non ancora concluse. </dd>
-<dd>
-adesso non è null. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>adesso non è null. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Il docente risulta eliminato. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -272,9 +268,6 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>Tutti i dati inseriti sono presenti e validi. </dd>
-<dd>
-Non deve esistere già un docente con la stessa e-mail, anche se eliminato. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Il nuovo docente viene aggiunto all'archivio con stato di eliminazione false. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -327,9 +320,6 @@ L'e-mail del docente viene memorizzata in minuscolo.</dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>I nuovi dati sono presenti e validi. </dd>
-<dd>
-Deve esistere un docente non eliminato con l'e-mail specificata. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Il nome e il cognome del docente vengono aggiornati. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
