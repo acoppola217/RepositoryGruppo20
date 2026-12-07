@@ -84,14 +84,8 @@ public class GestorePrenotazione {
      * @param[in] oraFine L'ora di fine.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @pre codiceAula ed emailDocente non sono null né vuoti.
-     * @pre tipo, nome, data, oraInizio, oraFine e adesso non sono null.
-     * @pre nome non è vuoto.
-     * @pre oraInizio precede oraFine.
-     * @pre La prenotazione non è nel passato.
-     * @pre L'aula e il docente esistono e non sono eliminati.
-     * @pre Non ci sono altre prenotazioni sovrapposte nella stessa aula o con lo stesso docente.
-     *
+     * @pre adesso non è null.
+     * 
      * @post La nuova prenotazione viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
@@ -155,14 +149,7 @@ public class GestorePrenotazione {
      * @param[in] oraFine L'ora di fine.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @pre codiceAula ed emailDocente non sono null né vuoti.
-     * @pre tipo, nome, data, dataTermineSerie, oraInizio, oraFine e adesso non sono null.
-     * @pre nome non è vuoto.
-     * @pre oraInizio precede oraFine.
-     * @pre dataTermineSerie non precede data e non è successiva di oltre un anno a data.
-     * @pre La prima prenotazione non è nel passato.
-     * @pre L'aula e il docente esistono e non sono eliminati.
-     * @pre Nessuna prenotazione della serie si sovrappone a prenotazioni della stessa aula o dello stesso docente.
+     * @pre adesso non è null.
      *
      * @post Tutte le prenotazioni della serie vengono aggiunte all'archivio, oppure non ne viene aggiunta nessuna.
      * @post Le modifiche vengono salvate su file.
@@ -270,7 +257,7 @@ public class GestorePrenotazione {
      *
      * @post L'archivio non viene modificato.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio.,  oppure l'occorrenza della giornata corrente, con la nuova ora di inizio, inizierebbe prima di adesso.
      * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
      * @throws ModificaNegataException Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa.
      * @throws SovrapposizionePrenotazioneException Se almeno un'occorrenza futura modificata si sovrappone a un'altra prenotazione della stessa aula o dello stesso docente.
@@ -282,7 +269,7 @@ public class GestorePrenotazione {
     }
 
     /**
-     * @brief Modifica la prenotazione scelta e tutte le successive della serie.
+     * @brief Modifica tutte le occorrenze future della serie a cui appartiene la prenotazione indicata.
      *
      * Le date delle prenotazioni rimangono invariate.
      * Vengono modificate solo le occorrenze della serie che non sono ancora iniziate, compresa quella identificata dall'ID.
@@ -298,18 +285,15 @@ public class GestorePrenotazione {
      * @param[in] oraFine La nuova ora di fine.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @pre La prenotazione esiste e appartiene a una serie.
-     * @pre La prenotazione scelta e le occorrenze da modificare non sono iniziate.
-     * @pre I nuovi dati sono validi.
-     * @pre La nuova aula e il nuovo docente esistono e non sono eliminati.
-     * @pre Non ci sono sovrapposizioni con altre prenotazioni.
-     *
+     * @pre La prenotazione appartiene a una serie.
+     * @pre adesso non è null.
+     * 
      * @post Le prenotazioni future della serie vengono aggiornate, oppure nessuna viene modificata.
      * @post Le date delle prenotazioni rimangono invariate.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio,  oppure l'occorrenza della giornata corrente, con la nuova ora di inizio, inizierebbe prima di adesso.
      * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
      * @throws ModificaNegataException Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa.
      * @throws SovrapposizionePrenotazioneException Se almeno una modifica crea una sovrapposizione per la stessa aula o lo stesso docente; non viene modificata nessuna prenotazione.
@@ -328,6 +312,7 @@ public class GestorePrenotazione {
      * @param[in] adesso La data e l'ora attuali.
      *
      * @pre La prenotazione esiste e non è ancora iniziata.
+     * @pre adesso non è null.
      *
      * @post La prenotazione viene rimossa dall'archivio.
      * @post Le modifiche vengono salvate su file.
@@ -344,9 +329,9 @@ public class GestorePrenotazione {
     }
 
     /**
-     * @brief Elimina la prenotazione scelta e tutte le successive della serie.
+     * @brief Elimina tutte le occorrenze future della serie a cui appartiene la prenotazione indicata.
      *
-     * Vengono eliminate la prenotazione selezionata e tutte le occorrenze successive appartenenti alla stessa serie.
+     * Vengono eliminate tutte le occorrenze della serie che non sono ancora iniziate, compresa quella identificata dall'ID.
      *
      * @param[in] id L'ID di una prenotazione della serie.
      * @param[in] adesso La data e l'ora attuali.
@@ -541,11 +526,7 @@ public class GestorePrenotazione {
      * @param[in] oraFine L'ora di fine.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @pre codiceAula ed emailDocente non sono null né vuoti.
-     * @pre tipo, nome, data, oraInizio, oraFine e adesso non sono null.
-     * @pre nome non è vuoto.
-     * @pre oraInizio precede oraFine.
-     * @pre La prenotazione non è nel passato.
+     * @pre adesso non è null.
      *
      * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è nel passato.
      */

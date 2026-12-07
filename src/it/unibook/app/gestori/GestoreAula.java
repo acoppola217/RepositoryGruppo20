@@ -76,6 +76,7 @@ public class GestoreAula {
      * @pre codice, nome ed edificio non sono null né vuoti.
      * @pre capienza > 0.
      * @pre Non deve esistere già un'aula con lo stesso codice.
+     * 
      * @post La nuova aula viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
@@ -127,6 +128,7 @@ public class GestoreAula {
      * @pre codice identifica un'aula presente e non eliminata.
      * @pre nome ed edificio non sono null né vuoti.
      * @pre capienza > 0.
+     * 
      * @post I dati dell'aula vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
@@ -246,7 +248,7 @@ public class GestoreAula {
      * @param[in] oraFine Ora di fine della fascia.
      *
      * @pre data, oraInizio e oraFine non sono null.
-     * @pre oraFine deve essere successiva a oraInizio.
+     * 
      * @return La lista delle aule disponibili nella fascia indicata, ordinata per codice.
      *
      * @throws DatiNonValidiException Se un campo obbligatorio è mancante o l'orario di fine non è successivo a quello di inizio.
