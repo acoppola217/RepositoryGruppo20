@@ -20,6 +20,7 @@ import java.util.List;
  * @brief Gestore dei docenti.
  *
  * Si occupa di inserire, modificare, eliminare e cercare i docenti.
+ * Le e-mail vengono confrontate senza distinzione tra maiuscole e minuscole.
  * Controlla che i dati siano corretti e che le operazioni rispettino le regole del sistema.
  * Dopo ogni modifica salva i dati nell'archivio.
  */
@@ -69,8 +70,6 @@ public class GestoreDocente {
      * @param[in] nome Nome del docente.
      * @param[in] cognome Cognome del docente.
      *
-     * @pre Tutti i dati inseriti sono presenti e validi.
-     * @pre Non deve esistere già un docente con la stessa e-mail, anche se eliminato.
      * @post Il nuovo docente viene aggiunto all'archivio con stato di eliminazione false.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
@@ -117,8 +116,6 @@ public class GestoreDocente {
      * @param[in] nome Nuovo nome.
      * @param[in] cognome Nuovo cognome.
      *
-     * @pre I nuovi dati sono presenti e validi.
-     * @pre Deve esistere un docente non eliminato con l'e-mail specificata.
      * @post Il nome e il cognome del docente vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
@@ -166,8 +163,6 @@ public class GestoreDocente {
      * @param[in] email E-mail del docente da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
      *
-     * @pre Deve esistere un docente non eliminato con l'e-mail specificata.
-     * @pre Il docente non deve avere prenotazioni non ancora concluse.
      * @pre adesso non è null.
      * @post Il docente risulta eliminato.
      * @post Le modifiche vengono salvate su file.

@@ -213,10 +213,7 @@ public class GestorePrenotazione {
      * @param[in] oraFine La nuova ora di fine.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @pre La prenotazione esiste e non è ancora iniziata.
-     * @pre I nuovi dati sono validi.
-     * @pre La nuova aula e il nuovo docente esistono e non sono eliminati.
-     * @pre Non ci sono sovrapposizioni con altre prenotazioni.
+     * @pre adesso non è null.
      *
      * @post I dati della prenotazione vengono aggiornati.
      * @post Se apparteneva a una serie, la prenotazione diventa singola.
@@ -257,7 +254,7 @@ public class GestorePrenotazione {
      *
      * @post L'archivio non viene modificato.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio.,  oppure l'occorrenza della giornata corrente, con la nuova ora di inizio, inizierebbe prima di adesso.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio, oppure con la nuova ora di inizio una delle occorrenze da modificare risulterebbe precedente ad adesso. 
      * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
      * @throws ModificaNegataException Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa.
      * @throws SovrapposizionePrenotazioneException Se almeno un'occorrenza futura modificata si sovrappone a un'altra prenotazione della stessa aula o dello stesso docente.
@@ -293,7 +290,7 @@ public class GestorePrenotazione {
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio,  oppure l'occorrenza della giornata corrente, con la nuova ora di inizio, inizierebbe prima di adesso.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio, oppure con la nuova ora di inizio una delle occorrenze da modificare risulterebbe precedente ad adesso.
      * @throws ElementoNonTrovatoException Se la prenotazione non esiste, oppure se l'aula o il docente indicati non esistono o sono eliminati.
      * @throws ModificaNegataException Se la prenotazione selezionata è già iniziata, cioè in corso o conclusa.
      * @throws SovrapposizionePrenotazioneException Se almeno una modifica crea una sovrapposizione per la stessa aula o lo stesso docente; non viene modificata nessuna prenotazione.
@@ -311,7 +308,6 @@ public class GestorePrenotazione {
      * @param[in] id L'ID della prenotazione da eliminare.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @pre La prenotazione esiste e non è ancora iniziata.
      * @pre adesso non è null.
      *
      * @post La prenotazione viene rimossa dall'archivio.
@@ -336,8 +332,8 @@ public class GestorePrenotazione {
      * @param[in] id L'ID di una prenotazione della serie.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @pre La prenotazione esiste e appartiene a una serie.
-     * @pre La prenotazione scelta e le occorrenze da eliminare non sono iniziate.
+     * @pre La prenotazione appartiene a una serie.
+     * @pre adesso non è null.
      *
      * @post Le prenotazioni future della serie vengono rimosse dall'archivio.
      * @post Le modifiche vengono salvate su file.
