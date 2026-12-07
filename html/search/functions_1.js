@@ -1,0 +1,8 @@
+var searchData=
+[
+  ['cancellazionenegataexception_0',['CancellazioneNegataException',['../classit_1_1unibook_1_1app_1_1eccezioni_1_1_cancellazione_negata_exception.html#ab8d81f23755da5fe0d3a3eeb2024656f',1,'it.unibook.app.eccezioni.CancellazioneNegataException.CancellazioneNegataException()'],['../classit_1_1unibook_1_1app_1_1eccezioni_1_1_cancellazione_negata_exception.html#aba78a9e55db9c40de412227ec4f799b1',1,'it.unibook.app.eccezioni.CancellazioneNegataException.CancellazioneNegataException(String msg)']]],
+  ['caricaarchivio_1',['caricaArchivio',['../classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.html#a5929ca57a57234b5bfdab02ae2fe1df9',1,'it::unibook::app::archivio::GestoreDati']]],
+  ['compareto_2',['compareTo',['../classit_1_1unibook_1_1app_1_1entita_1_1_docente.html#a0d2da1059f4213b67cefd451bc91c42f',1,'it.unibook.app.entita.Docente.compareTo()'],['../classit_1_1unibook_1_1app_1_1entita_1_1_prenotazione.html#ab615ad3c1075f9d2642ca6348bec107e',1,'it.unibook.app.entita.Prenotazione.compareTo()']]],
+  ['credenziali_3',['Credenziali',['../classit_1_1unibook_1_1app_1_1entita_1_1_credenziali.html#a10eda725244075b22133bb743f3b17ed',1,'it::unibook::app::entita::Credenziali']]],
+  ['credenzialifileexception_4',['CredenzialiFileException',['../classit_1_1unibook_1_1app_1_1eccezioni_1_1_credenziali_file_exception.html#a15e7af07de1fe2b86a4093d74bfbb04e',1,'it.unibook.app.eccezioni.CredenzialiFileException.CredenzialiFileException()'],['../classit_1_1unibook_1_1app_1_1eccezioni_1_1_credenziali_file_exception.html#a3d45753dd5ea78145c5da30b2621fb8f',1,'it.unibook.app.eccezioni.CredenzialiFileException.CredenzialiFileException(String msg)']]]
+];

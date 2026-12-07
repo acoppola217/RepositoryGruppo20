@@ -1,0 +1,5 @@
+var searchData=
+[
+  ['leggicredenziali_0',['leggiCredenziali',['../classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.html#a5c19251fe74648f26e7efd9f6065f31c',1,'it::unibook::app::archivio::GestoreDati']]],
+  ['logout_1',['logout',['../classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_autenticazione.html#a1a5da0fa94831b334f8cd33eae88af62',1,'it::unibook::app::gestori::GestoreAutenticazione']]]
+];
