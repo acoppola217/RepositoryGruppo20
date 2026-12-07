@@ -25,6 +25,32 @@ package "archivio" {
 package "gestori" {
 }
 
+package "entita" {
+  class Credenziali
+}
+
+package "eccezioni" {
+  class CredenzialiFileException
+  class ArchivioException
+}
+
+Main --|> Application
+Main ..> LoginController : <<use>>
+Main ..> GestoreDati : <<create>>
+Main ..> gestori : <<create>>
+Main ..> Credenziali : <<use>>
+Main ..> CredenzialiFileException : <<catch>>
+Main ..> ArchivioException : <<catch>>
+Main ..> Exception : <<throws>>
+@enduml
+
+package "archivio" {
+  class GestoreDati
+}
+
+package "gestori" {
+}
+
 Main --|> Application
 Main ..> LoginController : <<use>>
 Main ..> GestoreDati : <<create>>
