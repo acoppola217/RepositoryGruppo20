@@ -267,7 +267,7 @@ package "controller" {
   HomepageController ..> GestioneAuleController : naviga
   HomepageController ..> GestioneDocentiController : naviga
   HomepageController ..> GestionePrenotazioniController : naviga
-  HomepageController ..> InserisciPrenotazioneController : naviga
+  HomepageController ..> InserisciPrenotazioneController : apre
 
   GestioneAuleController ..> InserisciAulaController : apre
   GestioneAuleController ..> ModificaAulaController : apre
