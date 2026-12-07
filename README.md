@@ -1,17 +1,18 @@
 # UniBook
 
 Applicazione desktop per la prenotazione delle aule universitarie.
-Progetto del corso di Ingegneria del Software, C.d.L. Ingegneria Informatica, A.A.2026/27, 
-Università degli studi di Salerno (gruppo 20).
+Progetto del corso di Ingegneria del Software, C.d.L. Ingegneria Informatica, A.A. 2026/27, 
+Università degli Studi di Salerno (gruppo 20).
 
 ## Funzionalità
 
 - Accesso dell'operatore con credenziali (massimo 3 tentativi)
 - Gestione di docenti e aule: inserimento, modifica, eliminazione, ricerca
 - Prenotazioni singole e in serie settimanale, con controllo delle sovrapposizioni
-- Modifica ed eliminazione di una singola prenotazione o di tutte le successive di una serie
-- Ricerca delle aule libere in una fascia oraria
+- Modifica ed eliminazione di una singola prenotazione o di tutte le occorrenze future di una serie
+- Ricerca delle aule libere in una data e fascia oraria
 - Salvataggio dei dati su file
+- Riepilogo delle attività nella homepage
 
 ## Tecnologie
 
