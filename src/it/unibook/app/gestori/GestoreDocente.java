@@ -14,8 +14,10 @@ import it.unibook.app.entita.Docente;
 import it.unibook.app.eccezioni.*;
 import it.unibook.app.entita.Prenotazione;
 import java.time.LocalDateTime;
-
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @brief Gestore dei docenti.
@@ -59,7 +61,7 @@ public class GestoreDocente {
     public void verificaInserimento(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException {
         
         if (email == null || nome == null || cognome == null
-                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty() ) {
+                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty()) {
             
             throw new DatiNonValidiException("Tutti i campi sono obbligatori");
         }
@@ -87,14 +89,24 @@ public class GestoreDocente {
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      * @post L'e-mail del docente viene memorizzata in minuscolo.
      * 
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail ha un formato non valido.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail non rispetta il formato iniziale.cognome@docenti.it.
      * @throws ElementoDuplicatoException Se esiste già un docente con la stessa e-mail, anche se eliminato.
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void inserisciDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException, ArchivioException {
-
-        //da implementare
-
+        
+        verificaInserimento(email, nome, cognome);
+        
+        String chiave = email.trim().toLowerCase();
+        Map<String, Docente> docenti = this.gestoreDati.getArchivio().getDocenti();
+        docenti.put(chiave, new Docente(chiave, nome.trim(), cognome.trim()));
+        
+        try {
+            this.gestoreDati.salvaArchivio();
+        } catch (ArchivioException ex) {
+            docenti.remove(chiave);
+            throw ex;
+        }
     }
     
     
@@ -116,7 +128,7 @@ public class GestoreDocente {
     public void verificaModifica(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException {
         
         if (email == null || nome == null || cognome == null 
-                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty()  ) {
+                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty()) {
             
             throw new DatiNonValidiException("Tutti i campi sono obbligatori");
         }
@@ -147,9 +159,23 @@ public class GestoreDocente {
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void modificaDocente(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
-
-        //da implementare
-
+        
+        verificaModifica(email, nome, cognome);
+        
+        Docente d = this.gestoreDati.getArchivio().getDocenti().get(email.trim().toLowerCase());
+        String vecchioNome = d.getNome();
+        String vecchioCognome = d.getCognome();
+        
+        d.setNome(nome.trim());
+        d.setCognome(cognome.trim());
+        
+        try {
+            this.gestoreDati.salvaArchivio();
+        } catch (ArchivioException ex) {
+            d.setNome(vecchioNome);
+            d.setCognome(vecchioCognome);
+            throw ex;
+        }
     }
 
     /**
@@ -167,7 +193,7 @@ public class GestoreDocente {
      * @throws ElementoNonTrovatoException Se il docente con l'e-mail specificata non esiste o è eliminato.
      * @throws CancellazioneNegataException Se il docente ha prenotazioni in corso o future.
      */
-    public void verificaEliminazione(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException{
+    public void verificaEliminazione(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException {
         
         Docente d = this.gestoreDati.getArchivio().getDocenti().get(email.trim().toLowerCase());
         
@@ -195,7 +221,7 @@ public class GestoreDocente {
      * @param[in] email E-mail del docente da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
      *
-     * @pre adesso non è null.
+     * @pre email e adesso non sono null.
      * @post Il docente risulta eliminato.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
@@ -205,8 +231,35 @@ public class GestoreDocente {
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void eliminaDocente(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException, ArchivioException {
+        
+        verificaEliminazione(email, adesso);
+        
+        Docente d = this.gestoreDati.getArchivio().getDocenti().get(email.trim().toLowerCase());
+        d.setEliminato(true);
+        
+        try {
+            this.gestoreDati.salvaArchivio();
+        } catch (ArchivioException ex) {
+            d.setEliminato(false);
+            throw ex;
+        }
+    }
+    
+    /**
+     * @brief Restituisce tutti i docenti non eliminati.
+     * @return La lista dei docenti, ordinata per cognome e poi per nome.
+     */
+    public List<Docente> getDocentiTotali() {
+        
+        List<Docente> risultato = new ArrayList<>();
 
-        //da implementare
+        for (Docente d : this.gestoreDati.getArchivio().getDocenti().values()) {
+            if (!d.isEliminato()) {
+                risultato.add(d);
+            }
+        }
+        Collections.sort(risultato);
+        return risultato;
 
     }
 
@@ -222,19 +275,16 @@ public class GestoreDocente {
      * @return La lista dei docenti trovati ordinata per cognome e nome; vuota se nessun docente corrisponde alla ricerca; se testo è vuoto, tutti i docenti non eliminati.
      */
     public List<Docente> ricercaDocente(String testo) {
+        
+        String cercato = testo.trim().toLowerCase();
+        List<Docente> risultato = new ArrayList<>();
 
-        //da implementare
-
-    }
-
-    /**
-     * @brief Restituisce tutti i docenti non eliminati.
-     * @return La lista dei docenti, ordinata per cognome e poi per nome.
-     */
-    public List<Docente> getDocentiTotali() {
-
-        //da implementare
-
+        for (Docente d : getDocentiTotali()) {
+            if (d.getEmail().contains(cercato) || d.getCognome().toLowerCase().contains(cercato)) {
+                risultato.add(d);
+            }
+        }
+        return risultato;
     }
 
 }
