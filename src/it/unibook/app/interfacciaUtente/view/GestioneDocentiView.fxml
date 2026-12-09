@@ -14,43 +14,66 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="680.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.GestioneDocentiController">
+<AnchorPane id="AnchorPane" prefHeight="680.0" prefWidth="1100.0" styleClass="contenuto" stylesheets="@../../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.GestioneDocentiController">
    <children>
-      <VBox layoutX="32.0" layoutY="20.0" spacing="40.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="70.0">
+      <!-- Header superiore -->
+      <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="82.0" styleClass="form-header" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <HBox alignment="CENTER_LEFT">
+            <VBox alignment="CENTER" maxWidth="-Infinity" styleClass="logo-badge">
                <children>
-                  <Label text="Gestione dei Docenti">
+                  <ImageView fitHeight="41.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../../../../logoNew.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="logoutButton" maxWidth="-Infinity" mnemonicParsing="false" onAction="#logout" prefHeight="38.0" style="-fx-background-color: #FBEDEC; -fx-border-color: transparent; -fx-text-fill: #B24A44;" text="⏻ Logout">
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
+
+      <!-- Contenuto principale -->
+      <VBox spacing="22.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="106.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="16.0">
+               <children>
+                  <Label styleClass="titolo" text="Gestione dei Docenti">
                      <font>
                         <Font size="30.0" />
                      </font>
                   </Label>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="indietroButton" mnemonicParsing="false" onAction="#daGestioneDocentiAHomepage" prefHeight="36.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #E3E8F1; -fx-text-fill: #1F2A44;" text="← Dashboard" />
                </children>
             </HBox>
-            <VBox spacing="40.0">
+
+            <!-- Card filtri + tabella -->
+            <VBox spacing="18.0" styleClass="card" VBox.vgrow="ALWAYS">
                <children>
-                  <HBox prefHeight="46.0" prefWidth="522.0" spacing="30.0">
+                  <HBox alignment="BOTTOM_LEFT" spacing="18.0">
                      <children>
-                        <VBox prefHeight="200.0" prefWidth="100.0">
+                        <VBox prefWidth="200.0" spacing="6.0">
                            <children>
                               <Label text="Cognome" />
-                              <TextField fx:id="cognomeField" />
+                              <TextField fx:id="cognomeField" promptText="es. Rossi" />
                            </children>
                         </VBox>
-                        <VBox prefHeight="200.0" prefWidth="100.0">
+                        <VBox prefWidth="240.0" spacing="6.0">
                            <children>
                               <Label text="Email" />
-                              <TextField fx:id="emailField" />
+                              <TextField fx:id="emailField" promptText="es. m.rossi@docenti.it" />
                            </children>
                         </VBox>
-                        <Button fx:id="ricercaButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#ricercaDocenti" text="Ricerca" textAlignment="CENTER">
-                           <HBox.margin>
-                              <Insets left="25.0" top="10.0" />
-                           </HBox.margin>
-                        </Button>
+                        <Button fx:id="ricercaButton" alignment="CENTER" mnemonicParsing="false" onAction="#ricercaDocenti" prefHeight="37.0" prefWidth="105.0" text="Ricerca" />
                      </children>
                   </HBox>
-                  <TableView fx:id="docentiTable" maxWidth="1.7976931348623157E308" prefHeight="560.0" prefWidth="946.0">
+
+                  <TableView fx:id="docentiTable" VBox.vgrow="ALWAYS">
                      <columns>
                         <TableColumn fx:id="nomeColumn" prefWidth="75.0" text="Nome" />
                         <TableColumn fx:id="cognomeColumn" prefWidth="75.0" text="Cognome" />
@@ -60,33 +83,18 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
-                  <HBox maxWidth="1.7976931348623157E308" spacing="10.0">
-                     <children>
-                        <Button fx:id="indietroButton" mnemonicParsing="false" onAction="#daGestioneDocentiAHomepage" text="Indietro" />
-                        <Region maxWidth="1.7976931348623157E308" prefHeight="26.0" prefWidth="655.0" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="aggiungiButton" mnemonicParsing="false" onAction="#aggiungiDocente" text="Aggiungi" />
-                        <Button fx:id="modificaButton" mnemonicParsing="false" onAction="#modificaDocente" text="Modifica" />
-                        <Button fx:id="eliminaButton" mnemonicParsing="false" onAction="#eliminaDocente" text="Elimina" />
-                     </children>
-                  </HBox>
                </children>
             </VBox>
+
+            <!-- Barra azioni inferiore -->
+            <HBox alignment="CENTER_RIGHT" spacing="12.0">
+               <children>
+                  <Button fx:id="eliminaButton" mnemonicParsing="false" onAction="#eliminaDocente" prefHeight="38.0" prefWidth="115.0" text="✕ Elimina" />
+                  <Button fx:id="modificaButton" mnemonicParsing="false" onAction="#modificaDocente" prefHeight="38.0" prefWidth="115.0" style="-fx-background-color: #FFFFFF; -fx-border-color: #C9D3E6; -fx-text-fill: #2A4790;" text="✎ Modifica" />
+                  <Button fx:id="aggiungiButton" mnemonicParsing="false" onAction="#aggiungiDocente" prefHeight="38.0" prefWidth="125.0" text="+ Aggiungi" />
+               </children>
+            </HBox>
          </children>
       </VBox>
-      <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" maxWidth="1.7976931348623157E308" prefHeight="23.0" prefWidth="1100.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <children>
-            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../../../../../logo.jpeg" />
-               </image>
-            </ImageView>
-            <Region prefHeight="55.0" prefWidth="958.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logout" text="Logout">
-               <HBox.margin>
-                  <Insets right="10.0" />
-               </HBox.margin>
-            </Button>
-         </children>
-      </HBox>
    </children>
 </AnchorPane>

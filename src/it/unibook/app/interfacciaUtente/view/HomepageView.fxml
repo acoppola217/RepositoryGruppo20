@@ -19,56 +19,56 @@
 
 <SplitPane dividerPositions="0.2769482884195193" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="680.0" prefWidth="1100.0" stylesheets="@../../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.HomepageController">
   <items>
-    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="678.0" prefWidth="367.0" styleClass="sidebar">
+    <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="678.0" prefWidth="320.0" styleClass="sidebar">
          <children>
-            <VBox alignment="CENTER" layoutX="20.0" layoutY="31.0" prefHeight="607.0" prefWidth="306.0" spacing="40.0" AnchorPane.bottomAnchor="35.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="35.0">
+            <VBox alignment="TOP_CENTER" spacing="28.0" AnchorPane.bottomAnchor="24.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="28.0">
                <children>
-                  <VBox alignment="CENTER" maxWidth="-Infinity" styleClass="logo-badge">
+                  <!-- Logo -->
+                  <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="logo-badge">
                      <children>
-                        <ImageView fitHeight="110.0" fitWidth="400.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="68.0" fitWidth="240.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../../../../../../logoNew.png" />
                            </image>
                         </ImageView>
                      </children>
                   </VBox>
-                  <VBox alignment="CENTER_LEFT" maxWidth="-Infinity" prefHeight="310.0" prefWidth="306.0" spacing="15.0">
+
+                  <!-- Navigazione principale -->
+                  <VBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="6.0">
                      <children>
-                        <Label maxWidth="-Infinity" prefWidth="117.0" text="Menù" textFill="#fffdfd">
-                           <font>
-                              <Font size="22.0" />
-                           </font>
+                        <Label styleClass="menu-section" text="PANORAMICA" />
+                        <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-active" text="⊞   Dashboard" />
+
+                        <Label styleClass="menu-section" text="GESTIONE">
+                           <VBox.margin>
+                              <Insets top="14.0" />
+                           </VBox.margin>
                         </Label>
-                        <Button fx:id="gestioneDocentiButton" mnemonicParsing="false" onAction="#daHomepageAGestioneDocenti" prefHeight="40.0" prefWidth="306.0" text="Gestione dei Docenti">
-                           <VBox.margin>
-                              <Insets bottom="5.0" top="5.0" />
-                           </VBox.margin>
-                        </Button>
-                        <Button fx:id="gestioneAuleButton" layoutX="10.0" layoutY="15.0" mnemonicParsing="false" onAction="#daHomepageAGestioneAule" prefHeight="40.0" prefWidth="350.0" text="Gestione delle Aule">
-                           <VBox.margin>
-                              <Insets bottom="5.0" top="5.0" />
-                           </VBox.margin>
-                        </Button>
-                        <Button fx:id="gestionePrenotazioniButton" layoutX="10.0" layoutY="46.0" mnemonicParsing="false" onAction="#daHomepageAGestionePrenotazioni" prefHeight="40.0" prefWidth="350.0" text="Gestione delle Prenotazioni">
-                           <VBox.margin>
-                              <Insets bottom="5.0" top="5.0" />
-                           </VBox.margin>
-                        </Button>
+                        <Button fx:id="gestioneDocentiButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#daHomepageAGestioneDocenti" text="👤   Gestione dei Docenti" />
+                        <Button fx:id="gestioneAuleButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#daHomepageAGestioneAule" text="🏛   Gestione delle Aule" />
+                        <Button fx:id="gestionePrenotazioniButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#daHomepageAGestionePrenotazioni" text="📅   Gestione delle Prenotazioni" />
                      </children>
                   </VBox>
-                  <Region prefHeight="83.0" prefWidth="306.0" VBox.vgrow="ALWAYS" />
-                  <HBox alignment="BOTTOM_RIGHT">
+
+                  <Region VBox.vgrow="ALWAYS" />
+
+                  <!-- Box Operatore + Logout -->
+                  <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" spacing="10.0" styleClass="user-box">
                      <children>
-                        <Button fx:id="logoutButton" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" onAction="#logout" prefHeight="36.0" styleClass="danger" text="Logout">
-                           <HBox.margin>
-                              <Insets bottom="20.0" right="20.0" />
-                           </HBox.margin>
-                        </Button>
+                        <VBox alignment="CENTER_LEFT" spacing="2.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="user-role" text="Operatore" />
+                              <Label styleClass="user-status" text="● Sessione attiva" />
+                           </children>
+                        </VBox>
+                        <Button fx:id="logoutButton" alignment="CENTER" minWidth="-Infinity" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: #FBEDEC; -fx-border-color: transparent; -fx-text-fill: #B24A44; -fx-padding: 8 14 8 14;" text="⏻ Logout" />
                      </children>
                   </HBox>
                </children>
             </VBox>
-         </children></AnchorPane>
+         </children>
+      </AnchorPane>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
          <children>
             <HBox layoutX="28.0" layoutY="87.0" prefHeight="102.0" prefWidth="691.0" spacing="20.0" AnchorPane.leftAnchor="28.0" AnchorPane.rightAnchor="28.0">

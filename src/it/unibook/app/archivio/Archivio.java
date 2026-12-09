@@ -16,6 +16,7 @@ import it.unibook.app.entita.Aula;
 import it.unibook.app.entita.Docente;
 import it.unibook.app.entita.Prenotazione;
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -57,7 +58,13 @@ public class Archivio implements Serializable {
      * @post docenti, aule e prenotazioni sono vuoti.
      * @post ultimoID e ultimoSerie valgono 0.
      */
-    public Archivio(){}
+    public Archivio(){
+        this.ultimoID = 0;
+        this.ultimoSerie = 0;
+        this.docenti = new HashMap<>();
+        this.aule = new TreeMap<>();
+        this.prenotazioni = new HashMap<>();
+    }
     
     
     /**
@@ -68,7 +75,9 @@ public class Archivio implements Serializable {
      * 
      * @return La mappa dei docenti, con l'email come chiave. 
      */
-    public Map<String, Docente> getDocenti(){}
+    public Map<String, Docente> getDocenti(){
+        return this.docenti;
+    }
     
     /**
      * @brief Restituisce le aule dell'archivio, comprese quelle eliminate.
@@ -79,7 +88,9 @@ public class Archivio implements Serializable {
      *
      * @return La mappa delle aule, con il codice come chiave.
      */
-    public TreeMap<String, Aula> getAule(){}
+    public TreeMap<String, Aula> getAule(){
+        return this.aule;
+    }
     
     /**
      * @brief Restituisce le prenotazioni dell'archivio, comprese quelle concluse.
@@ -89,7 +100,9 @@ public class Archivio implements Serializable {
      *
      * @return La mappa delle prenotazioni, con l'ID come chiave.
      */
-    public Map<Integer, Prenotazione> getPrenotazioni(){}
+    public Map<Integer, Prenotazione> getPrenotazioni(){
+        return this.prenotazioni;
+    }
     
     /**
      * @brief Genera un nuovo ID per una prenotazione.
@@ -99,7 +112,9 @@ public class Archivio implements Serializable {
      * @post ultimoID viene incrementato di 1.
      * @return Il nuovo ID, maggiore di 0 e diverso da tutti quelli assegnati in precedenza.
      */
-    public int nuovoIDPrenotazione(){}
+    public int nuovoIDPrenotazione(){
+        return ++ultimoID;
+    }
     
     /**
      * @brief Genera un nuovo ID per una serie di prenotazioni settimanali.
@@ -111,5 +126,7 @@ public class Archivio implements Serializable {
      *
      * @see Prenotazione#getIdSerie()
      */
-    public int nuovoIDSerie(){}
+    public int nuovoIDSerie(){
+        return ++ultimoSerie;
+    }
 }
