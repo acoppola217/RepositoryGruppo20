@@ -19,7 +19,11 @@ import it.unibook.app.entita.TipoAttivita;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -42,9 +46,8 @@ public class GestorePrenotazione {
      * @pre gestoreDati non è null.
      */
     public GestorePrenotazione(GestoreDati gestoreDati) {
-
-        //da implementare
-
+        
+        this.gestoreDati=gestoreDati;
     }
 
     /**
@@ -62,14 +65,28 @@ public class GestorePrenotazione {
      * @param[in] oraFine L'ora di fine.
      * @param[in] adesso La data e l'ora attuali.
      *
-     * @post L'archivio non viene modificato.
+     * @post L'archivio non viene modificato. 
      *
      * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è nel passato.
      * @throws ElementoNonTrovatoException Se l'aula o il docente indicati non esistono o sono eliminati.
      * @throws SovrapposizionePrenotazioneException Se la prenotazione si sovrappone a un'altra della stessa aula o dello stesso docente.
      */
     public void verificaInserimento(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException {
-        //da implementare
+        
+       validaDati(codiceAula, emailDocente, tipo, nome, data, oraInizio, oraFine, adesso);
+       
+       Aula aula = this.gestoreDati.getArchivio().getAule().get(codiceAula.trim());
+       if (aula == null || aula.isEliminato()) {
+           throw new ElementoNonTrovatoException("Nessuna aula trovata con questo codice");
+       }
+       
+       Docente docente = this.gestoreDati.getArchivio().getDocenti().get(emailDocente.trim().toLowerCase());
+       if ( docente == null || docente.isEliminato()) {
+           throw new ElementoNonTrovatoException("Nessun docente trovato con questa e-mail");
+       }
+       
+       Prenotazione candidata = new Prenotazione(0, 0, aula, docente, tipo, nome.trim(), data, oraInizio, oraFine, null);
+       verificaConflitti(Collections.singletonList(candidata), Collections.emptySet());
     }
 
     /**
@@ -96,8 +113,22 @@ public class GestorePrenotazione {
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
+        
+        verificaInserimento(codiceAula, emailDocente, tipo, nome, data, oraInizio, oraFine, adesso);
 
-        //da implementare
+        Aula aula = this.gestoreDati.getArchivio().getAule().get(codiceAula.trim());
+        Docente docente = this.gestoreDati.getArchivio().getDocenti().get(emailDocente.trim().toLowerCase());
+
+        int id = this.gestoreDati.getArchivio().nuovoIDPrenotazione();
+        Map<Integer, Prenotazione> prenotazioni = this.gestoreDati.getArchivio().getPrenotazioni();
+        prenotazioni.put(id, new Prenotazione(id, 0, aula, docente, tipo, nome.trim(), data, oraInizio, oraFine, null));
+
+        try {
+            this.gestoreDati.salvaArchivio();
+        } catch (ArchivioException ex) {
+            prenotazioni.remove(id);
+            throw ex;
+        }
 
     }
     
@@ -128,8 +159,21 @@ public class GestorePrenotazione {
      */
     public void verificaInserimento(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalDate dataTermineSerie, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException {
 
-        //da implementare
+        validaDati(codiceAula, emailDocente, tipo, nome, data, oraInizio, oraFine, adesso);
+        validaDataTermine(data, dataTermineSerie);
 
+        Aula aula = this.gestoreDati.getArchivio().getAule().get(codiceAula.trim());
+        if (aula == null || aula.isEliminato()) {
+            throw new ElementoNonTrovatoException("Nessuna aula trovata con questo codice");
+        }
+
+        Docente docente = this.gestoreDati.getArchivio().getDocenti().get(emailDocente.trim().toLowerCase());
+        if (docente == null || docente.isEliminato()) {
+            throw new ElementoNonTrovatoException("Nessun docente trovato con questa e-mail");
+        }
+
+        List<Prenotazione> candidate = generaOccorrenze(aula, docente, tipo, nome.trim(), data, dataTermineSerie, oraInizio, oraFine, 1);
+        verificaConflitti(candidate, new HashSet<Integer>());
     }
 
     /**
@@ -161,9 +205,32 @@ public class GestorePrenotazione {
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
     public void inserisciPrenotazione(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalDate dataTermineSerie, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, SovrapposizionePrenotazioneException, ArchivioException {
+        
+        verificaInserimento(codiceAula, emailDocente, tipo, nome, data, dataTermineSerie, oraInizio, oraFine, adesso);
+        
+        Aula aula = this.gestoreDati.getArchivio().getAule().get(codiceAula.trim());
+        Docente docente = this.gestoreDati.getArchivio().getDocenti().get(emailDocente.trim().toLowerCase());
+        
+        int idSerie = this.gestoreDati.getArchivio().nuovoIDSerie();
+        List<Prenotazione> occorrenze = generaOccorrenze(aula, docente, tipo, nome.trim(), data, dataTermineSerie, oraInizio, oraFine, idSerie);
+        
+        Map<Integer, Prenotazione> prenotazioni = this.gestoreDati.getArchivio().getPrenotazioni();
+        List<Integer> inseriti = new ArrayList<>();
+        for (Prenotazione o : occorrenze) {
+            int id = this.gestoreDati.getArchivio().nuovoIDPrenotazione();
+            prenotazioni.put(id, new Prenotazione(id, idSerie, aula, docente, tipo, o.getNome(), o.getData(), oraInizio, oraFine, dataTermineSerie));
+            inseriti.add(id);
+        }
 
-        //da implementare
-
+        
+        try {
+            this.gestoreDati.salvaArchivio();
+        } catch ( ArchivioException ex) {
+            for(int id : inseriti) {
+                prenotazioni.remove(id);
+            }
+            throw ex;
+        }
     }
 
     /**
@@ -193,9 +260,35 @@ public class GestorePrenotazione {
      * @throws SovrapposizionePrenotazioneException Se la modifica crea una sovrapposizione per la stessa aula o lo stesso docente.
      */
     public void verificaModifica(int id, String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException, ElementoNonTrovatoException, ModificaNegataException, SovrapposizionePrenotazioneException {
-
-        //da implementare
-
+        
+        Prenotazione originale = this.gestoreDati.getArchivio().getPrenotazioni().get(id);
+        if (originale == null ) {
+            throw new ElementoNonTrovatoException("Nessuna prenotazione trovata con questo ID");
+        }
+        
+        if (originale.isIniziata(adesso)) {
+            throw new ModificaNegataException("La prenotazione è già iniziata e non può essere modificata");
+        }
+        
+        validaDati(codiceAula, emailDocente, tipo, nome, data, oraInizio, oraFine, adesso);
+        
+        Aula aula = this.gestoreDati.getArchivio().getAule().get(codiceAula.trim());
+        if ( aula == null || aula.isEliminato()) {
+            throw new ElementoNonTrovatoException("Nessuna aula trovata con questo codice");
+        }
+        
+        Docente docente = this.gestoreDati.getArchivio().getDocenti().get(emailDocente.trim().toLowerCase());
+        if (docente == null || docente.isEliminato()) {
+            throw new ElementoNonTrovatoException("Nessun docente trovato con quest'email");
+        }
+        
+        Prenotazione candidata = new Prenotazione(id, 0 , aula, docente, tipo, nome.trim(), data, oraInizio, oraFine, null);
+        List<Prenotazione> candidate= new ArrayList<>();
+        candidate.add(candidata);
+        Set<Integer> idEsclusi = new HashSet<>();
+        idEsclusi.add(id);
+        verificaConflitti(candidate, idEsclusi);
+        
     }
 
     /**
@@ -527,8 +620,19 @@ public class GestorePrenotazione {
      * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, l'orario di fine non è successivo a quello di inizio o la prenotazione è nel passato.
      */
     private void validaDati(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException {
-
-        //da implementare
+        
+        if (codiceAula == null || emailDocente == null || tipo == null || nome == null || data == null || oraInizio == null || oraFine == null 
+                || codiceAula.trim().isEmpty() || emailDocente.trim().isEmpty() || nome.trim().isEmpty()) {
+            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
+        }
+        
+        if (!oraFine.isAfter(oraInizio)) {
+            throw new DatiNonValidiException("L'orario di fine deve essere successivo a quello di inizio");
+        }
+        
+        if (LocalDateTime.of(data, oraInizio).isBefore(adesso)) {
+            throw new DatiNonValidiException("Non è possibile prenotare nel passato");
+        }
 
     }
 
