@@ -38,9 +38,10 @@ public class GestoreAutenticazione {
      * @post Il numero di tentativi errati è inizializzato a 0.
      */
     public GestoreAutenticazione(Credenziali c) {
-
-        //da implementare
-
+        
+        this.tentativiErrati = 0;
+        this.autenticato = false;
+        this.credenziali = c;
     }
 
     /**
@@ -58,8 +59,18 @@ public class GestoreAutenticazione {
      * @throws MaxTentativiSuperatiException Se viene raggiunto il terzo tentativo di accesso errato consecutivo.
      */
     public void autentica(String email, String password) throws AutenticazioneException, MaxTentativiSuperatiException {
-
-        //da implementare
+        
+        if (this.credenziali.getEmail().equalsIgnoreCase(email) && this.credenziali.getPassword().equals(password)) {
+            this.autenticato = true;
+            this.tentativiErrati = 0;
+            return;
+        }
+        
+        this.tentativiErrati++;
+        if (this.tentativiErrati >= MAX_TENTATIVI) {
+            throw new MaxTentativiSuperatiException("Numero massimo di tentativi raggiunto: accesso bloccato");
+        }
+        throw new AutenticazioneException("E-mail o password non corrette. Tentativi rimasti: " + getTentativiResidui());
 
     }
 
@@ -69,9 +80,9 @@ public class GestoreAutenticazione {
      * @post Il numero di tentativi errati torna a 0.
      */
     public void logout() {
-
-        //da implementare
-
+        
+        this.autenticato = false;
+        this.tentativiErrati = 0;
     }
 
     /**
@@ -79,9 +90,8 @@ public class GestoreAutenticazione {
      * @return true se l'operatore è autenticato, false altrimenti.
      */
     public boolean isAutenticato() {
-
-        //da implementare
-
+        
+        return this.autenticato;
     }
 
     /**
@@ -89,9 +99,8 @@ public class GestoreAutenticazione {
      * @return Il numero di tentativi ancora disponibili.
      */
     public int getTentativiResidui() {
-
-        //da implementare
-
+        
+        return MAX_TENTATIVI - this.tentativiErrati;
     }
 
 }
