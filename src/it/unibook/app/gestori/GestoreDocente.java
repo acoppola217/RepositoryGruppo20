@@ -12,6 +12,7 @@ package it.unibook.app.gestori;
 import it.unibook.app.archivio.GestoreDati;
 import it.unibook.app.entita.Docente;
 import it.unibook.app.eccezioni.*;
+import it.unibook.app.entita.Prenotazione;
 import java.time.LocalDateTime;
 
 import java.util.List;
@@ -34,8 +35,8 @@ public class GestoreDocente {
      * @pre gestoreDati non è null.
      */
     public GestoreDocente(GestoreDati gestoreDati) {
-
-        //da implementare
+        
+        this.gestoreDati = gestoreDati;
 
     }
     
@@ -52,13 +53,24 @@ public class GestoreDocente {
      *
      * @post L'archivio non viene modificato.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail ha un formato non valido.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail non rispetta il formato iniziale.cognome@docenti.it.
      * @throws ElementoDuplicatoException Se esiste già un docente con la stessa e-mail, anche se eliminato.
      */
     public void verificaInserimento(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException {
-
-        //da implementare
-
+        
+        if (email == null || nome == null || cognome == null
+                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty() ) {
+            
+            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
+        }
+        
+        if (!email.trim().toLowerCase().matches("[a-z]\\.[a-z]+[0-9]*@docenti\\.it")) {
+            throw new DatiNonValidiException("L'e-mail deve avere il formato iniziale.cognome@docenti.it");
+        }
+        
+        if (this.gestoreDati.getArchivio().getDocenti().containsKey(email.trim().toLowerCase())) {
+            throw new ElementoDuplicatoException("Esiste già un docente con questa e-mail");
+        }
     }
 
     /**
@@ -102,9 +114,19 @@ public class GestoreDocente {
      * @throws ElementoNonTrovatoException Se il docente con l'e-mail specificata non esiste o è eliminato.
      */
     public void verificaModifica(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException {
-
-        //da implementare
-
+        
+        if (email == null || nome == null || cognome == null 
+                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty()  ) {
+            
+            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
+        }
+        
+        Docente d = this.gestoreDati.getArchivio().getDocenti().get(email.trim().toLowerCase());
+        
+        if (d == null || d.isEliminato()) {
+            throw new ElementoNonTrovatoException("Nessun docente trovato con questa e-mail");
+        }
+        
     }
 
     /**
@@ -139,17 +161,27 @@ public class GestoreDocente {
      * @param[in] email E-mail del docente da eliminare.
      * @param[in] adesso Data e ora attuali, usate per stabilire quali prenotazioni non sono concluse.
      * 
-     * @pre adesso non è null.
+     * @pre email e adesso non sono null.
      * @post L'archivio non viene modificato.
      *
      * @throws ElementoNonTrovatoException Se il docente con l'e-mail specificata non esiste o è eliminato.
      * @throws CancellazioneNegataException Se il docente ha prenotazioni in corso o future.
      */
     public void verificaEliminazione(String email, LocalDateTime adesso) throws ElementoNonTrovatoException, CancellazioneNegataException{
-        //da implementare
+        
+        Docente d = this.gestoreDati.getArchivio().getDocenti().get(email.trim().toLowerCase());
+        
+        if (d == null || d.isEliminato()) {
+            throw new ElementoNonTrovatoException("Nessun docente trovato con questa e-mail");
+        }
+        
+        for (Prenotazione p : this.gestoreDati.getArchivio().getPrenotazioni().values()) {
+            if (p.getDocente().equals(d) && !p.isConclusa(adesso)) {
+                throw new CancellazioneNegataException("Il docente ha prenotazioni in corso o future e non può essere eliminato");
+            }
+        }
+        
     } 
-    
-    
     
     /**
      * @brief Elimina un docente dall'archivio.
