@@ -13,7 +13,9 @@ package it.unibook.app.archivio;
 import it.unibook.app.eccezioni.ArchivioException;
 import it.unibook.app.eccezioni.CredenzialiFileException;
 import it.unibook.app.entita.Credenziali;
-import java.io.File;
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 /**
  * @brief Gestisce la persistenza dei dati dell'applicazione.
@@ -44,7 +46,12 @@ public class GestoreDati {
      * @pre fileDati e fileCredenziali non sono null.
      * @post L'archivio non è ancora caricato.
      */
-    public GestoreDati(File fileDati, File fileCredenziali){}
+    public GestoreDati(File fileDati, File fileCredenziali){
+    
+        this.fileDati = fileDati;
+        this.fileCredenziali = fileCredenziali;  
+        
+    }
     
     /**
      * @brief Fornisce l'accesso ai dati caricati in memoria.
@@ -56,7 +63,11 @@ public class GestoreDati {
      * @pre caricaArchivio() è stato eseguito con successo.
      * @return L'archivio in memoria.
      */
-    public Archivio getArchivio(){}
+    public Archivio getArchivio(){
+    
+        return archivio;
+    
+    }
     
     /**
      * @brief Carica l'archivio dal file dei dati.
@@ -70,7 +81,35 @@ public class GestoreDati {
      * @throws ArchivioException Se il file dei dati esiste ma non è leggibile,
      *         oppure se non esiste e non è possibile creare il nuovo file.
      */
-    public void caricaArchivio() throws ArchivioException{}
+    public void caricaArchivio() throws ArchivioException{
+    
+        if (!fileDati.exists()) {
+            
+            archivio = new Archivio();
+            try {
+                
+                salvaArchivio();
+                
+            } catch (ArchivioException ex) {
+                
+                archivio = null;
+                throw ex;
+                
+            }
+                        
+        }
+        
+        try (ObjectInputStream ois = new ObjectInputStream(new BufferedInputStream(new FileInputStream(fileDati)))) {
+            
+            archivio = (Archivio) ois.readObject();
+            
+        } catch (IOException | ClassNotFoundException ex) {
+            
+            throw new ArchivioException("Impossibile leggere il file dei dati: " + fileDati);
+            
+        }
+    
+    }
     
     /**
      * @brief Salva l'archivio sul file dei dati.
@@ -86,7 +125,27 @@ public class GestoreDati {
      * 
      * @see GestorePrenotazione, GestoreDocente, GestoreAula
      */
-    public void salvaArchivio() throws ArchivioException{}
+    public void salvaArchivio() throws ArchivioException{
+    
+        File tmp = new File(fileDati.getPath() + ".tmp");
+
+        try {
+            
+            try (ObjectOutputStream oos = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(tmp)))) {
+                
+                oos.writeObject(archivio);
+                
+            }
+            
+            Files.move(tmp.toPath(), fileDati.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            
+        } catch (IOException ex) {
+            
+            throw new ArchivioException("Impossibile salvare il file dei dati: " + fileDati);
+            
+        }
+        
+    }
     
     /**
      * @brief Legge le credenziali dell'operatore dal file di configurazione.
@@ -103,5 +162,49 @@ public class GestoreDati {
      *
      * @see GestoreAutenticazione
      */
-    public Credenziali leggiCredenziali() throws CredenzialiFileException{}
+    public Credenziali leggiCredenziali() throws CredenzialiFileException{
+        
+        String email = null;
+        String password = null;
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileCredenziali))) {
+            
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                
+                String[] campi = line.split("=", 2);   
+
+                if (campi.length == 2) {
+                    
+                    if (campi[0].trim().equals("email")) {
+                        
+                        email = campi[1].trim();
+                        
+                    } else if (campi[0].trim().equals("password")) {
+                        
+                        password = campi[1].trim();
+                        
+                    }
+                    
+                }
+                
+            }
+            
+        } catch (IOException ex) {
+            
+            throw new CredenzialiFileException("Impossibile leggere il file delle credenziali: " + fileCredenziali);
+            
+        }
+
+        if (email == null || password == null) {
+            
+            throw new CredenzialiFileException("E-mail o password mancanti nel file: " + fileCredenziali);
+        
+        }
+
+        return new Credenziali(email, password);
+        
+    }
+    
 }
