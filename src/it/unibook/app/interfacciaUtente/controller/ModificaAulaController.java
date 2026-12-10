@@ -89,18 +89,38 @@ public class ModificaAulaController implements Initializable {
             piano = Integer.parseInt(pianoField.getText().trim());
             capienza = Integer.parseInt(capienzaField.getText().trim());
         } catch (NumberFormatException ex) {
-            new Alert(Alert.AlertType.ERROR, "Piano e capienza devono essere numeri interi").showAndWait();
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Dati non validi");
+            errore.setContentText("Piano e capienza devono essere numeri interi.");
+            errore.initOwner(modificaButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
             return;
         }
         
         try {
             this.gestoreAula.verificaModifica(codice, nome, edificio, piano, capienza);
-        } catch (DatiNonValidiException | ElementoNonTrovatoException ex){
-            new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
+        } catch (DatiNonValidiException | ElementoNonTrovatoException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Impossibile modificare l'aula");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(modificaButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
             return;
         }
-
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION, "Confermi la modifica dell'aula " + codice + "?");
+        
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("UniBook — Conferma modifica");
+        conferma.setHeaderText("Salvare le modifiche all'aula " + codice + "?");
+        conferma.setContentText("Nome: " + nome.trim() + "\nEdificio: " + edificio.trim() + "\nPiano: " + piano + "\nCapienza: " + capienza);
+        conferma.initOwner(modificaButton.getScene().getWindow());
+        conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+        
         Optional<ButtonType> risposta = conferma.showAndWait();
         if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
             return;
@@ -109,7 +129,14 @@ public class ModificaAulaController implements Initializable {
         try {
             this.gestoreAula.modificaAula(codice, nome, edificio, piano, capienza);
         } catch (UniBookException ex) {
-            new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di salvataggio");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(modificaButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
             return;
         }
 
@@ -154,7 +181,7 @@ public class ModificaAulaController implements Initializable {
      */
     public void setAula(Aula a) {
         
-        this.aula=a;
+        this.aula = a;
         codiceField.setText(a.getId());
         nomeField.setText(a.getNome());
         edificioField.setText(a.getEdificio());
