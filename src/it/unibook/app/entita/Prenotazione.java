@@ -341,7 +341,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         String prefisso = isRicorrente() ? "PR" : "PS";
 
-        String s = prefisso + " | ID: " + id + " | Attività: " + tipo + " - " + nome + " | ID aula: " + aula.getId() + " | Email docente: " + docente.getEmail() + " " + " | Data: " + data.format(formato) + " | Orario: " + oraInizio + "-" + oraFine;
+        String s = prefisso + " | ID: " + id + " | Attività: " + tipo + " - " + nome + " | ID aula: " + aula.getId() + " | Email docente: " + docente.getEmail() + " | Data: " + data.format(formato) + " | Orario: " + oraInizio + "-" + oraFine;
 
         if (isRicorrente())
             s += " | Fino al: " + dataTermineSerie.format(formato);

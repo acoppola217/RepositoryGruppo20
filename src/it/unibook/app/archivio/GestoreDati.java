@@ -137,7 +137,7 @@ public class GestoreDati {
                 
             }
             
-            Files.move(tmp.toPath(), fileDati.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            Files.move(tmp.toPath(), fileDati.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
             
         } catch (IOException ex) {
             
@@ -197,12 +197,16 @@ public class GestoreDati {
             
         }
 
-        if (email == null || password == null) {
+        if (email == null || email.isEmpty() || password == null || password.isEmpty()) {
             
             throw new CredenzialiFileException("E-mail o password mancanti nel file: " + fileCredenziali);
         
         }
 
+        if (!email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+            throw new CredenzialiFileException("L'e-mail nel file delle credenziali non è valida: " + fileCredenziali);
+        }
+        
         return new Credenziali(email, password);
         
     }

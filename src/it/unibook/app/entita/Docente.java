@@ -166,14 +166,13 @@ public class Docente implements Serializable, Comparable<Docente> {
     @Override
     public int compareTo(Docente d) {
 
-        int val = cognome.compareTo(d.cognome);
+        int val = cognome.compareToIgnoreCase(d.cognome);
         if (val != 0)
             return val;
-
-        val = nome.compareTo(d.nome);
+        val = nome.compareToIgnoreCase(d.nome);
         if (val != 0)
             return val;
-
+        
         return email.compareTo(d.email);
 
     }

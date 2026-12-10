@@ -106,6 +106,18 @@ public class GestioneAuleController implements Initializable {
         modificaButton.disableProperty().bind(auleTable.getSelectionModel().selectedItemProperty().isNull());
         eliminaButton.disableProperty().bind(auleTable.getSelectionModel().selectedItemProperty().isNull());
         
+        nomeField.textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (!nuovo.isEmpty())
+                codiceField.clear(); capienzaField.clear();
+        });
+        codiceField.textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (!nuovo.isEmpty())
+                nomeField.clear(); capienzaField.clear();
+        });
+        capienzaField.textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (!nuovo.isEmpty())
+                nomeField.clear(); codiceField.clear();
+        });
     }    
 
 
@@ -320,32 +332,48 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void ricercaAule(ActionEvent event) {
-        
+    
         String errore = null;
         try {
-            
-            List<Aula> risultato = gestoreAula.ricercaPerNome(nomeField.getText());
-            risultato.retainAll(gestoreAula.ricercaPerCodice(codiceField.getText()));
 
+            String nome = nomeField.getText().trim();
+            String codice = codiceField.getText().trim();
             String capienza = capienzaField.getText().trim();
-            
-            if (!capienza.isEmpty())
-                risultato.retainAll(gestoreAula.ricercaPerCapienzaMinima(Integer.parseInt(capienza)));
+
+            List<Aula> risultato;
+            if (!nome.isEmpty())
+                risultato = gestoreAula.ricercaPerNome(nome);
+            else if (!codice.isEmpty())
+                risultato = gestoreAula.ricercaPerCodice(codice);
+            else if (!capienza.isEmpty())
+                risultato = gestoreAula.ricercaPerCapienzaMinima(Integer.parseInt(capienza));
+            else
+                risultato = gestoreAula.getAuleTotali();
 
             auleTable.getItems().setAll(risultato);
-            
+
+            if (risultato.isEmpty()) {
+                Alert info = new Alert(Alert.AlertType.INFORMATION);
+                info.setTitle("UniBook — Ricerca aule");
+                info.setHeaderText("Nessuna aula trovata");
+                info.setContentText("Nessuna aula corrisponde al criterio di ricerca.");
+                info.initOwner(auleTable.getScene().getWindow());
+                info.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+                info.showAndWait();
+            }
+
         } catch (NumberFormatException ex) {
-            
+
             errore = "La capienza deve essere un numero intero.";
-            
+
         } catch (DatiNonValidiException ex) {
-            
+
             errore = ex.getMessage();
-            
+
         }
 
         if (errore != null) {
-            
+
             Alert alert = new Alert(Alert.AlertType.ERROR, errore);
             alert.initOwner(auleTable.getScene().getWindow());
             alert.setTitle("UniBook — Errore");
@@ -353,9 +381,9 @@ public class GestioneAuleController implements Initializable {
             alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
             alert.getDialogPane().getStyleClass().add("alert-errore");
             alert.showAndWait();
-            
+
         }
-        
+
     }
 
     /**
