@@ -8,14 +8,21 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.eccezioni.DatiNonValidiException;
+import it.unibook.app.eccezioni.ElementoDuplicatoException;
+import it.unibook.app.eccezioni.UniBookException;
 import it.unibook.app.gestori.GestoreAula;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
  * @class InserisciAulaController
@@ -43,40 +50,119 @@ public class InserisciAulaController implements Initializable {
 
     /**
      * @brief Inizializza il controller della vista di inserimento aula.
+     * 
+     * Non esegue operazioni: i campi del modulo sono definiti nel file FXML e partono vuoti.
+     * 
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
-     * @post I campi del modulo sono inizializzati.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
     }    
 
     /**
      * @brief Valida i dati inseriti nei campi e, previa conferma, registra la nuova aula tramite gestoreAula.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante invio.
-     * @pre gestoreAula non deve essere null; i campi obbligatori devono contenere valori sintatticamente validi.
-     * @post Se i dati sono validi, la nuova aula viene aggiunta al sistema e la finestra viene chiusa.
+     * 
+     * @pre gestoreAula non è null.
+     * 
+     * @post Se i dati non sono validi o il codice è già registrato viene mostrato un messaggio di errore e il modulo resta aperto.
+     * @post Se i dati sono validi e l'operatore conferma, la nuova aula viene aggiunta al sistema e la finestra viene chiusa.
+     * @post Se l'operatore non conferma, il modulo resta aperto e l'archivio non viene modificato.
      */
     @FXML
     private void inviaInserimentoAula(ActionEvent event) {
+        
+        String codice = codiceField.getText();
+        String nome = nomeField.getText();
+        String edificio = edificioField.getText();
+        int piano;
+        int capienza;
+
+        try {
+            piano = Integer.parseInt(pianoField.getText().trim());
+            capienza = Integer.parseInt(capienzaField.getText().trim());
+        } catch (NumberFormatException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Dati non validi");
+            errore.setContentText("Piano e capienza devono essere numeri interi.");
+            errore.initOwner(invioButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+            return;
+        }
+
+        try {
+            this.gestoreAula.verificaInserimento(codice, nome, edificio, piano, capienza);
+        } catch (DatiNonValidiException | ElementoDuplicatoException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Impossibile inserire l'aula");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(invioButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+            return;
+        }
+        
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("UniBook — Conferma inserimento");
+        conferma.setHeaderText("Inserire la nuova aula?");
+        conferma.setContentText("Codice: " + codice.trim().toUpperCase() + "\nNome: " + nome.trim() + "\nEdificio: " + edificio.trim() + "\nPiano: " + piano + "\nCapienza: " + capienza);
+        conferma.initOwner(invioButton.getScene().getWindow());
+        conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+        
+        Optional<ButtonType> risposta = conferma.showAndWait();
+        if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            this.gestoreAula.inserisciAula(codice, nome, edificio, piano, capienza);
+        } catch (UniBookException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di salvataggio");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(invioButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+            return;
+        }
+
+        ((Stage) invioButton.getScene().getWindow()).close();
     }
 
     /**
      * @brief Annulla l'inserimento dell'aula senza salvare alcuna modifica.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante annulla.
+     * 
      * @post La finestra di inserimento viene chiusa senza alterare lo stato di gestoreAula.
      */
     @FXML
     private void annullaInserimento(ActionEvent event) {
+        
+        ((Stage) annullaButton.getScene().getWindow()).close();
     }
     
     /**
      * @brief Imposta il gestore delle aule utilizzato dal controller.
+     * 
      * @param[in] ga Istanza del gestore delle aule.
+     * 
      * @pre ga deve essere diverso da null.
+     * 
      * @post L'attributo interno gestoreAula è inizializzato.
      */
-    public void setGestoreAula(GestoreAula ga){
+    public void setGestoreAula(GestoreAula ga) {
+        
+        this.gestoreAula = ga;
     }
 }
