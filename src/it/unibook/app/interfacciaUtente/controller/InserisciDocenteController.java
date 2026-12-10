@@ -8,14 +8,20 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.eccezioni.*;
 import it.unibook.app.gestori.GestoreDocente;
 import java.net.URL;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
  * @class InserisciDocenteController
@@ -45,7 +51,10 @@ public class InserisciDocenteController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
+        invioButton.disableProperty().bind(nomeField.textProperty().isEmpty().or(cognomeField.textProperty().isEmpty()).or(emailField.textProperty().isEmpty()));
+        Platform.runLater(() -> ((Stage) nomeField.getScene().getWindow()).setMaximized(true));
+        
     }    
 
     /**
@@ -55,6 +64,9 @@ public class InserisciDocenteController implements Initializable {
      */
     @FXML
     private void annullaInserimento(ActionEvent event) {
+        
+        ((Stage) annullaButton.getScene().getWindow()).close();
+        
     }
 
     /**
@@ -65,6 +77,30 @@ public class InserisciDocenteController implements Initializable {
      */
     @FXML
     private void inviaInserimentoDocente(ActionEvent event) {
+        
+        String email = emailField.getText();
+        String nome = nomeField.getText();
+        String cognome = cognomeField.getText();
+
+        try {
+            
+            gestoreDocente.verificaInserimento(email, nome, cognome);
+
+            Alert conferma = new Alert(Alert.AlertType.CONFIRMATION, "Registrare il docente " + nome.trim() + " " + cognome.trim() + "?");
+            Optional<ButtonType> risposta = conferma.showAndWait();
+            if (!risposta.isPresent() || risposta.get() != ButtonType.OK)
+                return;
+
+
+            gestoreDocente.inserisciDocente(email, nome, cognome);
+            ((Stage) invioButton.getScene().getWindow()).close();
+            
+        } catch (DatiNonValidiException | ElementoDuplicatoException | ArchivioException ex) {
+            
+            new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
+            
+        }
+        
     }
     
     /**
@@ -74,5 +110,8 @@ public class InserisciDocenteController implements Initializable {
      * @post L'attributo interno gestoreDocente è valorizzato.
      */
     public void setGestoreDocente(GestoreDocente gd){
+        
+        this.gestoreDocente = gd;
+        
     }
 }

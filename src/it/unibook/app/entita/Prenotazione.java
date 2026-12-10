@@ -447,7 +447,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     public boolean isConclusa(LocalDateTime adesso) {
 
-        LocalDateTime dataOraFine = LocalDateTime.of(data, oraInizio);
+        LocalDateTime dataOraFine = LocalDateTime.of(data, oraFine);
         return !adesso.isBefore(dataOraFine);
 
     }
