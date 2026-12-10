@@ -34,7 +34,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -143,7 +142,14 @@ public class HomepageController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di navigazione", "Impossibile tornare alla schermata di login.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");                        
+            errore.setContentText("Impossibile tornare alla schermata di login."); 
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -175,7 +181,14 @@ public class HomepageController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di navigazione", "Impossibile aprire la schermata Gestione Docenti.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");
+            errore.setContentText("Impossibile aprire la schermata Gestione Docenti.");
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -207,7 +220,14 @@ public class HomepageController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di navigazione", "Impossibile aprire la schermata Gestione Prenotazioni.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");
+            errore.setContentText("Impossibile aprire la schermata Gestione Prenotazioni.");
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -261,7 +281,14 @@ public class HomepageController implements Initializable {
             fadeIn.play();
 
         } catch (IOException e) {
-            mostraErrore("Errore di caricamento", "Impossibile aprire il modulo di inserimento prenotazione.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di caricamento");
+            errore.setContentText("Impossibile aprire il modulo di inserimento prenotazione.");
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
     
@@ -344,7 +371,14 @@ public class HomepageController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di navigazione", "Impossibile aprire la schermata Gestione Aule.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");
+            errore.setContentText("Impossibile aprire la schermata Gestione Aule.");
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -362,7 +396,14 @@ public class HomepageController implements Initializable {
         String fineTesto = oraFine.getText() != null ? oraFine.getText().trim() : "";
 
         if (dataSelezionata == null || inizioTesto.isEmpty() || fineTesto.isEmpty()) {
-            mostraErrore("Parametri di ricerca mancanti", "Seleziona una data e inserisci sia l'ora di inizio che l'ora di fine (formato HH:mm).");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Parametri di ricerca mancanti");
+            errore.setContentText("Seleziona una data e inserisci sia l'ora di inizio che l'ora di fine (formato HH:mm).");
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
             return;
         }
 
@@ -380,31 +421,23 @@ public class HomepageController implements Initializable {
             mostraAuleDisponibili(libere, titolo);
 
         } catch (DateTimeParseException e) {
-            mostraErrore("Formato orario non valido", "Inserisci gli orari nel formato HH:mm (es. 09:00 e 11:00).");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Formato orario non valido");
+            errore.setContentText("Inserisci gli orari nel formato HH:mm (es. 09:00 e 11:00).");
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         } catch (DatiNonValidiException e) {
-            mostraErrore("Intervallo non valido", e.getMessage());
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Intervallo non valido");
+            errore.setContentText(e.getMessage());
+            errore.initOwner(auleDisponibiliTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
-    }
-
-    /**
-     * @brief Mostra una finestra di dialogo di errore stilizzata sui toni del rosso.
-     * @param[in] intestazione Testo dell'intestazione dell'alert.
-     * @param[in] messaggio Testo descrittivo dell'errore.
-     * @post L'utente visualizza l'alert modale e attende la chiusura prima di proseguire.
-     */
-    private void mostraErrore(String intestazione, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        if (auleDisponibiliTable != null && auleDisponibiliTable.getScene() != null) {
-            alert.initOwner(auleDisponibiliTable.getScene().getWindow());
-        }
-        alert.setTitle("UniBook — Errore");
-        alert.setHeaderText(intestazione);
-        alert.setContentText(messaggio);
-
-        DialogPane dialogPane = alert.getDialogPane();
-        dialogPane.getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
-        dialogPane.getStyleClass().add("alert-errore");
-
-        alert.showAndWait();
     }
 }

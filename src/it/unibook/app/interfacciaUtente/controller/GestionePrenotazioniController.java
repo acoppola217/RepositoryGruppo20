@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.FadeTransition;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
@@ -40,7 +41,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.DialogPane;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -143,8 +143,21 @@ public class GestionePrenotazioniController implements Initializable {
             return new SimpleStringProperty("Singola");
         });
         
-        modificaButton.disableProperty().bind(prenotazioniTable.getSelectionModel().selectedItemProperty().isNull());
-        eliminaButton.disableProperty().bind(prenotazioniTable.getSelectionModel().selectedItemProperty().isNull());
+        modificaButton.disableProperty().bind(Bindings.createBooleanBinding(
+            () -> {
+                Prenotazione p = prenotazioniTable.getSelectionModel().getSelectedItem();
+                return p == null || p.isIniziata(LocalDateTime.now());
+            },
+            prenotazioniTable.getSelectionModel().selectedItemProperty())
+        );
+
+        eliminaButton.disableProperty().bind(Bindings.createBooleanBinding(
+            () -> {
+                Prenotazione p = prenotazioniTable.getSelectionModel().getSelectedItem();
+                return p == null || p.isIniziata(LocalDateTime.now());
+            },
+            prenotazioniTable.getSelectionModel().selectedItemProperty())
+        );
     }    
 
     /**
@@ -175,7 +188,14 @@ public class GestionePrenotazioniController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di caricamento", "Impossibile aprire la finestra di inserimento prenotazione.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di caricamento");
+            errore.setContentText("Impossibile aprire la finestra di inserimento prenotazione.");
+            errore.initOwner(prenotazioniTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -207,7 +227,14 @@ public class GestionePrenotazioniController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di navigazione", "Impossibile tornare alla Homepage.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");
+            errore.setContentText("Impossibile tornare alla Homepage.");
+            errore.initOwner(prenotazioniTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -225,22 +252,8 @@ public class GestionePrenotazioniController implements Initializable {
     @FXML
     private void modificaPrenotazione(ActionEvent event) {
         Prenotazione selezionata = prenotazioniTable.getSelectionModel().getSelectedItem();
-        if (selezionata == null) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("UniBook — Attenzione");
-            alert.setHeaderText("Nessuna prenotazione selezionata");
-            alert.setContentText("Seleziona una prenotazione dalla tabella prima di procedere alla modifica.");
-            applicaStileAlert(alert, false);
-            alert.showAndWait();
-            return;
-        }
-
-        if (selezionata.isIniziata(LocalDateTime.now())) {
-            mostraErrore("Prenotazione già iniziata o conclusa", "Non è possibile modificare una prenotazione già iniziata o terminata.");
-            return;
-        }
-
         boolean modificaInteraSerie = false;
+        
         if (selezionata.isRicorrente()) {
             ButtonType btnSingola = new ButtonType("Solo questa occorrenza");
             ButtonType btnSerie = new ButtonType("Tutte le occorrenze future");
@@ -251,7 +264,8 @@ public class GestionePrenotazioniController implements Initializable {
             scelta.setHeaderText("La prenotazione fa parte di una serie settimanale");
             scelta.setContentText("Vuoi modificare solo questa occorrenza oppure tutte le occorrenze future della serie?");
             scelta.getButtonTypes().setAll(btnSingola, btnSerie, btnAnnulla);
-            applicaStileAlert(scelta, false);
+            scelta.initOwner(prenotazioniTable.getScene().getWindow());
+            scelta.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
 
             Optional<ButtonType> risposta = scelta.showAndWait();
             if (!risposta.isPresent() || risposta.get() == btnAnnulla) {
@@ -285,7 +299,14 @@ public class GestionePrenotazioniController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di caricamento", "Impossibile aprire la finestra di modifica prenotazione.");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di caricamento");
+            errore.setContentText("Impossibile aprire la finestra di modifica prenotazione.");
+            errore.initOwner(prenotazioniTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -303,63 +324,64 @@ public class GestionePrenotazioniController implements Initializable {
     @FXML
     private void eliminaPrenotazione(ActionEvent event) {
         Prenotazione selezionata = prenotazioniTable.getSelectionModel().getSelectedItem();
-        if (selezionata == null) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("UniBook — Attenzione");
-            alert.setHeaderText("Nessuna prenotazione selezionata");
-            alert.setContentText("Seleziona una prenotazione dalla tabella prima di procedere all'eliminazione.");
-            applicaStileAlert(alert, false);
-            alert.showAndWait();
+        boolean serie = false;
+        
+        if (selezionata.isRicorrente()) {
+        ButtonType btnSingola = new ButtonType("Solo questa occorrenza");
+        ButtonType btnSerie = new ButtonType("Tutte le occorrenze future");
+        ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        Alert scelta = new Alert(Alert.AlertType.CONFIRMATION);
+        scelta.setTitle("UniBook — Eliminazione prenotazione ricorrente");
+        scelta.setHeaderText("La prenotazione fa parte di una serie settimanale");
+        scelta.setContentText("Vuoi eliminare solo questa occorrenza oppure tutte le occorrenze future della serie?");
+        scelta.getButtonTypes().setAll(btnSingola, btnSerie, btnAnnulla);
+        scelta.initOwner(prenotazioniTable.getScene().getWindow());
+        scelta.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+
+        Optional<ButtonType> risposta = scelta.showAndWait();
+        if (!risposta.isPresent() || risposta.get() == btnAnnulla) {
             return;
         }
+        serie = (risposta.get() == btnSerie);
+        }
+        
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("UniBook — Conferma eliminazione");
+        if (serie) {
+            conferma.setHeaderText("Eliminare tutte le occorrenze future della serie?");
+        } else if (selezionata.isRicorrente()) {
+            conferma.setHeaderText("Eliminare solo questa occorrenza?");
+        } else {
+            conferma.setHeaderText("Eliminare la prenotazione selezionata?");
+        }
+        conferma.setContentText("Attività: " + selezionata.getNome()
+            + "\nData: " + selezionata.getData().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+            + "\nOrario: " + selezionata.getOraInizio() + "-" + selezionata.getOraFine());
+        conferma.initOwner(prenotazioniTable.getScene().getWindow());
+        conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
 
-        if (selezionata.isIniziata(LocalDateTime.now())) {
-            mostraErrore("Prenotazione già iniziata o conclusa", "Non è possibile eliminare una prenotazione già iniziata o terminata.");
+        Optional<ButtonType> ok = conferma.showAndWait();
+        if (!ok.isPresent() || ok.get() != ButtonType.OK) {
             return;
         }
-
+        
         try {
-            if (selezionata.isRicorrente()) {
-                ButtonType btnSingola = new ButtonType("Solo questa occorrenza");
-                ButtonType btnSerie = new ButtonType("Tutte le occorrenze future");
-                ButtonType btnAnnulla = new ButtonType("Annulla", ButtonBar.ButtonData.CANCEL_CLOSE);
-
-                Alert scelta = new Alert(Alert.AlertType.CONFIRMATION);
-                scelta.setTitle("UniBook — Eliminazione prenotazione ricorrente");
-                scelta.setHeaderText("La prenotazione fa parte di una serie settimanale");
-                scelta.setContentText("Vuoi eliminare solo questa occorrenza oppure tutte le occorrenze future della serie?");
-                scelta.getButtonTypes().setAll(btnSingola, btnSerie, btnAnnulla);
-                applicaStileAlert(scelta, false);
-
-                Optional<ButtonType> risposta = scelta.showAndWait();
-                if (!risposta.isPresent() || risposta.get() == btnAnnulla) {
-                    return;
-                }
-
-                if (risposta.get() == btnSerie) {
-                    gestorePrenotazione.eliminaSerieFutura(selezionata.getId(), LocalDateTime.now());
-                } else {
-                    gestorePrenotazione.eliminaPrenotazione(selezionata.getId(), LocalDateTime.now());
-                }
+            if (serie) {
+                gestorePrenotazione.eliminaSerieFutura(selezionata.getId(), LocalDateTime.now());
             } else {
-                Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-                conferma.setTitle("UniBook — Conferma eliminazione");
-                conferma.setHeaderText("Eliminare la prenotazione selezionata?");
-                conferma.setContentText("Attività: " + selezionata.getNome() + "\nData: " + selezionata.getData());
-                applicaStileAlert(conferma, false);
-
-                Optional<ButtonType> risposta = conferma.showAndWait();
-                if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
-                    return;
-                }
-
                 gestorePrenotazione.eliminaPrenotazione(selezionata.getId(), LocalDateTime.now());
             }
-
             ricercaPrenotazioni(null);
-
         } catch (ElementoNonTrovatoException | CancellazioneNegataException | ArchivioException e) {
-            mostraErrore("Impossibile eliminare la prenotazione", e.getMessage());
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Impossibile eliminare la prenotazione");
+            errore.setContentText(e.getMessage());
+            errore.initOwner(prenotazioniTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 
@@ -454,39 +476,14 @@ public class GestionePrenotazioniController implements Initializable {
             fadeIn.setToValue(1.0);
             fadeIn.play();
         } catch (IOException e) {
-            mostraErrore("Errore di navigazione", "Impossibile tornare alla schermata di login.");
-        }
-    }
-
-    /**
-     * @brief Mostra una finestra di dialogo di errore stilizzata sui toni del rosso.
-     * @param[in] intestazione Testo dell'intestazione dell'alert.
-     * @param[in] messaggio Testo descrittivo dell'errore.
-     * @post L'utente visualizza l'alert modale e attende la chiusura prima di proseguire.
-     */
-    private void mostraErrore(String intestazione, String messaggio) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("UniBook — Errore");
-        alert.setHeaderText(intestazione);
-        alert.setContentText(messaggio);
-        applicaStileAlert(alert, true);
-        alert.showAndWait();
-    }
-
-    /**
-     * @brief Applica il foglio di stile dell'applicazione e centra l'alert rispetto alla finestra principale.
-     * @param[in] alert Finestra di dialogo da stilizzare.
-     * @param[in] isErrore True per applicare il tema rosso di errore, false per lo stile standard.
-     * @post Il DialogPane dell'alert utilizza style.css ed è associato alla finestra attiva.
-     */
-    private void applicaStileAlert(Alert alert, boolean isErrore) {
-        if (prenotazioniTable != null && prenotazioniTable.getScene() != null) {
-            alert.initOwner(prenotazioniTable.getScene().getWindow());
-        }
-        DialogPane dialogPane = alert.getDialogPane();
-        dialogPane.getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
-        if (isErrore) {
-            dialogPane.getStyleClass().add("alert-errore");
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");
+            errore.setContentText("Impossibile tornare alla schermata di login.");
+            errore.initOwner(prenotazioniTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
         }
     }
 }
