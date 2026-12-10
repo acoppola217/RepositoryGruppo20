@@ -8,18 +8,33 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import com.sun.javafx.stage.StageHelper;
+import it.unibook.app.eccezioni.UniBookException;
 import it.unibook.app.entita.Prenotazione;
 import it.unibook.app.entita.TipoAttivita;
 import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class ModificaPrenotazioneController
@@ -60,7 +75,10 @@ public class ModificaPrenotazioneController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
+        tipoAttivita.getItems().setAll(TipoAttivita.values());
+        dataFine.setDisable(true);
+        
     }    
 
     /**
@@ -70,6 +88,24 @@ public class ModificaPrenotazioneController implements Initializable {
      */
     @FXML
     private void annullaModifica(ActionEvent event) {
+        
+        Parent precedente = (Parent) annullaButton.getUserData();
+        String titolo = (String) annullaButton.getProperties().get("titolo");
+
+        Scene scene = annullaButton.getScene();
+        precedente.setOpacity(0.0);
+        scene.setRoot(precedente);
+        ((Stage) scene.getWindow()).setTitle(titolo);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.millis(220), precedente);
+        fadeIn.setFromValue(0.0);
+        fadeIn.setToValue(1.0);
+        fadeIn.play();
+
+        Button cerca = (Button) precedente.lookup("#ricercaButton");
+        if (cerca != null)
+            cerca.fire();
+      
     }
 
     /**
@@ -85,6 +121,68 @@ public class ModificaPrenotazioneController implements Initializable {
      */
     @FXML
     private void inviaModificaPrenotazione(ActionEvent event) {
+        
+        int id = prenotazione.getId();
+        String aula = aulaField.getText();
+        String docente = docenteField.getText();
+        TipoAttivita tipo = tipoAttivita.getValue();
+        String nome = attivitaField.getText();
+        LocalDate giorno = data.getValue();
+        String errore = null;
+
+        try {
+            
+            DateTimeFormatter formato = DateTimeFormatter.ofPattern("H:mm");
+            String testoInizio = oraInizio.getText().trim();
+            String testoFine = oraFine.getText().trim();
+            LocalTime inizio = testoInizio.isEmpty() ? null : LocalTime.parse(testoInizio, formato);
+            LocalTime fine = testoFine.isEmpty() ? null : LocalTime.parse(testoFine, formato);
+
+            if (modificaSerie)
+                gestorePrenotazione.verificaModificaSerie(id, aula, docente, tipo, nome, inizio, fine, LocalDateTime.now());
+            else
+                gestorePrenotazione.verificaModifica(id, aula, docente, tipo, nome, giorno, inizio, fine, LocalDateTime.now());
+            
+
+            Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+            conferma.initOwner(modificaButton.getScene().getWindow());
+            conferma.setTitle("UniBook — Conferma modifica");
+            conferma.setHeaderText(modificaSerie ? "Modificare tutte le occorrenze future?" : "Modificare la prenotazione?");
+            conferma.setContentText("Attività: " + nome.trim());
+            conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            Optional<ButtonType> risposta = conferma.showAndWait();
+            
+            if (!risposta.isPresent() || risposta.get() != ButtonType.OK)
+                return;
+
+            if (modificaSerie)
+                gestorePrenotazione.modificaSerieFutura(id, aula, docente, tipo, nome, inizio, fine, LocalDateTime.now());
+            else
+                gestorePrenotazione.modificaPrenotazione(id, aula, docente, tipo, nome, giorno, inizio, fine, LocalDateTime.now());
+            
+            annullaModifica(null);
+            
+        } catch (DateTimeParseException e) {
+            
+            errore = "Inserisci gli orari nel formato HH:mm (es. 09:00).";
+            
+        } catch (UniBookException e) {
+            
+            errore = e.getMessage();
+            
+        }
+
+        if (errore != null) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, errore);
+            alert.initOwner(modificaButton.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Impossibile modificare la prenotazione");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
     }
     
     /**
@@ -94,6 +192,20 @@ public class ModificaPrenotazioneController implements Initializable {
      * @post L'attributo interno gestorePrenotazione è inizializzato.
      */
     public void setGestorePrenotazione(GestorePrenotazione gp){
+        
+        this.gestorePrenotazione = gp;
+
+        for (Stage s : StageHelper.getStages()) {
+            
+            if (s.isShowing()) {
+                
+                annullaButton.setUserData(s.getScene().getRoot());
+                annullaButton.getProperties().put("titolo", s.getTitle());
+                
+            }
+            
+        }
+        
     }
     
     /**
@@ -107,6 +219,20 @@ public class ModificaPrenotazioneController implements Initializable {
      * @post Alla conferma verrà modificata solo p.
      */
     public void setPrenotazione(Prenotazione p){
+        
+        this.prenotazione = p;
+        this.modificaSerie = false;
+
+        aulaField.setText(p.getAula().getId());
+        docenteField.setText(p.getDocente().getEmail());
+        tipoAttivita.setValue(p.getTipo());
+        attivitaField.setText(p.getNome());
+        data.setValue(p.getData());
+        data.setDisable(false);
+        dataFine.setValue(p.getDataTermineSerie());
+        oraInizio.setText(p.getOraInizio().toString());
+        oraFine.setText(p.getOraFine().toString());
+        
     }
 
     /**
@@ -120,5 +246,10 @@ public class ModificaPrenotazioneController implements Initializable {
      * @post Alla conferma verranno modificate tutte le occorrenze future della serie.
      */
     public void setSerieFutura(Prenotazione p){
+        
+        setPrenotazione(p);
+        this.modificaSerie = true;
+        data.setDisable(true);
+        
     }
 }

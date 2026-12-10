@@ -10,20 +10,36 @@
 
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.eccezioni.DatiNonValidiException;
+import it.unibook.app.eccezioni.UniBookException;
 import it.unibook.app.entita.Aula;
 import it.unibook.app.gestori.GestoreAula;
 import it.unibook.app.gestori.GestoreAutenticazione;
 import it.unibook.app.gestori.GestoreDocente;
 import it.unibook.app.gestori.GestorePrenotazione;
+import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class GestioneAuleController
@@ -80,7 +96,16 @@ public class GestioneAuleController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
+        codiceColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        nomeColumn.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        pianoColumn.setCellValueFactory(new PropertyValueFactory<>("piano"));
+        edificioColumn.setCellValueFactory(new PropertyValueFactory<>("edificio"));
+        capienzaColumn.setCellValueFactory(new PropertyValueFactory<>("capienza"));
+
+        modificaButton.disableProperty().bind(auleTable.getSelectionModel().selectedItemProperty().isNull());
+        eliminaButton.disableProperty().bind(auleTable.getSelectionModel().selectedItemProperty().isNull());
+        
     }    
 
 
@@ -92,6 +117,37 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void aggiungiAula(ActionEvent event) {
+        
+        try {
+            
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/InserisciAulaView.fxml"));
+            Parent root = loader.load();
+
+            InserisciAulaController controller = loader.getController();
+            controller.setGestoreAula(gestoreAula);
+
+            Stage finestra = new Stage();
+            finestra.setTitle("UniBook — Nuova Aula");
+            finestra.setScene(new Scene(root));
+            finestra.initOwner(aggiungiButton.getScene().getWindow());
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.setMaximized(true);
+            finestra.showAndWait();
+
+            auleTable.getItems().setAll(gestoreAula.getAuleTotali());
+            
+        } catch (IOException ex) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Impossibile aprire il modulo di inserimento aula.");
+            alert.initOwner(auleTable.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Errore di caricamento");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
+        
     }
 
     /**
@@ -103,6 +159,44 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void modificaAula(ActionEvent event) {
+        
+        Aula selezionata = auleTable.getSelectionModel().getSelectedItem();
+        if (selezionata == null)
+            return;
+        
+
+        try {
+            
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/ModificaAulaView.fxml"));
+            Parent root = loader.load();
+
+            ModificaAulaController controller = loader.getController();
+            controller.setGestoreAula(gestoreAula);
+            controller.setAula(selezionata);
+
+            Stage finestra = new Stage();
+            finestra.setTitle("UniBook — Modifica Aula");
+            finestra.setScene(new Scene(root));
+            finestra.initOwner(modificaButton.getScene().getWindow());
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.setMaximized(true);
+            finestra.showAndWait();
+
+            auleTable.getItems().setAll(gestoreAula.getAuleTotali());
+            auleTable.refresh();
+            
+        } catch (IOException ex) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Impossibile aprire il modulo di modifica aula.");
+            alert.initOwner(auleTable.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Errore di caricamento");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
+        
     }
 
     /**
@@ -114,6 +208,41 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void eliminaAula(ActionEvent event) {
+        
+        Aula selezionata = auleTable.getSelectionModel().getSelectedItem();
+        if (selezionata == null)
+            return;
+        
+        try {
+            
+            gestoreAula.verificaEliminazione(selezionata.getId(), LocalDateTime.now());
+
+            Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+            conferma.initOwner(eliminaButton.getScene().getWindow());
+            conferma.setTitle("UniBook — Conferma eliminazione");
+            conferma.setHeaderText("Eliminare l'aula selezionata?");
+            conferma.setContentText(selezionata.getId() + " - " + selezionata.getNome());
+            conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            Optional<ButtonType> risposta = conferma.showAndWait();
+            
+            if (!risposta.isPresent() || risposta.get() != ButtonType.OK)
+                return;
+
+            gestoreAula.eliminaAula(selezionata.getId(), LocalDateTime.now());
+            auleTable.getItems().setAll(gestoreAula.getAuleTotali());
+            
+        } catch (UniBookException ex) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, ex.getMessage());
+            alert.initOwner(auleTable.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Impossibile eliminare l'aula");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
+        
     }
 
     
@@ -128,6 +257,13 @@ public class GestioneAuleController implements Initializable {
      * @post La tabella mostra l'elenco delle aule non eliminate.
      */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
+        
+        this.gestoreAutenticazione = ga;
+        this.gestoreDocente = gd;
+        this.gestoreAula = gau;
+        this.gestorePrenotazione = gp;
+        auleTable.getItems().setAll(gestoreAula.getAuleTotali());
+        
     }
 
     /**
@@ -139,6 +275,41 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void logout(ActionEvent event) {
+        
+        gestoreAutenticazione.logout();
+        try {
+            
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/LoginView.fxml"));
+            Parent root = loader.load();
+
+            LoginController controller = loader.getController();
+            controller.setGestori(gestoreAutenticazione, gestoreDocente, gestoreAula, gestorePrenotazione);
+
+            Scene scene = logoutButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Accesso");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+            
+        } catch (IOException ex) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Impossibile tornare alla schermata di login.");
+            alert.initOwner(auleTable.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Errore di navigazione");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
+        
     }
 
     /**
@@ -149,6 +320,42 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void ricercaAule(ActionEvent event) {
+        
+        String errore = null;
+        try {
+            
+            List<Aula> risultato = gestoreAula.ricercaPerNome(nomeField.getText());
+            risultato.retainAll(gestoreAula.ricercaPerCodice(codiceField.getText()));
+
+            String capienza = capienzaField.getText().trim();
+            
+            if (!capienza.isEmpty())
+                risultato.retainAll(gestoreAula.ricercaPerCapienzaMinima(Integer.parseInt(capienza)));
+
+            auleTable.getItems().setAll(risultato);
+            
+        } catch (NumberFormatException ex) {
+            
+            errore = "La capienza deve essere un numero intero.";
+            
+        } catch (DatiNonValidiException ex) {
+            
+            errore = ex.getMessage();
+            
+        }
+
+        if (errore != null) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, errore);
+            alert.initOwner(auleTable.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Capienza non valida");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
+        
     }
 
     /**
@@ -159,5 +366,40 @@ public class GestioneAuleController implements Initializable {
      */
     @FXML
     private void daGestioneAuleAHomepage(ActionEvent event) {
+        
+        try {
+            
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/HomepageView.fxml"));
+            Parent root = loader.load();
+
+            HomepageController controller = loader.getController();
+            controller.setGestori(gestoreAutenticazione, gestoreDocente, gestoreAula, gestorePrenotazione);
+
+            Scene scene = indietroButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Homepage");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+            
+        } catch (IOException ex) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Impossibile tornare alla Homepage.");
+            alert.initOwner(auleTable.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Errore di navigazione");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
+        
     }
+    
 }

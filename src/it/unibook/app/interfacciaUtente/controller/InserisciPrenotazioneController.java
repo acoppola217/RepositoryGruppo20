@@ -8,21 +8,36 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import com.sun.javafx.stage.StageHelper;
+import it.unibook.app.eccezioni.UniBookException;
 import it.unibook.app.entita.Aula;
 import it.unibook.app.entita.TipoAttivita;
 import it.unibook.app.gestori.GestorePrenotazione;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import javafx.stage.Window;
+import javafx.util.Duration;
 
 /**
  * @class InserisciPrenotazioneController
@@ -64,7 +79,10 @@ public class InserisciPrenotazioneController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
+        tipoAttivita.getItems().setAll(TipoAttivita.values());
+        dataFine.setDisable(true);
+        
     }    
 
     /**
@@ -76,6 +94,77 @@ public class InserisciPrenotazioneController implements Initializable {
      */
     @FXML
     private void inviaInserimentoPrenotazione(ActionEvent event) {
+        
+        String aula = aulaField.getText();
+        String docente = docenteField.getText();
+        TipoAttivita tipo = tipoAttivita.getValue();
+        String nome = attivitaField.getText();
+        LocalDate giorno = data.getValue();
+        LocalDate termine = dataFine.getValue();
+        boolean serie = checkSerie.isSelected();
+        String errore = null;
+
+        if (serie && termine == null)
+            errore = "Seleziona la data di fine della serie.";
+        
+        else {
+            
+            try {
+                
+                DateTimeFormatter formato = DateTimeFormatter.ofPattern("H:mm");
+                String testoInizio = oraInizio.getText().trim();
+                String testoFine = oraFine.getText().trim();
+                LocalTime inizio = testoInizio.isEmpty() ? null : LocalTime.parse(testoInizio, formato);
+                LocalTime fine = testoFine.isEmpty() ? null : LocalTime.parse(testoFine, formato);
+
+                if (serie)
+                    gestorePrenotazione.verificaInserimento(aula, docente, tipo, nome, giorno, termine, inizio, fine, LocalDateTime.now());
+                else
+                    gestorePrenotazione.verificaInserimento(aula, docente, tipo, nome, giorno, inizio, fine, LocalDateTime.now());
+                
+
+                Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+                conferma.initOwner(invioButton.getScene().getWindow());
+                conferma.setTitle("UniBook — Conferma");
+                conferma.setHeaderText(serie ? "Registrare la serie di prenotazioni?" : "Registrare la prenotazione?");
+                conferma.setContentText("Attività: " + nome.trim() + "\nData: " + giorno.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+                Optional<ButtonType> risposta = conferma.showAndWait();
+                
+                if (!risposta.isPresent() || risposta.get() != ButtonType.OK)
+                    return;
+                
+
+                if (serie)
+                    gestorePrenotazione.inserisciPrenotazione(aula, docente, tipo, nome, giorno, termine, inizio, fine, LocalDateTime.now());
+                else
+                    gestorePrenotazione.inserisciPrenotazione(aula, docente, tipo, nome, giorno, inizio, fine, LocalDateTime.now());
+                
+                
+                annullaInserimento(null);
+                
+            } catch (DateTimeParseException e) {
+                
+                errore = "Inserisci gli orari nel formato HH:mm (es. 09:00).";
+                
+            } catch (UniBookException e) {
+                
+                errore = e.getMessage();
+                
+            }
+        }
+
+        if (errore != null) {
+            
+            Alert alert = new Alert(Alert.AlertType.ERROR, errore);
+            alert.initOwner(invioButton.getScene().getWindow());
+            alert.setTitle("UniBook — Errore");
+            alert.setHeaderText("Impossibile registrare la prenotazione");
+            alert.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            alert.getDialogPane().getStyleClass().add("alert-errore");
+            alert.showAndWait();
+            
+        }
     }
 
     /**
@@ -85,6 +174,36 @@ public class InserisciPrenotazioneController implements Initializable {
      */
     @FXML
     private void annullaInserimento(ActionEvent event) {
+        
+        Parent precedente = (Parent) annullaButton.getUserData();
+        String titolo = (String) annullaButton.getProperties().get("titolo");
+
+        Scene scene = annullaButton.getScene();
+        precedente.setOpacity(0.0);
+        scene.setRoot(precedente);
+        ((Stage) scene.getWindow()).setTitle(titolo);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.millis(220), precedente);
+        fadeIn.setFromValue(0.0);
+        fadeIn.setToValue(1.0);
+        fadeIn.play();
+
+        if (precedente.lookup("#prenotazioniTable") != null)
+            ((Button) precedente.lookup("#ricercaButton")).fire();
+        
+        else {
+           
+            Label totali = (Label) precedente.lookup("#numPrenotazioniTotaliLabel");
+            Label oggi = (Label) precedente.lookup("#numPrenotazioniGiornataLabel");
+            if (totali != null && oggi != null) {
+                
+                totali.setText(String.valueOf(gestorePrenotazione.getPrenotazioniInProgramma(LocalDateTime.now()).size()));
+                oggi.setText(String.valueOf(gestorePrenotazione.getPrenotazioniGiornata(LocalDate.now()).size()));
+                
+            }
+            
+        }
+        
     }
 
     /**
@@ -94,6 +213,11 @@ public class InserisciPrenotazioneController implements Initializable {
      */
     @FXML
     private void creaSerieRicorrente(ActionEvent event) {
+        
+        dataFine.setDisable(!checkSerie.isSelected());
+        if (!checkSerie.isSelected())
+            dataFine.setValue(null);
+        
     }
     
     /**
@@ -103,6 +227,20 @@ public class InserisciPrenotazioneController implements Initializable {
      * @post L'attributo interno gestorePrenotazione è inizializzato.
      */
     public void setGestorePrenotazione(GestorePrenotazione gp){
+        
+        this.gestorePrenotazione = gp;
+
+        for (Stage s : StageHelper.getStages()) {
+            
+            if (s.isShowing()) {
+                
+                annullaButton.setUserData(s.getScene().getRoot());
+                annullaButton.getProperties().put("titolo", s.getTitle());
+                
+            }
+            
+        }
+        
     }
     
     /**
@@ -120,5 +258,17 @@ public class InserisciPrenotazioneController implements Initializable {
      * @see HomepageController
      */
     public void precompila(Aula aula, LocalDate data, LocalTime oraInizio, LocalTime oraFine){
+        
+        aulaField.setText(aula.getId());
+        if (data != null)
+            this.data.setValue(data);
+        
+        if (oraInizio != null)
+            this.oraInizio.setText(oraInizio.toString());
+        
+        if (oraFine != null)
+            this.oraFine.setText(oraFine.toString());
+        
     }
+    
 }
