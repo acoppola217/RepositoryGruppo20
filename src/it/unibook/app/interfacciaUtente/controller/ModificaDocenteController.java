@@ -96,11 +96,24 @@ public class ModificaDocenteController implements Initializable {
         try {
             this.gestoreDocente.verificaModifica(email, nome, cognome);
         } catch (DatiNonValidiException | ElementoNonTrovatoException ex) {
-            new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Impossibile modificare il docente");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(modificaButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
             return;
         }
-
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION, "Confermi la modifica del docente " + email + "?");
+        
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("UniBook — Conferma modifica");
+        conferma.setHeaderText("Salvare le modifiche al docente " + email + "?");
+        conferma.setContentText("Nome: " + nome.trim() + "\nCognome: " + cognome.trim());
+        conferma.initOwner(modificaButton.getScene().getWindow());
+        conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+        
         Optional<ButtonType> risposta = conferma.showAndWait();
         if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
             return;
@@ -109,7 +122,14 @@ public class ModificaDocenteController implements Initializable {
         try {
             this.gestoreDocente.modificaDocente(email, nome, cognome);
         } catch (UniBookException ex) {
-            new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di salvataggio");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(modificaButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
             return;
         }
 
