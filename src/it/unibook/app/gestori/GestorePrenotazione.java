@@ -376,6 +376,7 @@ public class GestorePrenotazione {
      * @param[in] oraFine La nuova ora di fine.
      * @param[in] adesso La data e l'ora attuali.
      *
+     * @pre La prenotazione appartiene a una serie.
      * @pre adesso non è null.
      * 
      * @post L'archivio non viene modificato.
@@ -761,12 +762,16 @@ public class GestorePrenotazione {
      * @param[in] data Il giorno della prima occorrenza.
      * @param[in] dataTermineSerie L'ultimo giorno della serie.
      *
-     * @pre data e dataTermineSerie non sono null.
+     * @pre data non è null.
      *
      * @throws DatiNonValidiException Se la data di termine precede quella iniziale o è successiva di oltre un anno.
      */
     private void validaDataTermine(LocalDate data, LocalDate dataTermineSerie) throws DatiNonValidiException {
-         
+        
+        if (dataTermineSerie == null) {
+            throw new DatiNonValidiException("La data di termine della serie è obbligatoria");
+        }
+        
         if (dataTermineSerie.isBefore(data)) {
             throw new DatiNonValidiException("La data di termine della serie non può precedere la data iniziale");
         }
