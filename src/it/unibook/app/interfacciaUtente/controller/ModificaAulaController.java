@@ -84,15 +84,17 @@ public class ModificaAulaController implements Initializable {
         String edificio = edificioField.getText();
         int piano;
         int capienza;
+        String campo = "Il piano";
         
         try {
             piano = Integer.parseInt(pianoField.getText().trim());
+            campo = "La capienza";
             capienza = Integer.parseInt(capienzaField.getText().trim());
         } catch (NumberFormatException ex) {
             Alert errore = new Alert(Alert.AlertType.ERROR);
             errore.setTitle("UniBook — Errore");
             errore.setHeaderText("Dati non validi");
-            errore.setContentText("Piano e capienza devono essere numeri interi.");
+            errore.setContentText(campo + " deve essere un numero intero.");
             errore.initOwner(modificaButton.getScene().getWindow());
             errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
             errore.getDialogPane().getStyleClass().add("alert-errore");
