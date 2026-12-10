@@ -1,24 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="450.0" styleClass="sfondo-form" stylesheets="@../../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.ModificaPrenotazioneController">
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="450.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.ModificaPrenotazioneController">
    <children>
-      <ImageView fitHeight="864.0" fitWidth="1536.0" pickOnBounds="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <image>
-            <Image url="@../../../../../../sfondoForm.png" />
-         </image>
-      </ImageView>
       <HBox alignment="CENTER_LEFT" layoutX="420.0" layoutY="130.0" prefHeight="62.0" style="-fx-background-radius: 16;" styleClass="form-header" AnchorPane.leftAnchor="420.0" AnchorPane.rightAnchor="420.0" AnchorPane.topAnchor="130.0">
          <children>
             <VBox spacing="10.0" style="-fx-border-radius: 10;">
@@ -124,4 +118,8 @@
          </children>
       </VBox>
    </children>
+   <styleClass>
+      <String fx:value="sfondo-form" />
+      <String fx:value="sfondo-pagina" />
+   </styleClass>
 </AnchorPane>

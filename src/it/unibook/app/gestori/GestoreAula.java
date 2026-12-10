@@ -43,7 +43,7 @@ public class GestoreAula {
      * @pre gestoreDati non è null.
      */
     public GestoreAula(GestoreDati gestoreDati) {
-        this.gestoreDati=gestoreDati;
+        this.gestoreDati = gestoreDati;
     }
     
     /**
@@ -60,7 +60,8 @@ public class GestoreAula {
      *
      * @post L'archivio non viene modificato.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, il codice non ha il formato AL seguito da cifre, 
+     *         il piano è negativo o la capienza non è positiva.
      * @throws ElementoDuplicatoException Se esiste già un'aula con lo stesso codice, anche se eliminata.
      */
     public void verificaInserimento(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException {
@@ -86,16 +87,13 @@ public class GestoreAula {
      * @param[in] edificio Edificio in cui si trova.
      * @param[in] piano Piano in cui si trova.
      * @param[in] capienza Numero di posti disponibili.
-     *
-     * @pre codice, nome ed edificio non sono null né vuoti.
-     * @pre capienza > 0.
-     * @pre Non deve esistere già un'aula con lo stesso codice.
      * 
      * @post La nuova aula viene aggiunta all'archivio.
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, il codice non ha il formato AL seguito da cifre, 
+     *         il piano è negativo o la capienza non è positiva.
      * @throws ElementoDuplicatoException Se esiste già un'aula con lo stesso codice, anche se eliminata.
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
@@ -131,7 +129,7 @@ public class GestoreAula {
      * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
      * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
      */
-    public void verificaModifica(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException{
+    public void verificaModifica(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException {
         if (codice == null || nome == null || edificio == null || codice.trim().isEmpty() || nome.trim().isEmpty() 
             || edificio.trim().isEmpty() || piano < 0 || capienza <= 0) {
             throw new DatiNonValidiException("Tutti i campi sono obbligatori");
@@ -154,10 +152,6 @@ public class GestoreAula {
      * @param[in] edificio Nuovo edificio.
      * @param[in] piano Nuovo piano.
      * @param[in] capienza Nuovo numero di posti.
-     *
-     * @pre codice identifica un'aula presente e non eliminata.
-     * @pre nome ed edificio non sono null né vuoti.
-     * @pre capienza > 0.
      * 
      * @post I dati dell'aula vengono aggiornati.
      * @post Le modifiche vengono salvate su file.
@@ -167,7 +161,7 @@ public class GestoreAula {
      * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
-    public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException{
+    public void modificaAula(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException, ArchivioException {
         verificaModifica(codice,nome,edificio,piano,capienza);
         
         Aula a = this.gestoreDati.getArchivio().getAule().get(codice.trim().toUpperCase());
@@ -232,9 +226,9 @@ public class GestoreAula {
      * @param[in] codice Codice dell'aula da eliminare.
      * @param[in] adesso Data e ora attuali, usate per controllare lo stato delle prenotazioni.
      *
-     * @pre Deve esistere un'aula non eliminata con il codice specificato.
-     * @pre L'aula non deve avere prenotazioni non ancora concluse.
+     * @pre codice non è null
      * @pre adesso non è null.
+     * 
      * @post L'aula viene segnata come eliminata.
      * @post L'aula rimane nell'archivio per conservare lo storico.
      * @post Le modifiche vengono salvate su file.
@@ -354,18 +348,14 @@ public class GestoreAula {
         
         List<Aula> disponibili = new ArrayList<>();
         for (Aula a : getAuleTotali()) {
-            // Prenotazione temporanea per testare la fascia oraria sull'aula 'a'
-            // (id = 0, docente = null, titolo/descrizione vuoti o null a seconda del costruttore)
-            Prenotazione candidata = new Prenotazione(0, 0, a, null, null, null, data, oraInizio, oraFine, data);
-            
             boolean occupata = false;
             for (Prenotazione p : this.gestoreDati.getArchivio().getPrenotazioni().values()) {
-                if (p.siSovrappone(candidata)) {
+                if (p.getAula().equals(a) && p.getData().equals(data)
+                        && oraInizio.isBefore(p.getOraFine()) && p.getOraInizio().isBefore(oraFine)) {
                     occupata = true;
                     break;
                 }
-            }
-
+            }   
             if (!occupata) {
                 disponibili.add(a);
             }

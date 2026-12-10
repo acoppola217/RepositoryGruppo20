@@ -8,18 +8,30 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.eccezioni.AutenticazioneException;
+import it.unibook.app.eccezioni.MaxTentativiSuperatiException;
 import it.unibook.app.gestori.GestoreAula;
 import it.unibook.app.gestori.GestoreAutenticazione;
 import it.unibook.app.gestori.GestoreDocente;
 import it.unibook.app.gestori.GestorePrenotazione;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class LoginController
@@ -48,7 +60,7 @@ public class LoginController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        passwordField.setOnAction(this::invioCredenziali);
     }    
 
     /**
@@ -60,6 +72,59 @@ public class LoginController implements Initializable {
      */
     @FXML
     private void invioCredenziali(ActionEvent event) {
+        String email = emailField.getText() != null ? emailField.getText().trim() : "";
+        String password = passwordField.getText() != null ? passwordField.getText() : "";
+
+        if (email.isEmpty() || password.isEmpty()) {
+            mostraErrore("Campi mancanti", "Inserisci sia l'indirizzo e-mail che la password.");
+            return;
+        }
+
+        if (gestoreAutenticazione == null) {
+            mostraErrore("Errore di sistema", "Gestore di autenticazione non inizializzato.");
+            return;
+        }
+
+        try {
+            gestoreAutenticazione.autentica(email, password);
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/HomepageView.fxml"));
+            Parent root = loader.load();
+
+            HomepageController homepageController = loader.getController();
+            homepageController.setGestori(gestoreAutenticazione, gestoreDocente, gestoreAula, gestorePrenotazione);
+
+            Scene scene = invioCredenzialiButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Homepage");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+
+        } catch (MaxTentativiSuperatiException e) {
+            emailField.setDisable(true);
+            passwordField.setDisable(true);
+            invioCredenzialiButton.setDisable(true);
+
+            mostraErrore("Accesso bloccato", e.getMessage());
+            
+            Platform.exit();
+
+        } catch (AutenticazioneException e) {
+            passwordField.clear();
+            passwordField.requestFocus();
+
+            mostraErrore("Credenziali non valide", e.getMessage());
+
+        } catch (IOException e) {
+            mostraErrore("Errore di caricamento", "Impossibile aprire la schermata principale.");
+        }
     }
     
     /**
@@ -72,6 +137,32 @@ public class LoginController implements Initializable {
      * @post Gli attributi interni dei gestori sono inizializzati e pronti per essere propagati alla Homepage.
      */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
+        this.gestoreAutenticazione = ga;
+        this.gestoreDocente = gd;
+        this.gestoreAula = gau;
+        this.gestorePrenotazione = gp;
+    }
+
+    /**
+     * @brief Mostra una finestra di dialogo di errore stilizzata sui toni del rosso.
+     * @param[in] intestazione Testo dell'intestazione dell'alert.
+     * @param[in] messaggio Testo descrittivo dell'errore.
+     * @post L'utente visualizza l'alert modale e attende la chiusura prima di proseguire.
+     */
+    private void mostraErrore(String intestazione, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        if (invioCredenzialiButton != null && invioCredenzialiButton.getScene() != null) {
+            alert.initOwner(invioCredenzialiButton.getScene().getWindow());
+        }
+        alert.setTitle("UniBook — Errore");
+        alert.setHeaderText(intestazione);
+        alert.setContentText(messaggio);
+
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+        dialogPane.getStyleClass().add("alert-errore");
+
+        alert.showAndWait();
     }
     
 }

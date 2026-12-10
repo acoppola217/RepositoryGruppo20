@@ -8,10 +8,22 @@
  */
 package it.unibook.app.main;
 
+import it.unibook.app.archivio.GestoreDati;
+import it.unibook.app.eccezioni.ArchivioException;
+import it.unibook.app.eccezioni.CredenzialiFileException;
+import it.unibook.app.entita.Credenziali;
+import it.unibook.app.gestori.GestoreAula;
+import it.unibook.app.gestori.GestoreAutenticazione;
+import it.unibook.app.gestori.GestoreDocente;
+import it.unibook.app.gestori.GestorePrenotazione;
+import it.unibook.app.interfacciaUtente.controller.LoginController;
+import java.io.File;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 /**
@@ -42,11 +54,51 @@ public class Main extends Application {
      */
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/it/unibook/app/interfacciaUtente/view/LoginView.fxml"));
-        
+        File fileDati = new File("archivio.dat");
+        File fileCredenziali = new File("credenziali.txt");
+        GestoreDati gestoreDati = new GestoreDati(fileDati, fileCredenziali);
+
+        Credenziali credenziali;
+        try {
+            credenziali = gestoreDati.leggiCredenziali();
+        } catch (CredenzialiFileException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("UniBook — Errore critico");
+            alert.setHeaderText("File delle credenziali non disponibile");
+            alert.setContentText("Impossibile leggere il file delle credenziali. Contattare il personale tecnico.");
+            alert.showAndWait();
+            Platform.exit();
+            return;
+        }
+
+        try {
+            gestoreDati.caricaArchivio();
+        } catch (ArchivioException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("UniBook — Errore critico");
+            alert.setHeaderText("Errore di caricamento dell'archivio");
+            alert.setContentText("Il file di archivio non è leggibile o non può essere inizializzato. L'applicazione verrà chiusa per evitare perdite di dati.");
+            alert.showAndWait();
+            Platform.exit();
+            return;
+        }
+
+        GestoreAutenticazione ga = new GestoreAutenticazione(credenziali);
+        GestoreDocente gd = new GestoreDocente(gestoreDati);
+        GestoreAula gau = new GestoreAula(gestoreDati);
+        GestorePrenotazione gp = new GestorePrenotazione(gestoreDati);
+
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/LoginView.fxml"));
+        Parent root = loader.load();
+
+        LoginController loginController = loader.getController();
+        loginController.setGestori(ga, gd, gau, gp);
+
         Scene scene = new Scene(root);
-        
+        scene.getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+        stage.setTitle("UniBook — Accesso");
         stage.setScene(scene);
+        stage.setMaximized(true);
         stage.show();
     }
 
