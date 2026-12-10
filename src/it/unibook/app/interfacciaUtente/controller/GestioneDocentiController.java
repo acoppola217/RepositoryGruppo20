@@ -9,20 +9,37 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.eccezioni.CancellazioneNegataException;
+import it.unibook.app.eccezioni.ElementoNonTrovatoException;
+import it.unibook.app.eccezioni.UniBookException;
 import it.unibook.app.entita.Docente;
 import it.unibook.app.gestori.GestoreAula;
 import it.unibook.app.gestori.GestoreAutenticazione;
 import it.unibook.app.gestori.GestoreDocente;
 import it.unibook.app.gestori.GestorePrenotazione;
+import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class GestioneDocentiController
@@ -64,78 +81,282 @@ public class GestioneDocentiController implements Initializable {
 
     /**
      * @brief Inizializza il controller alla creazione della scena FXML e configura le colonne della tabella dei docenti.
+     * 
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
-     * @post I controlli della vista sono inizializzati.
+     * 
+     * @post Le colonne della tabella sono collegate a nome, cognome ed e-mail del docente.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        
+        nomeColumn.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        cognomeColumn.setCellValueFactory(new PropertyValueFactory<>("cognome"));
+        emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
     }    
 
     /**
      * @brief Torna dalla schermata di gestione docenti alla Homepage.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante indietro.
+     * 
      * @post Viene visualizzata la schermata Homepage.
+     * 
      * @see HomepageController
      */
     @FXML
     private void daGestioneDocentiAHomepage(ActionEvent event) {
+        
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/HomepageView.fxml"));
+            Parent root = loader.load();
+            HomepageController controller = loader.getController();
+            controller.setGestori(this.gestoreAutenticazione, this.gestoreDocente, this.gestoreAula, this.gestorePrenotazione);
+
+            Scene scene = indietroButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Homepage");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+        } catch (IOException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");
+            errore.setContentText("Impossibile aprire la homepage.");
+            errore.initOwner(docentiTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+        }
     }
 
     /**
      * @brief Apre la schermata per registrare un nuovo docente.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante aggiungi.
+     * 
      * @post Viene caricata la vista di inserimento docente.
+     * 
      * @see InserisciDocenteController
      */
     @FXML
     private void aggiungiDocente(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/InserisciDocenteView.fxml"));
+            Parent root = loader.load();
+            InserisciDocenteController controller = loader.getController();
+            controller.setGestoreDocente(this.gestoreDocente);
+
+            Stage finestra = new Stage();
+            finestra.setTitle("UniBook — Aggiungi docente");
+            finestra.setScene(new Scene(root));
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.initOwner(aggiungiButton.getScene().getWindow());
+            finestra.setMaximized(true);
+            finestra.showAndWait();
+
+            docentiTable.getItems().setAll(this.gestoreDocente.getDocentiTotali());
+        } catch (IOException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di caricamento");
+            errore.setContentText("Impossibile aprire il modulo di inserimento docente.");
+            errore.initOwner(docentiTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+        }
     }
 
     /**
      * @brief Apre la schermata per modificare un docente selezionato nella tabella.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante modifica.
-     * @pre Un docente deve essere selezionato in docentiTable.
+     * 
      * @post Viene aperta la vista di modifica docente, a cui vengono passati gestoreDocente e il docente selezionato tramite setDocente.
+     * @post Se nessun docente è selezionato viene mostrato un avviso.
+     * 
      * @see ModificaDocenteController
      */
     @FXML
     private void modificaDocente(ActionEvent event) {
+        
+        Docente selezionato = docentiTable.getSelectionModel().getSelectedItem();
+        if (selezionato == null) {
+            Alert avviso = new Alert(Alert.AlertType.WARNING);
+            avviso.setTitle("UniBook — Attenzione");
+            avviso.setHeaderText("Nessun docente selezionato");
+            avviso.setContentText("Seleziona un docente dalla tabella prima di procedere alla modifica.");
+            avviso.initOwner(docentiTable.getScene().getWindow());
+            avviso.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            avviso.showAndWait();
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/ModificaDocenteView.fxml"));
+            Parent root = loader.load();
+            ModificaDocenteController controller = loader.getController();
+            controller.setGestoreDocente(this.gestoreDocente);
+            controller.setDocente(selezionato);
+
+            Stage finestra = new Stage();
+            finestra.setTitle("UniBook — Modifica docente");
+            finestra.setScene(new Scene(root));
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.initOwner(modificaButton.getScene().getWindow());
+            finestra.setMaximized(true);
+            finestra.showAndWait();
+
+            docentiTable.getItems().setAll(this.gestoreDocente.getDocentiTotali());
+        } catch (IOException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di caricamento");
+            errore.setContentText("Impossibile aprire il modulo di modifica docente.");
+            errore.initOwner(docentiTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+        }
     }
 
     /**
      * @brief Rimuove il docente selezionato nella tabella dal sistema previa conferma.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante elimina.
-     * @pre Un docente deve essere selezionato in docentiTable.
+     * 
      * @post Se il docente non ha prenotazioni in corso o future e l'operatore conferma, viene contrassegnato come eliminato e scompare dalla tabella.
      * @post Se ha prenotazioni in corso o future viene mostrato il motivo del rifiuto; se l'operatore annulla, l'archivio resta invariato.
+     * @post Se nessun docente è selezionato viene mostrato un avviso.
      */
     @FXML
     private void eliminaDocente(ActionEvent event) {
+        
+        Docente selezionato = docentiTable.getSelectionModel().getSelectedItem();
+        if (selezionato == null) {
+            Alert avviso = new Alert(Alert.AlertType.WARNING);
+            avviso.setTitle("UniBook — Attenzione");
+            avviso.setHeaderText("Nessun docente selezionato");
+            avviso.setContentText("Seleziona un docente dalla tabella prima di procedere all'eliminazione.");
+            avviso.initOwner(docentiTable.getScene().getWindow());
+            avviso.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            avviso.showAndWait();
+            return;
+        }
+
+        LocalDateTime adesso = LocalDateTime.now();
+        try {
+            this.gestoreDocente.verificaEliminazione(selezionato.getEmail(), adesso);
+        } catch (ElementoNonTrovatoException | CancellazioneNegataException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Eliminazione non consentita");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(docentiTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+            return;
+        }
+
+        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+        conferma.setTitle("UniBook — Conferma eliminazione");
+        conferma.setHeaderText("Eliminare il docente selezionato?");
+        conferma.setContentText("Docente: " + selezionato.getCognome() + " " + selezionato.getNome() + "\nE-mail: " + selezionato.getEmail());
+        conferma.initOwner(docentiTable.getScene().getWindow());
+        conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+        Optional<ButtonType> risposta = conferma.showAndWait();
+        if (!risposta.isPresent() || risposta.get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            this.gestoreDocente.eliminaDocente(selezionato.getEmail(), adesso);
+        } catch (UniBookException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di salvataggio");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(docentiTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+            return;
+        }
+
+        docentiTable.getItems().setAll(this.gestoreDocente.getDocentiTotali());
     }
 
     /**
      * @brief Filtra i docenti nella tabella in base a cognome o email inseriti.
+     * 
      * @param[in] event Evento generato dal clic sul pulsante ricerca.
+     * 
      * @pre gestoreDocente deve essere diverso da null.
+     * 
      * @post docentiTable viene aggiornata con i soli docenti che soddisfano i criteri di ricerca.
+     * @post Se nessun docente corrisponde alla ricerca viene mostrato il messaggio "Nessun docente trovato".
+     * @post Se cognome ed e-mail sono entrambi compilati viene mostrato un avviso e la tabella resta invariata.
      */
     @FXML
     private void ricercaDocenti(ActionEvent event) {
+        
+        String cognome = cognomeField.getText().trim();
+        String email = emailField.getText().trim();
+
+        if (!cognome.isEmpty() && !email.isEmpty()) {
+            Alert avviso = new Alert(Alert.AlertType.WARNING);
+            avviso.setTitle("UniBook — Attenzione");
+            avviso.setHeaderText("Troppi criteri di ricerca");
+            avviso.setContentText("Compila un solo campo di ricerca: cognome oppure e-mail.");
+            avviso.initOwner(docentiTable.getScene().getWindow());
+            avviso.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            avviso.showAndWait();
+            return;
+        }
+
+        String testo = cognome.isEmpty() ? email : cognome;
+        List<Docente> trovati = this.gestoreDocente.ricercaDocente(testo);
+        docentiTable.getItems().setAll(trovati);
+        if (trovati.isEmpty()) {
+            Alert info = new Alert(Alert.AlertType.INFORMATION);
+            info.setTitle("UniBook — Ricerca docenti");
+            info.setHeaderText("Nessun docente trovato");
+            info.setContentText("Nessun docente corrisponde al testo cercato.");
+            info.initOwner(docentiTable.getScene().getWindow());
+            info.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            info.showAndWait();
+        }
     }
     
     /**
      * @brief Imposta i riferimenti ai gestori della logica applicativa.
+     * 
      * @param[in] ga Gestore dell'autenticazione.
      * @param[in] gd Gestore dei docenti.
      * @param[in] gau Gestore delle aule.
      * @param[in] gp Gestore delle prenotazioni.
+     * 
      * @pre I gestori forniti devono essere istanze valide.
+     * 
      * @post I campi interni dei gestori sono valorizzati.
      * @post La tabella mostra l'elenco dei docenti non eliminati.
      */
-    public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
+    public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp) {
+        
+        this.gestoreAutenticazione = ga;
+        this.gestoreDocente = gd;
+        this.gestoreAula = gau;
+        this.gestorePrenotazione = gp;
+        docentiTable.getItems().setAll(this.gestoreDocente.getDocentiTotali());
     }
 
     /**
@@ -147,5 +368,36 @@ public class GestioneDocentiController implements Initializable {
      */
     @FXML
     private void logout(ActionEvent event) {
+        
+        this.gestoreAutenticazione.logout();
+        
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/LoginView.fxml"));
+            Parent root = loader.load();
+            LoginController controller = loader.getController();
+            controller.setGestori(this.gestoreAutenticazione, this.gestoreDocente, this.gestoreAula, this.gestorePrenotazione);
+
+            Scene scene = logoutButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Accesso");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+        } catch (IOException ex) {
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Errore di navigazione");
+            errore.setContentText("Impossibile tornare alla schermata di login.");
+            errore.initOwner(docentiTable.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
+        }
     }
 }
