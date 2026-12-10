@@ -55,7 +55,7 @@ public class GestoreDocente {
      *
      * @post L'archivio non viene modificato.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail non rispetta il formato iniziale.cognome@docenti.it.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail non ha un formato valido.
      * @throws ElementoDuplicatoException Se esiste già un docente con la stessa e-mail, anche se eliminato.
      */
     public void verificaInserimento(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException {
@@ -66,8 +66,8 @@ public class GestoreDocente {
             throw new DatiNonValidiException("Tutti i campi sono obbligatori");
         }
         
-        if (!email.trim().toLowerCase().matches("[a-z]\\.[a-z]+[0-9]*@docenti\\.it")) {
-            throw new DatiNonValidiException("L'e-mail deve avere il formato iniziale.cognome@docenti.it");
+        if (!email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
+            throw new DatiNonValidiException("L'e-mail non ha un formato valido");
         }
         
         if (this.gestoreDati.getArchivio().getDocenti().containsKey(email.trim().toLowerCase())) {
@@ -89,7 +89,7 @@ public class GestoreDocente {
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      * @post L'e-mail del docente viene memorizzata in minuscolo.
      * 
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail non rispetta il formato iniziale.cognome@docenti.it.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o l'e-mail non ha un formato valido.
      * @throws ElementoDuplicatoException Se esiste già un docente con la stessa e-mail, anche se eliminato.
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
