@@ -8,23 +8,40 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
+import it.unibook.app.eccezioni.DatiNonValidiException;
 import it.unibook.app.entita.Aula;
 import it.unibook.app.gestori.GestoreAula;
 import it.unibook.app.gestori.GestoreAutenticazione;
 import it.unibook.app.gestori.GestoreDocente;
 import it.unibook.app.gestori.GestorePrenotazione;
+import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class HomepageController
@@ -52,7 +69,7 @@ public class HomepageController implements Initializable {
     @FXML
     private TableColumn<Aula, Integer> pianoColumn; ///< Colonna del piano dell'aula disponibile.
     @FXML
-    private TableColumn<Aula, String> edificioColumn; ///< Colonna dell'edificio dell'aula disponibile.
+    private TableColumn<Aula, String> edificioColumn; ///< Colonna del edificio dell'aula disponibile.
     @FXML
     private TableColumn<Aula, Integer> capienzaColumn; ///< Colonna della capienza dell'aula disponibile.
     @FXML
@@ -78,8 +95,6 @@ public class HomepageController implements Initializable {
     private GestoreDocente gestoreDocente; ///< Gestore dei docenti.
     private GestoreAula gestoreAula; ///< Gestore delle aule.
     private GestorePrenotazione gestorePrenotazione; ///< Gestore delle prenotazioni.
-    
-    
 
     /**
      * @brief Inizializza il controller della Homepage e configura la tabella delle aule disponibili.
@@ -89,7 +104,11 @@ public class HomepageController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        codiceColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        nomeColumn.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        pianoColumn.setCellValueFactory(new PropertyValueFactory<>("piano"));
+        edificioColumn.setCellValueFactory(new PropertyValueFactory<>("edificio"));
+        capienzaColumn.setCellValueFactory(new PropertyValueFactory<>("capienza"));
     }    
 
     /**
@@ -101,6 +120,31 @@ public class HomepageController implements Initializable {
      */
     @FXML
     private void logout(ActionEvent event) {
+        if (gestoreAutenticazione != null) {
+            gestoreAutenticazione.logout();
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/LoginView.fxml"));
+            Parent root = loader.load();
+
+            LoginController loginController = loader.getController();
+            loginController.setGestori(gestoreAutenticazione, gestoreDocente, gestoreAula, gestorePrenotazione);
+
+            Scene scene = logoutButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Accesso");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile tornare alla schermata di login.");
+        }
     }
 
     /**
@@ -111,8 +155,29 @@ public class HomepageController implements Initializable {
      */
     @FXML
     private void daHomepageAGestioneDocenti(ActionEvent event) {
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/GestioneDocentiView.fxml"));
+            Parent root = loader.load();
 
+            GestioneDocentiController controller = loader.getController();
+            controller.setGestori(gestoreAutenticazione, gestoreDocente, gestoreAula, gestorePrenotazione);
+
+            Scene scene = gestioneDocentiButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Gestione Docenti");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile aprire la schermata Gestione Docenti.");
+        }
+    }
 
     /**
      * @brief Naviga dalla Homepage alla schermata di gestione delle prenotazioni.
@@ -122,17 +187,82 @@ public class HomepageController implements Initializable {
      */
     @FXML
     private void daHomepageAGestionePrenotazioni(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/GestionePrenotazioniView.fxml"));
+            Parent root = loader.load();
+
+            GestionePrenotazioniController controller = loader.getController();
+            controller.setGestori(gestoreAutenticazione, gestoreDocente, gestoreAula, gestorePrenotazione);
+
+            Scene scene = gestionePrenotazioniButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Gestione Prenotazioni");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile aprire la schermata Gestione Prenotazioni.");
+        }
     }
 
-
     /**
-     * @brief Apre la schermata di inserimento prenotazione, precompilando eventualmente i dati selezionati.
+     * @brief Apre la schermata di inserimento prenotazione nella stessa finestra, precompilando eventualmente i dati selezionati.
      * @param[in] event Evento generato dal clic sul pulsante prenota.
-     * @post Viene aperta la vista di inserimento prenotazione; se è selezionata un'aula, il form viene compilato tramite precompila.
+     * @post La scena corrente cambia in InserisciPrenotazione; se è selezionata un'aula, il form viene compilato tramite precompila.
      * @see InserisciPrenotazioneController
      */
     @FXML
     private void vaiAAggiungiPrenotazione(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/InserisciPrenotazioneView.fxml"));
+            Parent root = loader.load();
+
+            InserisciPrenotazioneController controller = loader.getController();
+            controller.setGestorePrenotazione(gestorePrenotazione);
+
+            Aula aulaSelezionata = auleDisponibiliTable.getSelectionModel().getSelectedItem();
+            if (aulaSelezionata != null) {
+                LocalDate dataRicerca = filtroData.getValue();
+                LocalTime inizioRicerca = null;
+                LocalTime fineRicerca = null;
+
+                DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("H:mm");
+                try {
+                    if (oraInizio.getText() != null && !oraInizio.getText().trim().isEmpty()) {
+                        inizioRicerca = LocalTime.parse(oraInizio.getText().trim(), timeFormatter);
+                    }
+                    if (oraFine.getText() != null && !oraFine.getText().trim().isEmpty()) {
+                        fineRicerca = LocalTime.parse(oraFine.getText().trim(), timeFormatter);
+                    }
+                } catch (DateTimeParseException ignored) {
+                    
+                }
+
+                controller.precompila(aulaSelezionata, dataRicerca, inizioRicerca, fineRicerca);
+            }
+
+            Scene scene = prenotaButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Nuova Prenotazione");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+
+        } catch (IOException e) {
+            mostraErrore("Errore di caricamento", "Impossibile aprire il modulo di inserimento prenotazione.");
+        }
     }
     
     /**
@@ -141,6 +271,18 @@ public class HomepageController implements Initializable {
      * @post Le label numDocentiLabel, numAuleLabel, numPrenotazioniTotaliLabel e numPrenotazioniGiornataLabel riflettono lo stato attuale del sistema.
      */
     private void aggiornaRiepilogo(){
+        if (gestoreDocente != null) {
+            numDocentiLabel.setText(String.valueOf(gestoreDocente.getDocentiTotali().size()));
+        }
+        if (gestoreAula != null) {
+            numAuleLabel.setText(String.valueOf(gestoreAula.getAuleTotali().size()));
+        }
+        if (gestorePrenotazione != null) {
+            List<?> inProgramma = gestorePrenotazione.getPrenotazioniInProgramma(LocalDateTime.now());
+            List<?> giornata = gestorePrenotazione.getPrenotazioniGiornata(LocalDate.now());
+            numPrenotazioniTotaliLabel.setText(String.valueOf(inProgramma != null ? inProgramma.size() : 0));
+            numPrenotazioniGiornataLabel.setText(String.valueOf(giornata != null ? giornata.size() : 0));
+        }
     }
     
     /**
@@ -153,6 +295,13 @@ public class HomepageController implements Initializable {
      * @post I gestori interni sono impostati e il riepilogo della dashboard è aggiornato.
      */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
+        this.gestoreAutenticazione = ga;
+        this.gestoreDocente = gd;
+        this.gestoreAula = gau;
+        this.gestorePrenotazione = gp;
+
+        aggiornaRiepilogo();
+        mostraAuleDisponibili(gestoreAula.getAuleLibereGiornata(LocalDate.now()), "Aule libere oggi");
     }
     
     /**
@@ -163,6 +312,8 @@ public class HomepageController implements Initializable {
      * @post auleDisponibiliTable contiene gli elementi di aule e auleLibereLabel mostra titolo.
      */
     private void mostraAuleDisponibili(List<Aula> aule, String titolo){
+        auleDisponibiliTable.setItems(FXCollections.observableArrayList(aule));
+        auleLibereLabel.setText(titolo);
     }
 
     /**
@@ -173,6 +324,28 @@ public class HomepageController implements Initializable {
      */
     @FXML
     private void daHomepageAGestioneAule(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/GestioneAuleView.fxml"));
+            Parent root = loader.load();
+
+            GestioneAuleController controller = loader.getController();
+            controller.setGestori(gestoreAutenticazione, gestoreDocente, gestoreAula, gestorePrenotazione);
+
+            Scene scene = gestioneAuleButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            stage.setTitle("UniBook — Gestione Aule");
+
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+        } catch (IOException e) {
+            mostraErrore("Errore di navigazione", "Impossibile aprire la schermata Gestione Aule.");
+        }
     }
 
     /**
@@ -184,5 +357,54 @@ public class HomepageController implements Initializable {
      */
     @FXML
     private void ricercaAuleDisponibili(ActionEvent event) {
+        LocalDate dataSelezionata = filtroData.getValue();
+        String inizioTesto = oraInizio.getText() != null ? oraInizio.getText().trim() : "";
+        String fineTesto = oraFine.getText() != null ? oraFine.getText().trim() : "";
+
+        if (dataSelezionata == null || inizioTesto.isEmpty() || fineTesto.isEmpty()) {
+            mostraErrore("Parametri di ricerca mancanti", "Seleziona una data e inserisci sia l'ora di inizio che l'ora di fine (formato HH:mm).");
+            return;
+        }
+
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("H:mm");
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        try {
+            LocalTime inizio = LocalTime.parse(inizioTesto, timeFormatter);
+            LocalTime fine = LocalTime.parse(fineTesto, timeFormatter);
+
+            List<Aula> libere = gestoreAula.ricercaAuleDisponibili(dataSelezionata, inizio, fine);
+            String titolo = "Aule libere il " + dataSelezionata.format(dateFormatter)
+                    + " dalle " + inizio.format(DateTimeFormatter.ofPattern("HH:mm"))
+                    + " alle " + fine.format(DateTimeFormatter.ofPattern("HH:mm"));
+            mostraAuleDisponibili(libere, titolo);
+
+        } catch (DateTimeParseException e) {
+            mostraErrore("Formato orario non valido", "Inserisci gli orari nel formato HH:mm (es. 09:00 e 11:00).");
+        } catch (DatiNonValidiException e) {
+            mostraErrore("Intervallo non valido", e.getMessage());
+        }
+    }
+
+    /**
+     * @brief Mostra una finestra di dialogo di errore stilizzata sui toni del rosso.
+     * @param[in] intestazione Testo dell'intestazione dell'alert.
+     * @param[in] messaggio Testo descrittivo dell'errore.
+     * @post L'utente visualizza l'alert modale e attende la chiusura prima di proseguire.
+     */
+    private void mostraErrore(String intestazione, String messaggio) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        if (auleDisponibiliTable != null && auleDisponibiliTable.getScene() != null) {
+            alert.initOwner(auleDisponibiliTable.getScene().getWindow());
+        }
+        alert.setTitle("UniBook — Errore");
+        alert.setHeaderText(intestazione);
+        alert.setContentText(messaggio);
+
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+        dialogPane.getStyleClass().add("alert-errore");
+
+        alert.showAndWait();
     }
 }

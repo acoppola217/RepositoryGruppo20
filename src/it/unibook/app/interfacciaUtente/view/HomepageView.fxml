@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.2769482884195193" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="680.0" prefWidth="1100.0" stylesheets="@../../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.HomepageController">
+<SplitPane dividerPositions="0.2769482884195193" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="680.0" prefWidth="1100.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.HomepageController">
   <items>
     <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="678.0" prefWidth="320.0" styleClass="sidebar">
          <children>
@@ -28,7 +28,7 @@
                      <children>
                         <ImageView fitHeight="68.0" fitWidth="240.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../logoNew.png" />
+                              <Image url="@img/logoNew.png" />
                            </image>
                         </ImageView>
                      </children>
@@ -161,11 +161,11 @@
                   <Font size="30.0" />
                </font>
             </Label>
-            <VBox layoutX="14.399999618530273" layoutY="227.0" maxWidth="-Infinity" prefWidth="700.0" spacing="15.0" styleClass="card" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="250.0">
+            <VBox spacing="15.0" styleClass="card" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="14.0" AnchorPane.topAnchor="220.0">
                <children>
-                  <HBox maxWidth="1.7976931348623157E308" prefHeight="43.0" prefWidth="718.0" spacing="10.0">
+                  <HBox maxWidth="1.7976931348623157E308" prefHeight="43.0" spacing="10.0">
                      <children>
-                        <Label fx:id="auleLibereLabel" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="48.0" prefWidth="146.0" text="Aule disponibili">
+                        <Label fx:id="auleLibereLabel" maxWidth="-Infinity" minHeight="-Infinity" prefHeight="48.0" text="Aule disponibili">
                            <HBox.margin>
                               <Insets left="3.0" top="5.0" />
                            </HBox.margin>
@@ -173,11 +173,8 @@
                               <Font size="13.0" />
                            </font>
                         </Label>
-                        <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                        <Region HBox.hgrow="ALWAYS" />
                         <VBox maxWidth="-Infinity" prefHeight="43.0" prefWidth="126.0" spacing="5.0">
-                           <HBox.margin>
-                              <Insets />
-                           </HBox.margin>
                            <children>
                               <Label text="Data" />
                               <DatePicker fx:id="filtroData" />
@@ -190,9 +187,6 @@
                                  <padding>
                                     <Insets right="20.0" />
                                  </padding>
-                                 <VBox.margin>
-                                    <Insets />
-                                 </VBox.margin>
                               </TextField>
                            </children>
                            <HBox.margin>
@@ -206,9 +200,6 @@
                                  <padding>
                                     <Insets right="20.0" />
                                  </padding>
-                                 <VBox.margin>
-                                    <Insets />
-                                 </VBox.margin>
                               </TextField>
                            </children>
                            <HBox.margin>
@@ -222,7 +213,7 @@
                         </Button>
                      </children>
                   </HBox>
-                  <TableView fx:id="auleDisponibiliTable" prefHeight="350.0" prefWidth="718.0">
+                  <TableView fx:id="auleDisponibiliTable" maxHeight="1.7976931348623157E308" VBox.vgrow="ALWAYS">
                     <columns>
                       <TableColumn fx:id="codiceColumn" editable="false" prefWidth="75.0" text="Codice" />
                       <TableColumn fx:id="nomeColumn" editable="false" prefWidth="75.0" text="Nome" />
@@ -234,12 +225,9 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                      </columnResizePolicy>
                   </TableView>
-                  <HBox alignment="BOTTOM_RIGHT">
-                     <VBox.margin>
-                        <Insets left="660.0" />
-                     </VBox.margin>
+                  <HBox alignment="CENTER_RIGHT">
                      <children>
-                        <Button fx:id="prenotaButton" alignment="TOP_RIGHT" contentDisplay="RIGHT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" onAction="#vaiAAggiungiPrenotazione" text="+ Prenota" />
+                        <Button fx:id="prenotaButton" mnemonicParsing="false" onAction="#vaiAAggiungiPrenotazione" text="+ Prenota" />
                      </children>
                   </HBox>
                </children>

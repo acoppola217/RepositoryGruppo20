@@ -732,3 +732,64 @@
     -fx-text-fill: #7CE3A1;
     -fx-font-size: 11.5px;
 }
+
+.sfondo-pagina {
+    -fx-background-image: url("img/sfondoForm.png");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Stile generale dell'Alert di errore */
+.dialog-pane.alert-errore {
+    -fx-background-color: #FFFFFF;
+    -fx-font-family: "Segoe UI", system-ui, sans-serif;
+    -fx-border-color: #F5C2C7;
+    -fx-border-width: 1px;
+}
+
+/* Header rosato chiaro: mantiene visibile l'icona con la X rossa di JavaFX! */
+.dialog-pane.alert-errore:header .header-panel {
+    -fx-background-color: #FBEDEC;
+    -fx-border-color: #F5C2C7;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 16px 20px;
+}
+
+/* Testo del titolo nell'header */
+.dialog-pane.alert-errore:header .header-panel .label {
+    -fx-text-fill: #842029;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Testo descrittivo del messaggio */
+.dialog-pane.alert-errore > .content.label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 14px;
+    -fx-padding: 20px;
+    -fx-line-spacing: 3px;
+}
+
+/* Barra inferiore dei bottoni */
+.dialog-pane.alert-errore > .button-bar > .container {
+    -fx-background-color: #FFF8F8;
+    -fx-padding: 12px 20px;
+    -fx-border-color: #F5C2C7;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* Bottone OK sui toni del rosso */
+.dialog-pane.alert-errore .button {
+    -fx-background-color: #B24A44;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 24px;
+    -fx-cursor: hand;
+}
+
+.dialog-pane.alert-errore .button:hover {
+    -fx-background-color: #923833;
+}

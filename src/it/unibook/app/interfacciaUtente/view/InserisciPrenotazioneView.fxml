@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
@@ -7,130 +8,134 @@
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="680.0" styleClass="sfondo-form" stylesheets="@../../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.InserisciPrenotazioneController">
+<StackPane alignment="CENTER" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.InserisciPrenotazioneController">
    <children>
-      <ImageView fitHeight="864.0" fitWidth="1536.0" pickOnBounds="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-         <image>
-            <Image url="@../../../../../../sfondoForm.png" />
-         </image>
-      </ImageView>
-      <HBox alignment="CENTER_LEFT" layoutX="420.0" layoutY="115.0" prefHeight="62.0" style="-fx-background-radius: 16;" styleClass="form-header" AnchorPane.leftAnchor="420.0" AnchorPane.rightAnchor="420.0" AnchorPane.topAnchor="115.0">
+      <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="720.0" spacing="18.0">
          <children>
-            <VBox spacing="8.0" style="-fx-border-radius: 10;">
+            <HBox alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" prefHeight="62.0" style="-fx-background-radius: 16;" styleClass="form-header">
                <children>
-                  <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Inserisci una Prenotazione">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Label>
-                  <Label style="-fx-opacity: 0.8; -fx-font-size: 12px;" text="Compila i dati per registrare una nuova prenotazione">
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Label>
-               </children>
-            </VBox>
-         </children>
-      </HBox>
-      <VBox alignment="CENTER" spacing="28.0" styleClass="card" AnchorPane.leftAnchor="420.0" AnchorPane.rightAnchor="420.0" AnchorPane.topAnchor="205.0">
-         <children>
-            <VBox spacing="16.0">
-               <children>
-                  <!-- Riga 1: Aula prenotata + Docente responsabile -->
-                  <HBox spacing="24.0">
+                  <VBox spacing="8.0" style="-fx-border-radius: 10;">
                      <children>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Aula prenotata" />
-                              <TextField fx:id="aulaField" maxWidth="1.7976931348623157E308" promptText="es. AL00" />
-                           </children>
-                        </VBox>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Docente responsabile" />
-                              <TextField fx:id="docenteField" maxWidth="1.7976931348623157E308" promptText="es. m.rossi@docenti.it" />
-                           </children>
-                        </VBox>
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Inserisci una Prenotazione">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Label>
+                        <Label style="-fx-opacity: 0.8; -fx-font-size: 12px;" text="Compila i dati per registrare una nuova prenotazione">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Label>
                      </children>
-                  </HBox>
-
-                  <!-- Riga 2: Tipo di attività + Denominazione attività -->
-                  <HBox spacing="24.0">
-                     <children>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Tipo di attività" />
-                              <ChoiceBox fx:id="tipoAttivita" maxWidth="1.7976931348623157E308" />
-                           </children>
-                        </VBox>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Denominazione attività" />
-                              <TextField fx:id="attivitaField" maxWidth="1.7976931348623157E308" promptText="es. Laurea" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-
-                  <!-- Riga 3: Data + Ora di inizio -->
-                  <HBox spacing="24.0">
-                     <children>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Data" />
-                              <DatePicker fx:id="data" maxWidth="1.7976931348623157E308" />
-                           </children>
-                        </VBox>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Ora di inizio" />
-                              <TextField fx:id="oraInizio" maxWidth="1.7976931348623157E308" promptText="es. 09:00" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-
-                  <!-- Riga 4: Data di fine + Ora di fine -->
-                  <HBox spacing="24.0">
-                     <children>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Data di fine" />
-                              <DatePicker fx:id="dataFine" maxWidth="1.7976931348623157E308" />
-                           </children>
-                        </VBox>
-                        <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
-                           <children>
-                              <Label text="Ora di fine" />
-                              <TextField fx:id="oraFine" maxWidth="1.7976931348623157E308" promptText="es. 11:00" />
-                           </children>
-                        </VBox>
-                     </children>
-                  </HBox>
-
-                  <!-- CheckBox Serie -->
-                  <CheckBox fx:id="checkSerie" mnemonicParsing="false" onAction="#creaSerieRicorrente" text="Crea una serie">
-                     <VBox.margin>
-                        <Insets top="4.0" />
-                     </VBox.margin>
-                  </CheckBox>
-               </children>
-            </VBox>
-
-            <HBox alignment="BOTTOM_RIGHT" spacing="10.0">
-               <children>
-                  <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaInserimento" prefHeight="38.0" prefWidth="90.0" text="Annulla" />
-                  <Button fx:id="invioButton" mnemonicParsing="false" onAction="#inviaInserimentoPrenotazione" prefHeight="38.0" prefWidth="175.0" styleClass="primario" text="+ Salva prenotazione" />
+                  </VBox>
                </children>
             </HBox>
+            <VBox alignment="CENTER" maxWidth="1.7976931348623157E308" spacing="28.0" styleClass="card">
+               <children>
+                  <VBox spacing="16.0">
+                     <children>
+                        <!-- Riga 1: Aula prenotata + Docente responsabile -->
+                        <HBox spacing="24.0">
+                           <children>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Aula prenotata" />
+                                    <TextField fx:id="aulaField" maxWidth="1.7976931348623157E308" promptText="es. AL00" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Docente responsabile" />
+                                    <TextField fx:id="docenteField" maxWidth="1.7976931348623157E308" promptText="es. m.rossi@docenti.it" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <!-- Riga 2: Tipo di attività + Denominazione attività -->
+                        <HBox spacing="24.0">
+                           <children>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Tipo di attività" />
+                                    <ChoiceBox fx:id="tipoAttivita" maxWidth="1.7976931348623157E308" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Denominazione attività" />
+                                    <TextField fx:id="attivitaField" maxWidth="1.7976931348623157E308" promptText="es. Laurea" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <!-- Riga 3: Data + Ora di inizio -->
+                        <HBox spacing="24.0">
+                           <children>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Data" />
+                                    <DatePicker fx:id="data" maxWidth="1.7976931348623157E308" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Ora di inizio" />
+                                    <TextField fx:id="oraInizio" maxWidth="1.7976931348623157E308" promptText="es. 09:00" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <!-- Riga 4: Data di fine + Ora di fine -->
+                        <HBox spacing="24.0">
+                           <children>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Data di fine" />
+                                    <DatePicker fx:id="dataFine" maxWidth="1.7976931348623157E308" />
+                                 </children>
+                              </VBox>
+                              <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Ora di fine" />
+                                    <TextField fx:id="oraFine" maxWidth="1.7976931348623157E308" promptText="es. 11:00" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <!-- CheckBox Serie -->
+                        <CheckBox fx:id="checkSerie" mnemonicParsing="false" onAction="#creaSerieRicorrente" text="Crea una serie">
+                           <VBox.margin>
+                              <Insets top="4.0" />
+                           </VBox.margin>
+                        </CheckBox>
+                     </children>
+                  </VBox>
+
+                  <HBox alignment="BOTTOM_RIGHT" spacing="10.0">
+                     <children>
+                        <Button fx:id="annullaButton" mnemonicParsing="false" onAction="#annullaInserimento" prefHeight="38.0" prefWidth="90.0" text="Annulla" />
+                        <Button fx:id="invioButton" mnemonicParsing="false" onAction="#inviaInserimentoPrenotazione" prefHeight="38.0" prefWidth="175.0" styleClass="primario" text="+ Salva prenotazione" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
          </children>
+         <StackPane.margin>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </StackPane.margin>
       </VBox>
    </children>
-</AnchorPane>
+   <styleClass>
+      <String fx:value="sfondo-form" />
+      <String fx:value="sfondo-pagina" />
+   </styleClass>
+</StackPane>

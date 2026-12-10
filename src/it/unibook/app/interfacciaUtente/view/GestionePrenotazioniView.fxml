@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="680.0" prefWidth="1100.0" styleClass="contenuto" stylesheets="@../../../../../style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.GestionePrenotazioniController">
+<AnchorPane id="AnchorPane" prefHeight="680.0" prefWidth="1100.0" styleClass="contenuto" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.GestionePrenotazioniController">
    <children>
       <!-- Header superiore -->
       <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" prefHeight="82.0" styleClass="form-header" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -23,7 +23,7 @@
                <children>
                   <ImageView fitHeight="41.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../../../logoNew.png" />
+                        <Image url="@img/logoNew.png" />
                      </image>
                   </ImageView>
                </children>
