@@ -68,7 +68,7 @@ public class GestoreAutenticazione {
         
         this.tentativiErrati++;
         if (this.tentativiErrati >= MAX_TENTATIVI) {
-            throw new MaxTentativiSuperatiException("Numero massimo di tentativi raggiunto: accesso bloccato");
+            throw new MaxTentativiSuperatiException("Numero massimo di tentativi raggiunto: l'applicazione verrà chiusa.");
         }
         throw new AutenticazioneException("E-mail o password non corrette. Tentativi rimasti: " + getTentativiResidui());
 
