@@ -30,11 +30,11 @@ public class Docente implements Serializable, Comparable<Docente> {
     /**
      * @brief Crea un nuovo docente.
      *
-     * @param[in] email E-mail univoca del docente (viene memorizzata in minuscolo). 
+     * @param[in] email E-mail univoca del docente. 
      * @param[in] nome Nome del docente.
      * @param[in] cognome Cognome del docente.
      *
-     * @pre email, nome e cognome non sono null né vuoti.
+     * @pre email, nome e cognome non sono null né vuoti; email è scritta in minuscolo.
      * @post Il docente viene creato con stato di eliminazione false.
      */
     public Docente(String email, String nome, String cognome) {
@@ -115,7 +115,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      * lo storico delle prenotazioni concluse, ma non può più prenotare.
      *
      * @param[in] eliminato true per indicare che il docente è stato eliminato.
-     * @see in GestoreDocente eliminaDocente(String email, LocalDateTime adesso)
+     * @see GestoreDocente#eliminaDocente
      */
     public void setEliminato(boolean eliminato) {
 
@@ -158,7 +158,7 @@ public class Docente implements Serializable, Comparable<Docente> {
     /**
      * @brief Confronta due docenti per stabilire il loro ordine.
      *
-     * Il confronto avviene prima per cognome, poi per nome e infine per e-mail.
+     * Il confronto avviene prima per cognome, poi per nome, senza distinguere maiuscole e minuscole, e infine per e-mail.
      *
      * @param[in] d Il docente con cui effettuare il confronto.
      * @return Un valore negativo, zero o positivo se questo docente precede, è uguale o segue d.

@@ -355,6 +355,7 @@
 
 .date-picker {
     -fx-background-color: transparent;
+    -fx-show-week-numbers: false;
 }
 
 .date-picker > .arrow-button {
@@ -443,6 +444,22 @@
 .date-picker-popup .today {
     -fx-border-color: ub-amber-light;
     -fx-border-radius: 8;
+}
+
+.date-picker-popup > .month-year-pane .spinner .button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 6 10 6 10;
+}
+
+.date-picker-popup > .month-year-pane .spinner .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+.date-picker-popup .selected:hover,
+.date-picker-popup .selected:focused {
+    -fx-background-color: ub-navy-light;
+    -fx-text-fill: #FFFFFF;
 }
 
 /* ===================================================================

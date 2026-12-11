@@ -274,7 +274,6 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] oraInizio La nuova ora di inizio.
      *
      * @pre oraInizio non è null.
-     * @pre oraInizio precede l'ora di fine attualmente impostata.
      * @post L'ora di inizio viene aggiornata.
      */
     public void setOraInizio(LocalTime oraInizio) {
@@ -289,7 +288,6 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @param[in] oraFine La nuova ora di fine.
      *
      * @pre oraFine non è null.
-     * @pre oraFine è successiva all'ora di inizio attualmente impostata.
      * @post L'ora di fine viene aggiornata.
      */
     public void setOraFine(LocalTime oraFine) {
