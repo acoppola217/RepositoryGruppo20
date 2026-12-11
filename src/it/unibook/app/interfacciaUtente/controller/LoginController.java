@@ -66,7 +66,11 @@ public class LoginController implements Initializable {
      * @brief Verifica le credenziali inserite e, in caso di esito positivo, apre la Homepage.
      * @param[in] event Evento generato dal clic sul pulsante di invio credenziali.
      * @pre gestoreAutenticazione non deve essere null; emailField e passwordField non devono essere vuoti.
-     * @post Se l'autenticazione ha successo, viene caricata la vista Homepage passando i gestori; altrimenti viene mostrato un messaggio di errore.
+     * 
+     * @post Se e-mail o password sono vuote viene mostrato un avviso e non viene conteggiato alcun tentativo.
+     * @post Se l'autenticazione ha successo, viene caricata la vista Homepage passando i gestori.
+     * @post Se le credenziali sono errate viene mostrato un messaggio con i tentativi residui; al terzo tentativo errato l'applicazione viene chiusa.
+     * 
      * @see HomepageController
      */
     @FXML
@@ -79,18 +83,6 @@ public class LoginController implements Initializable {
             errore.setTitle("UniBook — Errore");
             errore.setHeaderText("Campi mancanti");
             errore.setContentText("Inserisci sia l'indirizzo e-mail che la password.");
-            errore.initOwner(invioCredenzialiButton.getScene().getWindow());
-            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
-            errore.getDialogPane().getStyleClass().add("alert-errore");
-            errore.showAndWait();
-            return;
-        }
-
-        if (gestoreAutenticazione == null) {
-            Alert errore = new Alert(Alert.AlertType.ERROR);
-            errore.setTitle("UniBook — Errore");
-            errore.setHeaderText("Errore di sistema");
-            errore.setContentText("Gestore di autenticazione non inizializzato.");
             errore.initOwner(invioCredenzialiButton.getScene().getWindow());
             errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
             errore.getDialogPane().getStyleClass().add("alert-errore");

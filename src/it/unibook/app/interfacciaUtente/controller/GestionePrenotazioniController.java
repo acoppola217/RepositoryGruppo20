@@ -41,6 +41,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -102,6 +103,7 @@ public class GestionePrenotazioniController implements Initializable {
      * @brief Inizializza il controller alla creazione della scena FXML e configura le colonne della tabella delle prenotazioni.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
+     * @post Quando l'operatore scrive in uno dei due campi di ricerca, l'altro viene svuotato.
      * @post I componenti della tabella e i filtri sono inizializzati.
      */
     @Override
@@ -130,7 +132,14 @@ public class GestionePrenotazioniController implements Initializable {
 
         attivitaColumn.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         nomeAttivitaColumn.setCellValueFactory(new PropertyValueFactory<>("nome"));
-        dataColumn.setCellValueFactory(new PropertyValueFactory<>("data"));
+        dataColumn.setCellFactory(colonna -> new TableCell<Prenotazione, LocalDate>() {
+            @Override
+            protected void updateItem(LocalDate data, boolean vuota) {
+                super.updateItem(data, vuota);
+                setText(vuota || data == null ? null : data.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+            }
+        });
+
         oraInizioColumn.setCellValueFactory(new PropertyValueFactory<>("oraInizio"));
         oraFineColumn.setCellValueFactory(new PropertyValueFactory<>("oraFine"));
 
@@ -158,6 +167,18 @@ public class GestionePrenotazioniController implements Initializable {
             },
             prenotazioniTable.getSelectionModel().selectedItemProperty())
         );
+        
+        aulaField.textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (!nuovo.isEmpty()) {
+                docenteField.clear();
+            }
+        });
+        
+        docenteField.textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (!nuovo.isEmpty()) {
+                aulaField.clear();
+            }
+        });
     }    
 
     /**
@@ -177,6 +198,8 @@ public class GestionePrenotazioniController implements Initializable {
 
             Scene scene = aggiungiButton.getScene();
             Stage stage = (Stage) scene.getWindow();
+            root.setUserData(scene.getRoot());
+            root.getProperties().put("titolo", stage.getTitle());
             stage.setTitle("UniBook — Nuova Prenotazione");
 
             root.setOpacity(0.0);
@@ -288,6 +311,8 @@ public class GestionePrenotazioniController implements Initializable {
 
             Scene scene = modificaButton.getScene();
             Stage stage = (Stage) scene.getWindow();
+            root.setUserData(scene.getRoot());
+            root.getProperties().put("titolo", stage.getTitle());
             stage.setTitle("UniBook — Modifica Prenotazione");
 
             root.setOpacity(0.0);
@@ -390,6 +415,7 @@ public class GestionePrenotazioniController implements Initializable {
      * @param[in] event Evento generato dal clic sul pulsante ricerca.
      * @pre gestorePrenotazione deve essere diverso da null.
      * @post prenotazioniTable visualizza esclusivamente le prenotazioni corrispondenti ai criteri.
+     * @post Se la ricerca è avviata dall'operatore e non trova risultati, viene mostrato il messaggio "Nessuna prenotazione trovata".
      */
     @FXML
     private void ricercaPrenotazioni(ActionEvent event) {
@@ -401,28 +427,25 @@ public class GestionePrenotazioniController implements Initializable {
         String filtroDocente = (docenteField.getText() != null) ? docenteField.getText().trim() : "";
 
         List<Prenotazione> risultati;
-        if (filtroAula.isEmpty() && filtroDocente.isEmpty()) {
-            risultati = gestorePrenotazione.getPrenotazioniTotali();
-        } else if (!filtroAula.isEmpty() && filtroDocente.isEmpty()) {
+        if (!filtroAula.isEmpty()) {
             risultati = gestorePrenotazione.ricercaPerAula(filtroAula);
-        } else if (filtroAula.isEmpty()) {
+        } else if (!filtroDocente.isEmpty()) {
             risultati = gestorePrenotazione.ricercaPerDocente(filtroDocente);
         } else {
-            List<Prenotazione> perAula = gestorePrenotazione.ricercaPerAula(filtroAula);
-            String docenteLower = filtroDocente.toLowerCase();
-            risultati = new ArrayList<>();
-            if (perAula != null) {
-                for (Prenotazione p : perAula) {
-                    if (p.getDocente() != null && p.getDocente().getEmail().toLowerCase().contains(docenteLower)) {
-                        risultati.add(p);
-                    }
-                }
-            }
+            risultati = gestorePrenotazione.getPrenotazioniTotali();
         }
 
-        prenotazioniTable.setItems(FXCollections.observableArrayList(
-                risultati != null ? risultati : new ArrayList<>()
-        ));
+        prenotazioniTable.setItems(FXCollections.observableArrayList(risultati));
+
+        if (event != null && risultati.isEmpty() && !(filtroAula.isEmpty() && filtroDocente.isEmpty())) {
+            Alert info = new Alert(Alert.AlertType.INFORMATION);
+            info.setTitle("UniBook — Ricerca prenotazioni");
+            info.setHeaderText("Nessuna prenotazione trovata");
+            info.setContentText("Nessuna prenotazione corrisponde al criterio di ricerca.");
+            info.initOwner(prenotazioniTable.getScene().getWindow());
+            info.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            info.showAndWait();
+        }
     }
     
     /**

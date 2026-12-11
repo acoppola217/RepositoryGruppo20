@@ -110,6 +110,8 @@ public class HomepageController implements Initializable {
         pianoColumn.setCellValueFactory(new PropertyValueFactory<>("piano"));
         edificioColumn.setCellValueFactory(new PropertyValueFactory<>("edificio"));
         capienzaColumn.setCellValueFactory(new PropertyValueFactory<>("capienza"));
+        auleDisponibiliTable.setPlaceholder(new Label("Nessuna aula disponibile"));
+
 
         InvalidationListener ripristino = osservabile -> {
             boolean campiVuoti = filtroData.getValue() == null
@@ -133,9 +135,8 @@ public class HomepageController implements Initializable {
      */
     @FXML
     private void logout(ActionEvent event) {
-        if (gestoreAutenticazione != null) {
-            gestoreAutenticazione.logout();
-        }
+        gestoreAutenticazione.logout();
+        
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/LoginView.fxml"));
             Parent root = loader.load();
@@ -283,6 +284,8 @@ public class HomepageController implements Initializable {
 
             Scene scene = prenotaButton.getScene();
             Stage stage = (Stage) scene.getWindow();
+            root.setUserData(scene.getRoot());
+            root.getProperties().put("titolo", stage.getTitle());
             stage.setTitle("UniBook — Nuova Prenotazione");
 
             root.setOpacity(0.0);
@@ -312,18 +315,12 @@ public class HomepageController implements Initializable {
      * @post Le label numDocentiLabel, numAuleLabel, numPrenotazioniTotaliLabel e numPrenotazioniGiornataLabel riflettono lo stato attuale del sistema.
      */
     private void aggiornaRiepilogo(){
-        if (gestoreDocente != null) {
-            numDocentiLabel.setText(String.valueOf(gestoreDocente.getDocentiTotali().size()));
-        }
-        if (gestoreAula != null) {
-            numAuleLabel.setText(String.valueOf(gestoreAula.getAuleTotali().size()));
-        }
-        if (gestorePrenotazione != null) {
-            List<?> inProgramma = gestorePrenotazione.getPrenotazioniInProgramma(LocalDateTime.now());
-            List<?> giornata = gestorePrenotazione.getPrenotazioniGiornata(LocalDate.now());
-            numPrenotazioniTotaliLabel.setText(String.valueOf(inProgramma != null ? inProgramma.size() : 0));
-            numPrenotazioniGiornataLabel.setText(String.valueOf(giornata != null ? giornata.size() : 0));
-        }
+        numDocentiLabel.setText(String.valueOf(gestoreDocente.getDocentiTotali().size()));
+        numAuleLabel.setText(String.valueOf(gestoreAula.getAuleTotali().size()));
+        List<?> inProgramma = gestorePrenotazione.getPrenotazioniInProgramma(LocalDateTime.now());
+        List<?> giornata = gestorePrenotazione.getPrenotazioniGiornata(LocalDate.now());
+        numPrenotazioniTotaliLabel.setText(String.valueOf(inProgramma != null ? inProgramma.size() : 0));
+        numPrenotazioniGiornataLabel.setText(String.valueOf(giornata != null ? giornata.size() : 0));
     }
     
     /**
