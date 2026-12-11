@@ -112,14 +112,15 @@ public class HomepageController implements Initializable {
         capienzaColumn.setCellValueFactory(new PropertyValueFactory<>("capienza"));
 
         InvalidationListener ripristino = osservabile -> {
-            boolean campiVuoti = filtroData.getValue() == null
+            boolean campiVuoti = filtroData.getEditor().getText().trim().isEmpty()
                     && oraInizio.getText().trim().isEmpty()
                     && oraFine.getText().trim().isEmpty();
             if (campiVuoti && gestoreAula != null) {
+                filtroData.setValue(null);
                 mostraAuleDisponibili(gestoreAula.getAuleLibereGiornata(LocalDate.now()), "Aule libere oggi");
             }
         };
-        filtroData.valueProperty().addListener(ripristino);
+        filtroData.getEditor().textProperty().addListener(ripristino);
         oraInizio.textProperty().addListener(ripristino);
         oraFine.textProperty().addListener(ripristino);
     }    
@@ -406,6 +407,9 @@ public class HomepageController implements Initializable {
      */
     @FXML
     private void ricercaAuleDisponibili(ActionEvent event) {
+        if (filtroData.getEditor().getText().trim().isEmpty()) {
+            filtroData.setValue(null);
+        }
         LocalDate dataSelezionata = filtroData.getValue();
         String inizioTesto = oraInizio.getText() != null ? oraInizio.getText().trim() : "";
         String fineTesto = oraFine.getText() != null ? oraFine.getText().trim() : "";
@@ -419,7 +423,7 @@ public class HomepageController implements Initializable {
             Alert errore = new Alert(Alert.AlertType.ERROR);
             errore.setTitle("UniBook — Errore");
             errore.setHeaderText("Parametri di ricerca mancanti");
-            errore.setContentText("Seleziona una data e inserisci sia l'ora di inizio che l'ora di fine (formato HH:mm).");
+            errore.setContentText("Inserisci la data, l'ora di inizio e l'ora di fine.");
             errore.initOwner(auleDisponibiliTable.getScene().getWindow());
             errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
             errore.getDialogPane().getStyleClass().add("alert-errore");
