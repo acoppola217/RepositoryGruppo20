@@ -413,11 +413,11 @@ public class HomepageController implements Initializable {
         try {
             LocalTime inizio = LocalTime.parse(inizioTesto, timeFormatter);
             LocalTime fine = LocalTime.parse(fineTesto, timeFormatter);
-
+    
             List<Aula> libere = gestoreAula.ricercaAuleDisponibili(dataSelezionata, inizio, fine);
             String titolo = "Aule libere il " + dataSelezionata.format(dateFormatter)
-                    + " dalle " + inizio.format(DateTimeFormatter.ofPattern("HH:mm"))
-                    + " alle " + fine.format(DateTimeFormatter.ofPattern("HH:mm"));
+                + " dalle " + inizio.format(DateTimeFormatter.ofPattern("HH:mm"))
+                + " alle " + fine.format(DateTimeFormatter.ofPattern("HH:mm"));
             mostraAuleDisponibili(libere, titolo);
 
         } catch (DateTimeParseException e) {

@@ -1,2 +1,2 @@
-email=operatore
+email=operatore@unisa.it
 password=123
