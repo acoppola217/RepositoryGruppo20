@@ -24,6 +24,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.animation.FadeTransition;
+import javafx.beans.InvalidationListener;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -100,6 +101,7 @@ public class HomepageController implements Initializable {
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
      * @post I componenti grafici della dashboard sono inizializzati.
+     * @post Quando data, ora di inizio e ora di fine vengono svuotate, la tabella torna a mostrare le aule libere di oggi.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -108,6 +110,18 @@ public class HomepageController implements Initializable {
         pianoColumn.setCellValueFactory(new PropertyValueFactory<>("piano"));
         edificioColumn.setCellValueFactory(new PropertyValueFactory<>("edificio"));
         capienzaColumn.setCellValueFactory(new PropertyValueFactory<>("capienza"));
+
+        InvalidationListener ripristino = osservabile -> {
+            boolean campiVuoti = filtroData.getValue() == null
+                    && oraInizio.getText().trim().isEmpty()
+                    && oraFine.getText().trim().isEmpty();
+            if (campiVuoti && gestoreAula != null) {
+                mostraAuleDisponibili(gestoreAula.getAuleLibereGiornata(LocalDate.now()), "Aule libere oggi");
+            }
+        };
+        filtroData.valueProperty().addListener(ripristino);
+        oraInizio.textProperty().addListener(ripristino);
+        oraFine.textProperty().addListener(ripristino);
     }    
 
     /**
@@ -387,6 +401,7 @@ public class HomepageController implements Initializable {
      * @param[in] event Evento generato dal clic sul pulsante ricerca.
      * @pre gestoreAula non è null.
      * @post Se data e orari sono validi, auleDisponibiliTable contiene le aule libere nell'intervallo richiesto e auleLibereLabel indica data e fascia oraria.
+     * @post Se data e orari sono vuoti, auleDisponibiliTable torna a mostrare le aule libere di oggi.
      * @post Altrimenti viene mostrato un messaggio di errore e la tabella resta invariata.
      */
     @FXML
@@ -394,6 +409,11 @@ public class HomepageController implements Initializable {
         LocalDate dataSelezionata = filtroData.getValue();
         String inizioTesto = oraInizio.getText() != null ? oraInizio.getText().trim() : "";
         String fineTesto = oraFine.getText() != null ? oraFine.getText().trim() : "";
+        
+        if (dataSelezionata == null && inizioTesto.isEmpty() && fineTesto.isEmpty()) {
+            mostraAuleDisponibili(gestoreAula.getAuleLibereGiornata(LocalDate.now()), "Aule libere oggi");
+            return;
+        }
 
         if (dataSelezionata == null || inizioTesto.isEmpty() || fineTesto.isEmpty()) {
             Alert errore = new Alert(Alert.AlertType.ERROR);
