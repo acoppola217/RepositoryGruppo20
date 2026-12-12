@@ -50,7 +50,17 @@
     nbproject/build-impl.xml and nbproject/jfx-impl.xml.
 
     -->
-    <target name="jfx-deployment">
-        <echo message="Deployment JavaFX saltato"/>
+    <target name="-jfx-copylibs" depends="init,compile,-pre-pre-jar,-pre-jar">
+    <echo message="Nessuna libreria da copiare."/>
+    </target>
+    
+        <target name="test" depends="init,compile,compile-test">
+        <java jar="${basedir}/tools/junit-platform-console-standalone-1.11.4.jar" fork="true" failonerror="true">
+            <arg value="execute"/>
+            <arg value="-cp"/>
+            <arg value="${build.classes.dir}${path.separator}${build.test.classes.dir}"/>
+            <arg value="--scan-classpath"/>
+            <arg value="--disable-ansi-colors"/>
+        </java>
     </target>
 </project>
