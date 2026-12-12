@@ -23,6 +23,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -103,6 +104,7 @@ public class GestionePrenotazioniController implements Initializable {
      * @brief Inizializza il controller alla creazione della scena FXML e configura le colonne della tabella delle prenotazioni.
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
+     * @post La colonna della ricorrenza mostra la data dell'ultima occorrenza
      * @post Quando l'operatore scrive in uno dei due campi di ricerca, l'altro viene svuotato.
      * @post I componenti della tabella e i filtri sono inizializzati.
      */
@@ -149,8 +151,9 @@ public class GestionePrenotazioniController implements Initializable {
         ricorrenzaColumn.setCellValueFactory(cellData -> {
             Prenotazione p = cellData.getValue();
             if (p.isRicorrente() && p.getDataTermineSerie() != null) {
-                String fine = p.getDataTermineSerie().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
-                return new SimpleStringProperty("Fino al " + fine);
+                long settimane = ChronoUnit.WEEKS.between(p.getData(), p.getDataTermineSerie());
+                LocalDate ultima = p.getData().plusWeeks(settimane);
+                return new SimpleStringProperty("Fino al " + ultima.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
             }
             return new SimpleStringProperty("Singola");
         });

@@ -18,6 +18,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
+import java.util.Locale;
 import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.FadeTransition;
@@ -81,7 +83,7 @@ public class InserisciPrenotazioneController implements Initializable {
         
         tipoAttivita.getItems().setAll(TipoAttivita.values());
         dataFine.setDisable(true);
-        
+         
     }    
 
     /**
@@ -90,6 +92,7 @@ public class InserisciPrenotazioneController implements Initializable {
      * @pre gestorePrenotazione non deve essere null.
      * @post Se i dati sono validi, non ci sono sovrapposizioni e l'operatore conferma, la prenotazione (o la serie) viene salvata e la finestra viene chiusa.
      * @post Altrimenti viene mostrato un messaggio di errore e la finestra resta aperta con i dati inseriti.
+     * @post Per una serie, la conferma indica il numero di occorrenze e la data dell'ultima.
      */
     @FXML
     private void inviaInserimentoPrenotazione(ActionEvent event) {
@@ -126,7 +129,15 @@ public class InserisciPrenotazioneController implements Initializable {
                 conferma.initOwner(invioButton.getScene().getWindow());
                 conferma.setTitle("UniBook — Conferma");
                 conferma.setHeaderText(serie ? "Registrare la serie di prenotazioni?" : "Registrare la prenotazione?");
-                conferma.setContentText("Attività: " + nome.trim() + "\nData: " + giorno.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                
+                String riepilogo = "Attività: " + nome.trim() + "\nData: " + giorno.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+                if (serie) {
+                    long settimane = ChronoUnit.WEEKS.between(giorno, termine);
+                    riepilogo += "\nOccorrenze: " + (settimane + 1) + ", l'ultima "
+                            + giorno.plusWeeks(settimane).format(DateTimeFormatter.ofPattern("EEEE dd/MM/yyyy", Locale.ITALIAN));
+                }
+                conferma.setContentText(riepilogo);
+                
                 conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
                 Optional<ButtonType> risposta = conferma.showAndWait();
                 
