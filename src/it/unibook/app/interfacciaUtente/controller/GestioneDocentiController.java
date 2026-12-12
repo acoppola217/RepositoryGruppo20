@@ -86,6 +86,7 @@ public class GestioneDocentiController implements Initializable {
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
      * 
      * @post Le colonne della tabella sono collegate a nome, cognome ed e-mail del docente.
+     * @post I pulsanti modifica ed elimina sono attivi solo quando è selezionato un docente.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -93,6 +94,8 @@ public class GestioneDocentiController implements Initializable {
         nomeColumn.setCellValueFactory(new PropertyValueFactory<>("nome"));
         cognomeColumn.setCellValueFactory(new PropertyValueFactory<>("cognome"));
         emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
+        modificaButton.disableProperty().bind(docentiTable.getSelectionModel().selectedItemProperty().isNull());
+        eliminaButton.disableProperty().bind(docentiTable.getSelectionModel().selectedItemProperty().isNull());
     }    
 
     /**
@@ -180,8 +183,9 @@ public class GestioneDocentiController implements Initializable {
      * 
      * @param[in] event Evento generato dal clic sul pulsante modifica.
      * 
+     * @pre Un docente è selezionato in docentiTable.
+     * 
      * @post Viene aperta la vista di modifica docente, a cui vengono passati gestoreDocente e il docente selezionato tramite setDocente.
-     * @post Se nessun docente è selezionato viene mostrato un avviso.
      * 
      * @see ModificaDocenteController
      */
@@ -189,16 +193,6 @@ public class GestioneDocentiController implements Initializable {
     private void modificaDocente(ActionEvent event) {
         
         Docente selezionato = docentiTable.getSelectionModel().getSelectedItem();
-        if (selezionato == null) {
-            Alert avviso = new Alert(Alert.AlertType.WARNING);
-            avviso.setTitle("UniBook — Attenzione");
-            avviso.setHeaderText("Nessun docente selezionato");
-            avviso.setContentText("Seleziona un docente dalla tabella prima di procedere alla modifica.");
-            avviso.initOwner(docentiTable.getScene().getWindow());
-            avviso.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
-            avviso.showAndWait();
-            return;
-        }
 
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unibook/app/interfacciaUtente/view/ModificaDocenteView.fxml"));
@@ -233,25 +227,16 @@ public class GestioneDocentiController implements Initializable {
      * 
      * @param[in] event Evento generato dal clic sul pulsante elimina.
      * 
+     * @pre Un docente è selezionato in docentiTable.
+     * 
      * @post Se il docente non ha prenotazioni in corso o future e l'operatore conferma, viene contrassegnato come eliminato e scompare dalla tabella.
      * @post Se ha prenotazioni in corso o future viene mostrato il motivo del rifiuto; se l'operatore annulla, l'archivio resta invariato.
-     * @post Se nessun docente è selezionato viene mostrato un avviso.
      */
     @FXML
     private void eliminaDocente(ActionEvent event) {
         
         Docente selezionato = docentiTable.getSelectionModel().getSelectedItem();
-        if (selezionato == null) {
-            Alert avviso = new Alert(Alert.AlertType.WARNING);
-            avviso.setTitle("UniBook — Attenzione");
-            avviso.setHeaderText("Nessun docente selezionato");
-            avviso.setContentText("Seleziona un docente dalla tabella prima di procedere all'eliminazione.");
-            avviso.initOwner(docentiTable.getScene().getWindow());
-            avviso.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
-            avviso.showAndWait();
-            return;
-        }
-
+        
         LocalDateTime adesso = LocalDateTime.now();
         try {
             this.gestoreDocente.verificaEliminazione(selezionato.getEmail(), adesso);
