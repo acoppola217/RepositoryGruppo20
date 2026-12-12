@@ -132,11 +132,14 @@ public class GestionePrenotazioniController implements Initializable {
 
         attivitaColumn.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         nomeAttivitaColumn.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        
+        dataColumn.setCellValueFactory(new PropertyValueFactory<>("data"));
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         dataColumn.setCellFactory(colonna -> new TableCell<Prenotazione, LocalDate>() {
             @Override
             protected void updateItem(LocalDate data, boolean vuota) {
                 super.updateItem(data, vuota);
-                setText(vuota || data == null ? null : data.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                setText(vuota || data == null ? null : data.format(formatter));
             }
         });
 

@@ -23,12 +23,18 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
+import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -60,6 +66,33 @@ public class LoginController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         passwordField.setOnAction(this::invioCredenziali);
+        
+        Platform.runLater(() -> {
+            Node loginCard = invioCredenzialiButton.getParent();
+
+            Node nodoCorrente = loginCard;
+            while (nodoCorrente != null && !(nodoCorrente instanceof SplitPane)) {
+                nodoCorrente = nodoCorrente.getParent();
+            }
+
+            if (nodoCorrente instanceof SplitPane) {
+                SplitPane splitPane = (SplitPane) nodoCorrente;
+                AnchorPane leftPane = (AnchorPane) splitPane.getItems().get(0);
+                VBox outerLeftVBox = (VBox) leftPane.getChildren().get(0);
+                Node brandBox = outerLeftVBox.getChildren().get(0);
+
+                Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+                double scaleX = screenBounds.getWidth() / 1100.0;
+                double scaleY = screenBounds.getHeight() / 680.0;
+                double scale = Math.min(scaleX, scaleY);
+
+                brandBox.setScaleX(scale);
+                brandBox.setScaleY(scale);
+
+                loginCard.setScaleX(scale);
+                loginCard.setScaleY(scale);
+            }
+        });
     }    
 
     /**
