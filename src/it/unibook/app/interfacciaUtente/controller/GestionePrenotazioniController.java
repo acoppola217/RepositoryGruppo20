@@ -23,7 +23,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -439,7 +438,8 @@ public class GestionePrenotazioniController implements Initializable {
         }
 
         prenotazioniTable.setItems(FXCollections.observableArrayList(risultati));
-
+        prenotazioniTable.refresh();
+        
         if (event != null && risultati.isEmpty() && !(filtroAula.isEmpty() && filtroDocente.isEmpty())) {
             Alert info = new Alert(Alert.AlertType.INFORMATION);
             info.setTitle("UniBook — Ricerca prenotazioni");
