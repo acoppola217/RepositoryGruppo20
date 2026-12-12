@@ -287,7 +287,7 @@ public class GestorePrenotazione {
             throw new ElementoNonTrovatoException("Nessun docente trovato con questa e-mail");
         }
         
-        Prenotazione candidata = new Prenotazione(id, 0 , aula, docente, tipo, nome.trim(), data, oraInizio, oraFine, null);
+        Prenotazione candidata = new Prenotazione(0, 0 , aula, docente, tipo, nome.trim(), data, oraInizio, oraFine, null);
         List<Prenotazione> candidate = new ArrayList<>();
         candidate.add(candidata);
         Set<Integer> idEsclusi = new HashSet<>();
