@@ -8,7 +8,6 @@
  */
 package it.unibook.app.interfacciaUtente.controller;
 
-import com.sun.javafx.stage.StageHelper;
 import it.unibook.app.eccezioni.UniBookException;
 import it.unibook.app.entita.Aula;
 import it.unibook.app.entita.TipoAttivita;
@@ -175,10 +174,9 @@ public class InserisciPrenotazioneController implements Initializable {
     @FXML
     private void annullaInserimento(ActionEvent event) {
         
-        Parent precedente = (Parent) annullaButton.getUserData();
-        String titolo = (String) annullaButton.getProperties().get("titolo");
-
         Scene scene = annullaButton.getScene();
+        Parent precedente = (Parent) scene.getRoot().getUserData();
+        String titolo = (String) scene.getRoot().getProperties().get("titolo");
         precedente.setOpacity(0.0);
         scene.setRoot(precedente);
         ((Stage) scene.getWindow()).setTitle(titolo);
@@ -229,17 +227,6 @@ public class InserisciPrenotazioneController implements Initializable {
     public void setGestorePrenotazione(GestorePrenotazione gp){
         
         this.gestorePrenotazione = gp;
-
-        for (Stage s : StageHelper.getStages()) {
-            
-            if (s.isShowing()) {
-                
-                annullaButton.setUserData(s.getScene().getRoot());
-                annullaButton.getProperties().put("titolo", s.getTitle());
-                
-            }
-            
-        }
         
     }
     

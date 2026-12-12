@@ -72,8 +72,10 @@ public class InserisciDocenteController implements Initializable {
     /**
      * @brief Acquisisce i dati inseriti e, previa conferma, registra il nuovo docente tramite gestoreDocente.
      * @param[in] event Evento generato dal clic sul pulsante invio.
-     * @pre gestoreDocente non deve essere null; nome, cognome ed email devono essere validi.
-     * @post Il nuovo docente viene salvato in gestoreDocente e la finestra viene chiusa.
+     * @pre gestoreDocente non deve essere null.
+     * @post Se i dati sono validi e l'operatore conferma, il nuovo docente viene registrato e la finestra viene chiusa.
+     * @post Se i dati non sono validi o l'e-mail è già registrata viene mostrato un messaggio di errore e il modulo resta aperto.
+     * @post Se l'operatore non conferma, il modulo resta aperto e l'archivio non viene modificato.
      */
     @FXML
     private void inviaInserimentoDocente(ActionEvent event) {
@@ -86,18 +88,29 @@ public class InserisciDocenteController implements Initializable {
             
             gestoreDocente.verificaInserimento(email, nome, cognome);
 
-            Alert conferma = new Alert(Alert.AlertType.CONFIRMATION, "Registrare il docente " + nome.trim() + " " + cognome.trim() + "?");
+            Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+            conferma.setTitle("UniBook — Conferma inserimento");
+            conferma.setHeaderText("Registrare il nuovo docente?");
+            conferma.setContentText("Nome: " + nome.trim() + "\nCognome: " + cognome.trim() + "\nE-mail: " + email.trim().toLowerCase());
+            conferma.initOwner(invioButton.getScene().getWindow());
+            conferma.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
             Optional<ButtonType> risposta = conferma.showAndWait();
             if (!risposta.isPresent() || risposta.get() != ButtonType.OK)
                 return;
-
 
             gestoreDocente.inserisciDocente(email, nome, cognome);
             ((Stage) invioButton.getScene().getWindow()).close();
             
         } catch (DatiNonValidiException | ElementoDuplicatoException | ArchivioException ex) {
             
-            new Alert(Alert.AlertType.ERROR, ex.getMessage()).showAndWait();
+            Alert errore = new Alert(Alert.AlertType.ERROR);
+            errore.setTitle("UniBook — Errore");
+            errore.setHeaderText("Impossibile registrare il docente");
+            errore.setContentText(ex.getMessage());
+            errore.initOwner(invioButton.getScene().getWindow());
+            errore.getDialogPane().getStylesheets().add(getClass().getResource("/it/unibook/app/interfacciaUtente/view/style.css").toExternalForm());
+            errore.getDialogPane().getStyleClass().add("alert-errore");
+            errore.showAndWait();
             
         }
         

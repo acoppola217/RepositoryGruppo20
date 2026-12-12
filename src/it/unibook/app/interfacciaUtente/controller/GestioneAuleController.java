@@ -107,16 +107,22 @@ public class GestioneAuleController implements Initializable {
         eliminaButton.disableProperty().bind(auleTable.getSelectionModel().selectedItemProperty().isNull());
         
         nomeField.textProperty().addListener((obs, vecchio, nuovo) -> {
-            if (!nuovo.isEmpty())
-                codiceField.clear(); capienzaField.clear();
+            if (!nuovo.isEmpty()) {
+                codiceField.clear();
+                capienzaField.clear();
+            }
         });
         codiceField.textProperty().addListener((obs, vecchio, nuovo) -> {
-            if (!nuovo.isEmpty())
-                nomeField.clear(); capienzaField.clear();
+            if (!nuovo.isEmpty()) {
+                nomeField.clear();
+                capienzaField.clear();
+            }
         });
         capienzaField.textProperty().addListener((obs, vecchio, nuovo) -> {
-            if (!nuovo.isEmpty())
-                nomeField.clear(); codiceField.clear();
+            if (!nuovo.isEmpty()) {
+                nomeField.clear();
+                codiceField.clear();
+            }
         });
     }    
 
