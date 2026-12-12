@@ -19,6 +19,7 @@ import java.io.Serializable;
  * @invariant id non è null né vuoto e non cambia dopo la creazione.
  * @invariant nome ed edificio non sono null né vuoti.
  * @invariant capienza > 0.
+ * @invariant piano >= 0.
  */
 public class Aula implements Serializable {
 
@@ -39,6 +40,7 @@ public class Aula implements Serializable {
      * @param[in] capienza Numero di posti disponibili.
      *
      * @pre id, nome ed edificio non sono null né vuoti.
+     * @pre piano >= 0.
      * @pre capienza > 0.
      * @post L'aula viene creata con stato di eliminazione false.
      */
@@ -138,6 +140,7 @@ public class Aula implements Serializable {
     /**
      * @brief Modifica il piano dell'aula.
      * @param[in] piano Il nuovo piano.
+     * @pre piano >= 0.
      */
     public void setPiano(int piano) {
 

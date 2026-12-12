@@ -89,6 +89,7 @@ public class GestoreDati {
             try {
                 
                 salvaArchivio();
+                return;
                 
             } catch (ArchivioException ex) {
                 
@@ -141,10 +142,11 @@ public class GestoreDati {
             
         } catch (IOException ex) {
             
+            tmp.delete();
             throw new ArchivioException("Impossibile salvare il file dei dati: " + fileDati);
             
         }
-        
+    
     }
     
     /**
@@ -156,10 +158,9 @@ public class GestoreDati {
      * ad esempio email=operatore@unisa.it e password=...
      *
      * @return Le credenziali (e-mail e password) lette dal file.
-     * @post Se il file non esiste o non è leggibile, viene segnalato un errore.
+     * @post Se il file non esiste, non è leggibile o non contiene credenziali valide, viene segnalato un errore.
      * 
-     * @throws CredenzialiFileException Se il file delle credenziali non esiste o non è leggibile.
-     *
+     * @throws CredenzialiFileException Se il file delle credenziali non esiste, non è leggibile, non contiene e-mail e password oppure l'e-mail non ha un formato valido.
      * @see GestoreAutenticazione
      */
     public Credenziali leggiCredenziali() throws CredenzialiFileException{
