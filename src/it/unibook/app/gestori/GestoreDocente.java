@@ -60,11 +60,17 @@ public class GestoreDocente {
      */
     public void verificaInserimento(String email, String nome, String cognome) throws DatiNonValidiException, ElementoDuplicatoException {
         
-        if (email == null || nome == null || cognome == null
-                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty()) {
+        if (email == null || email.trim().isEmpty())
             
-            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
-        }
+            throw new DatiNonValidiException("L'e-mail è obbligatoria");
+        
+        if (nome == null || nome.trim().isEmpty())
+            
+            throw new DatiNonValidiException("Il nome è obbligatorio");
+        
+        if (cognome == null || cognome.trim().isEmpty())
+            
+            throw new DatiNonValidiException("Il cognome è obbligatorio");
         
         if (!email.trim().matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
             throw new DatiNonValidiException("L'e-mail non ha un formato valido");
@@ -127,11 +133,17 @@ public class GestoreDocente {
      */
     public void verificaModifica(String email, String nome, String cognome) throws DatiNonValidiException, ElementoNonTrovatoException {
         
-        if (email == null || nome == null || cognome == null 
-                || email.trim().isEmpty() || nome.trim().isEmpty() || cognome.trim().isEmpty()) {
+        if (email == null || email.trim().isEmpty())
             
-            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
-        }
+            throw new DatiNonValidiException("L'e-mail è obbligatoria");
+        
+        if (nome == null || nome.trim().isEmpty())
+            
+            throw new DatiNonValidiException("Il nome è obbligatorio");
+        
+        if (cognome == null || cognome.trim().isEmpty())
+            
+            throw new DatiNonValidiException("Il cognome è obbligatorio");
         
         Docente d = this.gestoreDati.getArchivio().getDocenti().get(email.trim().toLowerCase());
         

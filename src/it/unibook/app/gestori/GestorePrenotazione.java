@@ -828,10 +828,33 @@ public class GestorePrenotazione {
      */
     private void validaDati(String codiceAula, String emailDocente, TipoAttivita tipo, String nome, LocalDate data, LocalTime oraInizio, LocalTime oraFine, LocalDateTime adesso) throws DatiNonValidiException {
         
-        if (codiceAula == null || emailDocente == null || tipo == null || nome == null || data == null || oraInizio == null || oraFine == null 
-                || codiceAula.trim().isEmpty() || emailDocente.trim().isEmpty() || nome.trim().isEmpty()) {
-            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
-        }
+        if (codiceAula == null || codiceAula.trim().isEmpty())
+            
+            throw new DatiNonValidiException("Il codice dell'aula è obbligatorio");
+        
+        if (emailDocente == null || emailDocente.trim().isEmpty())
+            
+            throw new DatiNonValidiException("L'e-mail del docente è obbligatoria");
+        
+        if (tipo == null)
+            
+            throw new DatiNonValidiException("Il tipo di attività è obbligatorio");
+        
+        if (nome == null || nome.trim().isEmpty())
+            
+            throw new DatiNonValidiException("La denominazione dell'attività è obbligatoria");
+        
+        if (data == null)
+            
+            throw new DatiNonValidiException("La data è obbligatoria");
+        
+        if (oraInizio == null)
+            
+            throw new DatiNonValidiException("L'ora di inizio è obbligatoria");
+        
+        if (oraFine == null)
+            
+            throw new DatiNonValidiException("L'ora di fine è obbligatoria");
         
         if (!oraFine.isAfter(oraInizio)) {
             throw new DatiNonValidiException("L'orario di fine deve essere successivo a quello di inizio");
