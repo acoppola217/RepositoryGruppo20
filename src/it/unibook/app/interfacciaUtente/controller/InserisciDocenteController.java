@@ -13,15 +13,19 @@ import it.unibook.app.gestori.GestoreDocente;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class InserisciDocenteController
@@ -58,14 +62,29 @@ public class InserisciDocenteController implements Initializable {
     }    
 
     /**
-     * @brief Interrompe l'operazione di inserimento docente e chiude la vista corrente.
+     * @brief Interrompe l'operazione di inserimento docente e si torna alla pagina di gestione.
      * @param[in] event Evento generato dal clic sul pulsante annulla.
      * @post Nessun nuovo docente viene registrato nel sistema.
      */
     @FXML
     private void annullaInserimento(ActionEvent event) {
         
-        ((Stage) annullaButton.getScene().getWindow()).close();
+        Scene scene = annullaButton.getScene();
+        Parent precedente = (Parent) scene.getRoot().getUserData();
+        String titolo = (String) scene.getRoot().getProperties().get("titolo");
+
+        precedente.setOpacity(0.0);
+        scene.setRoot(precedente);
+        ((Stage) scene.getWindow()).setTitle(titolo);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.millis(220), precedente);
+        fadeIn.setFromValue(0.0);
+        fadeIn.setToValue(1.0);
+        fadeIn.play();
+
+        Button cerca = (Button) precedente.lookup("#ricercaButton");
+        if (cerca != null)
+            cerca.fire();
         
     }
 
@@ -73,7 +92,7 @@ public class InserisciDocenteController implements Initializable {
      * @brief Acquisisce i dati inseriti e, previa conferma, registra il nuovo docente tramite gestoreDocente.
      * @param[in] event Evento generato dal clic sul pulsante invio.
      * @pre gestoreDocente non deve essere null.
-     * @post Se i dati sono validi e l'operatore conferma, il nuovo docente viene registrato e la finestra viene chiusa.
+     * @post Se i dati sono validi e l'operatore conferma, il nuovo docente viene registrato e si torna alla pagina di gestione, con la tabella aggiornata.
      * @post Se i dati non sono validi o l'e-mail è già registrata viene mostrato un messaggio di errore e il modulo resta aperto.
      * @post Se l'operatore non conferma, il modulo resta aperto e l'archivio non viene modificato.
      */
@@ -99,7 +118,7 @@ public class InserisciDocenteController implements Initializable {
                 return;
 
             gestoreDocente.inserisciDocente(email, nome, cognome);
-            ((Stage) invioButton.getScene().getWindow()).close();
+            annullaInserimento(null);
             
         } catch (DatiNonValidiException | ElementoDuplicatoException | ArchivioException ex) {
             

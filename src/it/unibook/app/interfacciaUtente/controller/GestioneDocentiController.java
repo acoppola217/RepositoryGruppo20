@@ -157,15 +157,21 @@ public class GestioneDocentiController implements Initializable {
             InserisciDocenteController controller = loader.getController();
             controller.setGestoreDocente(this.gestoreDocente);
 
-            Stage finestra = new Stage();
-            finestra.setTitle("UniBook — Aggiungi docente");
-            finestra.setScene(new Scene(root));
-            finestra.initModality(Modality.APPLICATION_MODAL);
-            finestra.initOwner(aggiungiButton.getScene().getWindow());
-            finestra.setMaximized(true);
-            finestra.showAndWait();
+            Scene scene = aggiungiButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            root.setUserData(scene.getRoot());
+            root.getProperties().put("titolo", stage.getTitle());
+            stage.setTitle("UniBook — Nuovo Docente");
 
-            docentiTable.getItems().setAll(this.gestoreDocente.getDocentiTotali());
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
+            
         } catch (IOException ex) {
             Alert errore = new Alert(Alert.AlertType.ERROR);
             errore.setTitle("UniBook — Errore");
@@ -201,15 +207,20 @@ public class GestioneDocentiController implements Initializable {
             controller.setGestoreDocente(this.gestoreDocente);
             controller.setDocente(selezionato);
 
-            Stage finestra = new Stage();
-            finestra.setTitle("UniBook — Modifica docente");
-            finestra.setScene(new Scene(root));
-            finestra.initModality(Modality.APPLICATION_MODAL);
-            finestra.initOwner(modificaButton.getScene().getWindow());
-            finestra.setMaximized(true);
-            finestra.showAndWait();
+            Scene scene = modificaButton.getScene();
+            Stage stage = (Stage) scene.getWindow();
+            root.setUserData(scene.getRoot());
+            root.getProperties().put("titolo", stage.getTitle());
+            stage.setTitle("UniBook — Modifica Docente");
 
-            docentiTable.getItems().setAll(this.gestoreDocente.getDocentiTotali());
+            root.setOpacity(0.0);
+            scene.setRoot(root);
+            stage.setMaximized(true);
+
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(220), root);
+            fadeIn.setFromValue(0.0);
+            fadeIn.setToValue(1.0);
+            fadeIn.play();
         } catch (IOException ex) {
             Alert errore = new Alert(Alert.AlertType.ERROR);
             errore.setTitle("UniBook — Errore");

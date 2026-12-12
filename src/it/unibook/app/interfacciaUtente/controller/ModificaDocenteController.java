@@ -16,14 +16,18 @@ import it.unibook.app.gestori.GestoreDocente;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.animation.FadeTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /**
  * @class ModificaDocenteController
@@ -62,7 +66,7 @@ public class ModificaDocenteController implements Initializable {
     }    
 
     /**
-     * @brief Interrompe l'operazione di modifica docente e chiude la vista corrente.
+     * @brief Interrompe l'operazione di modifica docente e si torna alla pagina di gestione.
      * 
      * @param[in] event Evento generato dal clic sul pulsante annulla.
      * 
@@ -71,7 +75,22 @@ public class ModificaDocenteController implements Initializable {
     @FXML
     private void annullaModifica(ActionEvent event) {
         
-        ((Stage) annullaButton.getScene().getWindow()).close();
+        Scene scene = annullaButton.getScene();
+        Parent precedente = (Parent) scene.getRoot().getUserData();
+        String titolo = (String) scene.getRoot().getProperties().get("titolo");
+
+        precedente.setOpacity(0.0);
+        scene.setRoot(precedente);
+        ((Stage) scene.getWindow()).setTitle(titolo);
+
+        FadeTransition fadeIn = new FadeTransition(Duration.millis(220), precedente);
+        fadeIn.setFromValue(0.0);
+        fadeIn.setToValue(1.0);
+        fadeIn.play();
+
+        Button cerca = (Button) precedente.lookup("#ricercaButton");
+        if (cerca != null)
+            cerca.fire();
     }
 
     /**
@@ -81,7 +100,7 @@ public class ModificaDocenteController implements Initializable {
      * 
      * @pre gestoreDocente non deve essere null ed è stato chiamato setDocente.
      * 
-     * @post Se i dati sono validi e l'operatore conferma, nome e cognome del docente vengono aggiornati e la finestra viene chiusa.
+     * @post Se i dati sono validi e l'operatore conferma, nome e cognome del docente vengono aggiornati e si torna alla pagina di gestione, con la tabella aggiornata.
      * @post Altrimenti viene mostrato un messaggio di errore e la finestra resta aperta con i dati inseriti.
      * 
      * @see GestioneDocentiController
@@ -133,7 +152,7 @@ public class ModificaDocenteController implements Initializable {
             return;
         }
 
-        ((Stage) modificaButton.getScene().getWindow()).close();
+        annullaModifica(null);
     }
     
     /**
