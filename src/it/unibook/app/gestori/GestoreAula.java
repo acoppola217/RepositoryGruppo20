@@ -65,10 +65,16 @@ public class GestoreAula {
      * @throws ElementoDuplicatoException Se esiste già un'aula con lo stesso codice, anche se eliminata.
      */
     public void verificaInserimento(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoDuplicatoException {
-        if (codice == null || nome == null || edificio == null || codice.trim().isEmpty() || nome.trim().isEmpty() 
-            || edificio.trim().isEmpty() || piano < 0 || capienza <= 0) {
-            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
-        }
+        if (codice == null || codice.trim().isEmpty())
+            throw new DatiNonValidiException("Il codice è obbligatorio");
+        if (nome == null || nome.trim().isEmpty())
+            throw new DatiNonValidiException("Il nome è obbligatorio");
+        if (edificio == null || edificio.trim().isEmpty())
+            throw new DatiNonValidiException("L'edificio è obbligatorio");
+        if (piano < 0)
+            throw new DatiNonValidiException("Il piano non può essere negativo");
+        if (capienza <= 0)
+            throw new DatiNonValidiException("La capienza deve essere un numero intero maggiore di zero");
         
         if (!codice.trim().toUpperCase().matches("^AL\\d+$")){
             throw new DatiNonValidiException("Il codice dell'aula deve iniziare con 'AL' seguito da numeri (es. AL01)");
@@ -130,10 +136,16 @@ public class GestoreAula {
      * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
      */
     public void verificaModifica(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException {
-        if (codice == null || nome == null || edificio == null || codice.trim().isEmpty() || nome.trim().isEmpty() 
-            || edificio.trim().isEmpty() || piano < 0 || capienza <= 0) {
-            throw new DatiNonValidiException("Tutti i campi sono obbligatori");
-        }
+        if (codice == null || codice.trim().isEmpty())
+            throw new DatiNonValidiException("Il codice è obbligatorio");
+        if (nome == null || nome.trim().isEmpty())
+            throw new DatiNonValidiException("Il nome è obbligatorio");
+        if (edificio == null || edificio.trim().isEmpty())
+            throw new DatiNonValidiException("L'edificio è obbligatorio");
+        if (piano < 0)
+            throw new DatiNonValidiException("Il piano non può essere negativo");
+        if (capienza <= 0)
+            throw new DatiNonValidiException("La capienza deve essere un numero intero maggiore di zero");
         
         Aula a = this.gestoreDati.getArchivio().getAule().get(codice.trim().toUpperCase());
         
