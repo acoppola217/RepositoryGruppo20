@@ -18,6 +18,7 @@ import it.unibook.app.gestori.GestoreDocente;
 import it.unibook.app.gestori.GestorePrenotazione;
 import it.unibook.app.interfacciaUtente.controller.LoginController;
 import java.io.File;
+import java.util.Locale;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -47,6 +48,7 @@ public class Main extends Application {
      *       che invita a contattare il personale tecnico e l'applicazione termina (ED1.8).
      * @post Se il file di archivio esiste ma non è leggibile, viene mostrato un messaggio di
      *       errore e l'applicazione termina senza sovrascriverlo (ED1.11).
+     * @post La lingua predefinita è l'italiano, così date, mesi e pulsanti delle finestre di dialogo rispettano NF5 su qualunque sistema.
      *
      * @throws Exception Se la vista di login non può essere caricata.
      *
@@ -54,6 +56,7 @@ public class Main extends Application {
      */
     @Override
     public void start(Stage stage) throws Exception {
+        Locale.setDefault(Locale.ITALY);
         File fileDati = new File("archivio.dat");
         File fileCredenziali = new File("credenziali.txt");
         GestoreDati gestoreDati = new GestoreDati(fileDati, fileCredenziali);
