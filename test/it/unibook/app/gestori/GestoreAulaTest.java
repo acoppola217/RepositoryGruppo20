@@ -1,233 +1,280 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file GestoreAulaTest.java
+ * @brief Unit test della classe GestoreAula.
+ *
+ * @author gruppo20
+ * @date 11 Dicembre 2026
+ * @version 1.0
  */
 package it.unibook.app.gestori;
 
-import it.unibook.app.entita.Aula;
+import static org.junit.jupiter.api.Assertions.*;
+
+import it.unibook.app.eccezioni.*;
+import it.unibook.app.entita.*;
 import it.unibook.app.archivio.GestoreDatiStub;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.AfterAll;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 /**
- *
- * @author andre
+ * @brief Casi di test UTC4.x per GestoreAula (FI1.1–FI1.6, NF3).
  */
 public class GestoreAulaTest {
-    
-    public GestoreAulaTest() {
-    }
-    
-    @BeforeAll
-    public static void setUpClass() {
-    }
-    
-    @AfterAll
-    public static void tearDownClass() {
-    }
-    
+
+    private static final LocalDate DATA = LocalDate.of(2026, 12, 15);
+    private static final LocalTime INIZIO = LocalTime.of(9, 0);
+    private static final LocalTime FINE = LocalTime.of(11, 0);
+    private static final LocalDateTime ADESSO = LocalDateTime.of(2026, 12, 14, 8, 0);
+
+    private GestoreDatiStub dati;
+    private GestoreAula gestore;
+    private Map<String, Aula> aule;
+
     @BeforeEach
     public void setUp() {
-    }
-    
-    @AfterEach
-    public void tearDown() {
-    }
-
-    /**
-     * Test of verificaInserimento method, of class GestoreAula.
-     */
-    @Test
-    public void testVerificaInserimento() throws Exception {
-        System.out.println("verificaInserimento");
-        String codice = "";
-        String nome = "";
-        String edificio = "";
-        int piano = 0;
-        int capienza = 0;
-        GestoreAula instance = null;
-        instance.verificaInserimento(codice, nome, edificio, piano, capienza);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+        dati = new GestoreDatiStub();
+        gestore = new GestoreAula(dati);
+        aule = dati.getArchivio().getAule();
     }
 
-    /**
-     * Test of inserisciAula method, of class GestoreAula.
-     */
-    @Test
-    public void testInserisciAula() throws Exception {
-        System.out.println("inserisciAula");
-        String codice = "";
-        String nome = "";
-        String edificio = "";
-        int piano = 0;
-        int capienza = 0;
-        GestoreAula instance = null;
-        instance.inserisciAula(codice, nome, edificio, piano, capienza);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    /** Aggiunge direttamente all'archivio una prenotazione dell'aula indicata il giorno DATA dalle 9 alle 11. */
+    private void aggiungiPrenotazione(String codice) {
+        Docente docente = new Docente("m.rossi@unisa.it", "Mario", "Rossi");
+        Prenotazione p = new Prenotazione(1, 0, aule.get(codice), docente, TipoAttivita.LEZIONE, "Analisi", DATA, INIZIO, FINE, null);
+        dati.getArchivio().getPrenotazioni().put(1, p);
     }
 
-    /**
-     * Test of verificaModifica method, of class GestoreAula.
-     */
     @Test
-    public void testVerificaModifica() throws Exception {
-        System.out.println("verificaModifica");
-        String codice = "";
-        String nome = "";
-        String edificio = "";
-        int piano = 0;
-        int capienza = 0;
-        GestoreAula instance = null;
-        instance.verificaModifica(codice, nome, edificio, piano, capienza);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.1 – Inserimento valido: codice in maiuscolo, nome ed edificio senza spazi")
+    public void testInserimentoValido() throws Exception {
+        gestore.inserisciAula(" al01 ", " Aula 1 ", " E1 ", 2, 50);
+        Aula a = aule.get("AL01");
+        assertNotNull(a);
+        assertEquals("AL01", a.getId());
+        assertEquals("Aula 1", a.getNome());
+        assertEquals("E1", a.getEdificio());
+        assertEquals(2, a.getPiano());
+        assertEquals(50, a.getCapienza());
+        assertFalse(a.isEliminato());
     }
 
-    /**
-     * Test of modificaAula method, of class GestoreAula.
-     */
     @Test
-    public void testModificaAula() throws Exception {
-        System.out.println("modificaAula");
-        String codice = "";
-        String nome = "";
-        String edificio = "";
-        int piano = 0;
-        int capienza = 0;
-        GestoreAula instance = null;
-        instance.modificaAula(codice, nome, edificio, piano, capienza);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.2 – Campo obbligatorio vuoto: inserimento rifiutato")
+    public void testCampoVuoto() {
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("", "Aula 1", "E1", 0, 50));
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("AL01", "  ", "E1", 0, 50));
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("AL01", "Aula 1", "", 0, 50));
+        assertTrue(aule.isEmpty());
     }
 
-    /**
-     * Test of verificaEliminazione method, of class GestoreAula.
-     */
     @Test
-    public void testVerificaEliminazione() throws Exception {
-        System.out.println("verificaEliminazione");
-        String codice = "";
-        LocalDateTime adesso = null;
-        GestoreAula instance = null;
-        instance.verificaEliminazione(codice, adesso);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.3 – Codice senza il formato AL seguito da cifre: inserimento rifiutato")
+    public void testCodiceNonValido() {
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("A01", "Aula 1", "E1", 0, 50));
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("AL", "Aula 1", "E1", 0, 50));
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("ALX1", "Aula 1", "E1", 0, 50));
+        assertTrue(aule.isEmpty());
     }
 
-    /**
-     * Test of eliminaAula method, of class GestoreAula.
-     */
     @Test
-    public void testEliminaAula() throws Exception {
-        System.out.println("eliminaAula");
-        String codice = "";
-        LocalDateTime adesso = null;
-        GestoreAula instance = null;
-        instance.eliminaAula(codice, adesso);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.4 – Piano: -1 rifiutato, 0 accettato (valore limite)")
+    public void testPianoLimite() throws Exception {
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("AL01", "Aula 1", "E1", -1, 50));
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        assertEquals(0, aule.get("AL01").getPiano());
     }
 
-    /**
-     * Test of ricercaPerNome method, of class GestoreAula.
-     */
     @Test
-    public void testRicercaPerNome() {
-        System.out.println("ricercaPerNome");
-        String testo = "";
-        GestoreAula instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.ricercaPerNome(testo);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.5 – Capienza: 0 rifiutata, 1 accettata (valore limite)")
+    public void testCapienzaLimite() throws Exception {
+        assertThrows(DatiNonValidiException.class, () -> gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 0));
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 1);
+        assertEquals(1, aule.get("AL01").getCapienza());
     }
 
-    /**
-     * Test of ricercaPerCodice method, of class GestoreAula.
-     */
     @Test
-    public void testRicercaPerCodice() {
-        System.out.println("ricercaPerCodice");
-        String testo = "";
-        GestoreAula instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.ricercaPerCodice(testo);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.6 – Codice già presente, anche con maiuscole diverse o di un'aula eliminata: duplicato")
+    public void testDuplicato() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        assertThrows(ElementoDuplicatoException.class, () -> gestore.inserisciAula("al01", "Altra", "E2", 1, 30));
+        gestore.eliminaAula("AL01", ADESSO);
+        assertThrows(ElementoDuplicatoException.class, () -> gestore.inserisciAula("AL01", "Altra", "E2", 1, 30));
+        assertEquals(1, aule.size());
     }
 
-    /**
-     * Test of ricercaPerCapienzaMinima method, of class GestoreAula.
-     */
     @Test
-    public void testRicercaPerCapienzaMinima() throws Exception {
-        System.out.println("ricercaPerCapienzaMinima");
-        int capienzaMinima = 0;
-        GestoreAula instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.ricercaPerCapienzaMinima(capienzaMinima);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.7 – Salvataggio fallito durante l'inserimento: l'aula non resta in memoria")
+    public void testRollbackInserimento() {
+        dati.setSalvataggioFallito(true);
+        assertThrows(ArchivioException.class, () -> gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50));
+        assertTrue(aule.isEmpty());
     }
 
-    /**
-     * Test of ricercaAuleDisponibili method, of class GestoreAula.
-     */
     @Test
-    public void testRicercaAuleDisponibili() throws Exception {
-        System.out.println("ricercaAuleDisponibili");
-        LocalDate data = null;
-        LocalTime oraInizio = null;
-        LocalTime oraFine = null;
-        GestoreAula instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.ricercaAuleDisponibili(data, oraInizio, oraFine);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.8 – Modifica valida: dati aggiornati, codice invariato")
+    public void testModificaValida() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        gestore.modificaAula("al01", " Aula Magna ", " E2 ", 1, 120);
+        Aula a = aule.get("AL01");
+        assertEquals("Aula Magna", a.getNome());
+        assertEquals("E2", a.getEdificio());
+        assertEquals(1, a.getPiano());
+        assertEquals(120, a.getCapienza());
     }
 
-    /**
-     * Test of getAuleTotali method, of class GestoreAula.
-     */
     @Test
-    public void testGetAuleTotali() {
-        System.out.println("getAuleTotali");
-        GestoreAula instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.getAuleTotali();
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.9 – Modifica con piano negativo o capienza nulla: rifiutata, dati invariati")
+    public void testModificaDatiNonValidi() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        assertThrows(DatiNonValidiException.class, () -> gestore.modificaAula("AL01", "Aula 1", "E1", -1, 50));
+        assertThrows(DatiNonValidiException.class, () -> gestore.modificaAula("AL01", "Aula 1", "E1", 0, 0));
+        assertThrows(DatiNonValidiException.class, () -> gestore.modificaAula("AL01", "", "E1", 0, 50));
+        Aula a = aule.get("AL01");
+        assertEquals(0, a.getPiano());
+        assertEquals(50, a.getCapienza());
+        assertEquals("Aula 1", a.getNome());
     }
 
-    /**
-     * Test of getAuleLibereGiornata method, of class GestoreAula.
-     */
     @Test
-    public void testGetAuleLibereGiornata() {
-        System.out.println("getAuleLibereGiornata");
-        LocalDate data = null;
-        GestoreAula instance = null;
-        List<Aula> expResult = null;
-        List<Aula> result = instance.getAuleLibereGiornata(data);
-        assertEquals(expResult, result);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
+    @DisplayName("UTC4.10 – Modifica di un'aula inesistente o eliminata: non trovata")
+    public void testModificaNonTrovata() throws Exception {
+        assertThrows(ElementoNonTrovatoException.class, () -> gestore.modificaAula("AL99", "Aula", "E1", 0, 50));
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        gestore.eliminaAula("AL01", ADESSO);
+        assertThrows(ElementoNonTrovatoException.class, () -> gestore.modificaAula("AL01", "Aula", "E1", 0, 50));
     }
-    
+
+    @Test
+    @DisplayName("UTC4.11 – Salvataggio fallito durante la modifica: tornano i dati precedenti")
+    public void testRollbackModifica() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        dati.setSalvataggioFallito(true);
+        assertThrows(ArchivioException.class, () -> gestore.modificaAula("AL01", "Aula Magna", "E2", 1, 120));
+        Aula a = aule.get("AL01");
+        assertEquals("Aula 1", a.getNome());
+        assertEquals("E1", a.getEdificio());
+        assertEquals(0, a.getPiano());
+        assertEquals(50, a.getCapienza());
+    }
+
+    @Test
+    @DisplayName("UTC4.12 – Aula con prenotazione futura: cancellazione negata")
+    public void testEliminazioneConPrenotazioneFutura() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        aggiungiPrenotazione("AL01");
+        assertThrows(CancellazioneNegataException.class,
+                () -> gestore.eliminaAula("AL01", LocalDateTime.of(DATA, LocalTime.of(8, 59))));
+        assertFalse(aule.get("AL01").isEliminato());
+    }
+
+    @Test
+    @DisplayName("UTC4.13 – Aula con prenotazione appena iniziata: cancellazione negata (valore limite)")
+    public void testEliminazioneConPrenotazioneInCorso() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        aggiungiPrenotazione("AL01");
+        assertThrows(CancellazioneNegataException.class,
+                () -> gestore.verificaEliminazione("AL01", LocalDateTime.of(DATA, INIZIO)));
+    }
+
+    @Test
+    @DisplayName("UTC4.14 – Aula con sola prenotazione appena conclusa: eliminazione logica (valore limite)")
+    public void testEliminazioneConPrenotazioneConclusa() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        aggiungiPrenotazione("AL01");
+        gestore.eliminaAula("AL01", LocalDateTime.of(DATA, FINE));
+        assertTrue(aule.get("AL01").isEliminato());
+        assertTrue(gestore.getAuleTotali().isEmpty());
+        assertEquals(1, dati.getArchivio().getPrenotazioni().size());
+    }
+
+    @Test
+    @DisplayName("UTC4.15 – Eliminazione di un'aula inesistente o già eliminata: non trovata")
+    public void testEliminazioneNonTrovata() throws Exception {
+        assertThrows(ElementoNonTrovatoException.class, () -> gestore.eliminaAula("AL99", ADESSO));
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        gestore.eliminaAula("AL01", ADESSO);
+        assertThrows(ElementoNonTrovatoException.class, () -> gestore.eliminaAula("AL01", ADESSO));
+    }
+
+    @Test
+    @DisplayName("UTC4.16 – Salvataggio fallito durante l'eliminazione: l'aula non risulta eliminata")
+    public void testRollbackEliminazione() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        dati.setSalvataggioFallito(true);
+        assertThrows(ArchivioException.class, () -> gestore.eliminaAula("AL01", ADESSO));
+        assertFalse(aule.get("AL01").isEliminato());
+    }
+
+    @Test
+    @DisplayName("UTC4.17 – Elenco ordinato per codice senza aule eliminate")
+    public void testElencoOrdinato() throws Exception {
+        gestore.inserisciAula("AL03", "Aula 3", "E1", 0, 50);
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        gestore.inserisciAula("AL02", "Aula 2", "E1", 0, 50);
+        gestore.eliminaAula("AL02", ADESSO);
+        List<Aula> elenco = gestore.getAuleTotali();
+        assertEquals(2, elenco.size());
+        assertEquals("AL01", elenco.get(0).getId());
+        assertEquals("AL03", elenco.get(1).getId());
+    }
+
+    @Test
+    @DisplayName("UTC4.18 – Ricerca parziale per nome e per codice, senza distinzione di maiuscole")
+    public void testRicercaNomeCodice() throws Exception {
+        gestore.inserisciAula("AL01", "Aula Magna", "E1", 0, 200);
+        gestore.inserisciAula("AL12", "Laboratorio", "E2", 1, 30);
+        assertEquals(1, gestore.ricercaPerNome("MAGN").size());
+        assertEquals(2, gestore.ricercaPerNome("").size());
+        assertTrue(gestore.ricercaPerNome("zzz").isEmpty());
+        assertEquals(1, gestore.ricercaPerCodice("l1").size());
+        assertEquals(2, gestore.ricercaPerCodice("al").size());
+    }
+
+    @Test
+    @DisplayName("UTC4.19 – Ricerca per capienza minima: valore uguale incluso, 0 rifiutato (valori limite)")
+    public void testRicercaCapienza() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        gestore.inserisciAula("AL02", "Aula 2", "E1", 0, 49);
+        List<Aula> trovate = gestore.ricercaPerCapienzaMinima(50);
+        assertEquals(1, trovate.size());
+        assertEquals("AL01", trovate.get(0).getId());
+        assertThrows(DatiNonValidiException.class, () -> gestore.ricercaPerCapienzaMinima(0));
+    }
+
+    @Test
+    @DisplayName("UTC4.20 – Aule disponibili: esclusa l'aula sovrapposta, inclusa quella con orario adiacente")
+    public void testAuleDisponibili() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        gestore.inserisciAula("AL02", "Aula 2", "E1", 0, 50);
+        aggiungiPrenotazione("AL01");
+        List<Aula> sovrapposte = gestore.ricercaAuleDisponibili(DATA, LocalTime.of(10, 0), LocalTime.of(12, 0));
+        assertEquals(1, sovrapposte.size());
+        assertEquals("AL02", sovrapposte.get(0).getId());
+        assertEquals(2, gestore.ricercaAuleDisponibili(DATA, FINE, LocalTime.of(13, 0)).size());
+    }
+
+    @Test
+    @DisplayName("UTC4.21 – Aule disponibili con ora di fine non successiva all'inizio: rifiutata")
+    public void testAuleDisponibiliOrarioNonValido() {
+        assertThrows(DatiNonValidiException.class, () -> gestore.ricercaAuleDisponibili(DATA, INIZIO, INIZIO));
+        assertThrows(DatiNonValidiException.class, () -> gestore.ricercaAuleDisponibili(DATA, FINE, INIZIO));
+    }
+
+    @Test
+    @DisplayName("UTC4.22 – Aule libere per tutta la giornata: esclusa l'aula prenotata quel giorno")
+    public void testAuleLibereGiornata() throws Exception {
+        gestore.inserisciAula("AL01", "Aula 1", "E1", 0, 50);
+        gestore.inserisciAula("AL02", "Aula 2", "E1", 0, 50);
+        aggiungiPrenotazione("AL01");
+        List<Aula> libere = gestore.getAuleLibereGiornata(DATA);
+        assertEquals(1, libere.size());
+        assertEquals("AL02", libere.get(0).getId());
+        assertEquals(2, gestore.getAuleLibereGiornata(DATA.plusDays(1)).size());
+    }
 }
