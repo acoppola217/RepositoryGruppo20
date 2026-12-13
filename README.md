@@ -21,6 +21,14 @@ Università degli Studi di Salerno (gruppo 20).
 - JUnit per i test
 - Doxygen per la documentazione del codice
 
+## Avvio e test
+
+Serve un JDK 8 con JavaFX incluso (ad esempio Oracle JDK 1.8) e Maven 3.
+
+- Test: `mvn test`
+- Avvio: `mvn compile exec:java` 
+- Credenziali di prova: `operatore@unisa.it` / `123` (file `credenziali.txt`)
+
 ## Architettura
 
 Il sistema adotta un'architettura a livelli con interfaccia grafica 
