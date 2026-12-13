@@ -132,7 +132,7 @@ public class GestoreAula {
      *
      * @post L'archivio non viene modificato.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, il piano è negativo o la capienza non è positiva.
      * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
      */
     public void verificaModifica(String codice, String nome, String edificio, int piano, int capienza) throws DatiNonValidiException, ElementoNonTrovatoException {
@@ -169,7 +169,7 @@ public class GestoreAula {
      * @post Le modifiche vengono salvate su file.
      * @post Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la capienza non è positiva.
+     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto, il piano è negativo o la capienza non è positiva.
      * @throws ElementoNonTrovatoException Se l'aula con il codice specificato non esiste o è eliminata.
      * @throws ArchivioException Se il salvataggio su file non va a buon fine; l'operazione viene annullata.
      */
