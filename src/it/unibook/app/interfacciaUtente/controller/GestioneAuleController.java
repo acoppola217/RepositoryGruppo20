@@ -92,6 +92,7 @@ public class GestioneAuleController implements Initializable {
      * @param[in] url Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice.
      * @param[in] rb Risorse utilizzate per localizzare l'oggetto radice.
      * @post I componenti grafici della vista sono pronti per l'interazione.
+     * @post Quando tutti i campi di ricerca vengono svuotati, la tabella torna a mostrare l'elenco completo.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -109,18 +110,24 @@ public class GestioneAuleController implements Initializable {
             if (!nuovo.isEmpty()) {
                 codiceField.clear();
                 capienzaField.clear();
+            } else if (codiceField.getText().isEmpty() && capienzaField.getText().isEmpty()) {
+                ricercaAule(null);
             }
         });
         codiceField.textProperty().addListener((obs, vecchio, nuovo) -> {
             if (!nuovo.isEmpty()) {
                 nomeField.clear();
                 capienzaField.clear();
+            } else if (nomeField.getText().isEmpty() && capienzaField.getText().isEmpty()) {
+                ricercaAule(null);
             }
         });
         capienzaField.textProperty().addListener((obs, vecchio, nuovo) -> {
             if (!nuovo.isEmpty()) {
                 nomeField.clear();
                 codiceField.clear();
+            } else if (nomeField.getText().isEmpty() && codiceField.getText().isEmpty()) {
+                ricercaAule(null);
             }
         });
     }    
@@ -147,7 +154,7 @@ public class GestioneAuleController implements Initializable {
             Stage stage = (Stage) scene.getWindow();
             root.setUserData(scene.getRoot());
             root.getProperties().put("titolo", stage.getTitle());
-            stage.setTitle("UniBook — Nuova Aula");
+            stage.setTitle("UniBook — Modifica Aula");
 
             root.setOpacity(0.0);
             scene.setRoot(root);
