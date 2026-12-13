@@ -106,6 +106,7 @@ public class GestionePrenotazioniController implements Initializable {
      * @post La colonna della ricorrenza mostra la data dell'ultima occorrenza
      * @post Quando l'operatore scrive in uno dei due campi di ricerca, l'altro viene svuotato.
      * @post I componenti della tabella e i filtri sono inizializzati.
+     * @post Quando tutti i campi di ricerca vengono svuotati, la tabella torna a mostrare l'elenco completo.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -176,12 +177,16 @@ public class GestionePrenotazioniController implements Initializable {
         aulaField.textProperty().addListener((obs, vecchio, nuovo) -> {
             if (!nuovo.isEmpty()) {
                 docenteField.clear();
+            } else if (docenteField.getText().isEmpty()) {
+                ricercaPrenotazioni(null);
             }
         });
         
         docenteField.textProperty().addListener((obs, vecchio, nuovo) -> {
             if (!nuovo.isEmpty()) {
                 aulaField.clear();
+            } else if (aulaField.getText().isEmpty()) {
+                ricercaPrenotazioni(null);
             }
         });
     }    
@@ -421,6 +426,7 @@ public class GestionePrenotazioniController implements Initializable {
      * @pre gestorePrenotazione deve essere diverso da null.
      * @post prenotazioniTable visualizza esclusivamente le prenotazioni corrispondenti ai criteri.
      * @post Se la ricerca è avviata dall'operatore e non trova risultati, viene mostrato il messaggio "Nessuna prenotazione trovata".
+     * @post La tabella mostra solo le prenotazioni non ancora concluse; quelle concluse restano nell'archivio (ED1.12).
      */
     @FXML
     private void ricercaPrenotazioni(ActionEvent event) {
@@ -430,15 +436,17 @@ public class GestionePrenotazioniController implements Initializable {
 
         String filtroAula = (aulaField.getText() != null) ? aulaField.getText().trim() : "";
         String filtroDocente = (docenteField.getText() != null) ? docenteField.getText().trim() : "";
-
+        
+        LocalDateTime adesso = LocalDateTime.now();
         List<Prenotazione> risultati;
         if (!filtroAula.isEmpty()) {
             risultati = gestorePrenotazione.ricercaPerAula(filtroAula);
         } else if (!filtroDocente.isEmpty()) {
             risultati = gestorePrenotazione.ricercaPerDocente(filtroDocente);
         } else {
-            risultati = gestorePrenotazione.getPrenotazioniInProgramma(LocalDateTime.now());
+            risultati = gestorePrenotazione.getPrenotazioniTotali();
         }
+        risultati.removeIf(p -> p.isConclusa(adesso));
 
         prenotazioniTable.setItems(FXCollections.observableArrayList(risultati));
         prenotazioniTable.refresh();
@@ -462,7 +470,7 @@ public class GestionePrenotazioniController implements Initializable {
      * @param[in] gp Gestore delle prenotazioni.
      * @pre I gestori forniti non devono essere null.
      * @post Tutti i riferimenti ai gestori interni sono inizializzati.
-     * @post La tabella mostra l'elenco delle prenotazioni ordinate per data e ora.
+     * @post La tabella mostra le prenotazioni non ancora concluse, ordinate per data e ora.
      */
     public void setGestori(GestoreAutenticazione ga, GestoreDocente gd, GestoreAula gau, GestorePrenotazione gp){
         this.gestoreAutenticazione = ga;
