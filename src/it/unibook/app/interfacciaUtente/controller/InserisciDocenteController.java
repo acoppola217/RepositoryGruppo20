@@ -56,7 +56,6 @@ public class InserisciDocenteController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
-        invioButton.disableProperty().bind(nomeField.textProperty().isEmpty().or(cognomeField.textProperty().isEmpty()).or(emailField.textProperty().isEmpty()));
         Platform.runLater(() -> ((Stage) nomeField.getScene().getWindow()).setMaximized(true));
         
     }    
