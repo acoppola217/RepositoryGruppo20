@@ -154,7 +154,7 @@ public class GestioneAuleController implements Initializable {
             Stage stage = (Stage) scene.getWindow();
             root.setUserData(scene.getRoot());
             root.getProperties().put("titolo", stage.getTitle());
-            stage.setTitle("UniBook — Modifica Aula");
+            stage.setTitle("UniBook — Nuova Aula");
 
             root.setOpacity(0.0);
             scene.setRoot(root);
@@ -207,7 +207,7 @@ public class GestioneAuleController implements Initializable {
             Stage stage = (Stage) scene.getWindow();
             root.setUserData(scene.getRoot());
             root.getProperties().put("titolo", stage.getTitle());
-            stage.setTitle("UniBook — Nuova Aula");
+            stage.setTitle("UniBook — Modifica Aula");
 
             root.setOpacity(0.0);
             scene.setRoot(root);
