@@ -37,7 +37,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -145,7 +144,7 @@ public class GestioneDocentiController implements Initializable {
      * 
      * @param[in] event Evento generato dal clic sul pulsante aggiungi.
      * 
-     * @post Viene caricata la vista di inserimento docente.
+     * @post La schermata "Aggiungi un docente" sostituisce la pagina corrente nella stessa finestra.
      * 
      * @see InserisciDocenteController
      */
@@ -191,7 +190,7 @@ public class GestioneDocentiController implements Initializable {
      * 
      * @pre Un docente è selezionato in docentiTable.
      * 
-     * @post Viene aperta la vista di modifica docente, a cui vengono passati gestoreDocente e il docente selezionato tramite setDocente.
+     * @post La schermata "Modifica un docente" sostituisce la pagina corrente nella stessa finestra, a cui vengono passati gestoreDocente e il docente selezionato tramite setDocente.
      * 
      * @see ModificaDocenteController
      */
@@ -322,7 +321,8 @@ public class GestioneDocentiController implements Initializable {
         String testo = cognome.isEmpty() ? email : cognome;
         List<Docente> trovati = this.gestoreDocente.ricercaDocente(testo);
         docentiTable.getItems().setAll(trovati);
-        if (trovati.isEmpty()) {
+        docentiTable.refresh();
+        if (trovati.isEmpty() && !testo.isEmpty()) {
             Alert info = new Alert(Alert.AlertType.INFORMATION);
             info.setTitle("UniBook — Ricerca docenti");
             info.setHeaderText("Nessun docente trovato");

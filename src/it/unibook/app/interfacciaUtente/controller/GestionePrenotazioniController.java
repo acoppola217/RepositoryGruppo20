@@ -437,7 +437,7 @@ public class GestionePrenotazioniController implements Initializable {
         } else if (!filtroDocente.isEmpty()) {
             risultati = gestorePrenotazione.ricercaPerDocente(filtroDocente);
         } else {
-            risultati = gestorePrenotazione.getPrenotazioniTotali();
+            risultati = gestorePrenotazione.getPrenotazioniInProgramma(LocalDateTime.now());
         }
 
         prenotazioniTable.setItems(FXCollections.observableArrayList(risultati));

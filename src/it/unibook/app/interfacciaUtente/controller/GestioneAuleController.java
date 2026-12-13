@@ -37,7 +37,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -130,7 +129,7 @@ public class GestioneAuleController implements Initializable {
     /**
      * @brief Apre l'interfaccia dedicata all'inserimento di una nuova aula.
      * @param[in] event Evento generato dal clic sul pulsante aggiungi.
-     * @post Viene visualizzata la schermata di inserimento aula.
+     * @post La schermata "Aggiungi un'aula" sostituisce la pagina corrente nella stessa finestra.
      * @see InserisciAulaController
      */
     @FXML
@@ -177,7 +176,7 @@ public class GestioneAuleController implements Initializable {
      * @brief Apre l'interfaccia dedicata alla modifica dell'aula attualmente selezionata nella tabella.
      * @param[in] event Evento generato dal clic sul pulsante modifica.
      * @pre Un'aula deve essere selezionata in auleTable.
-     * @post Viene aperta la vista di modifica aula, a cui vengono passati gestoreAula e l'aula selezionata tramite setAula.
+     * @post La schermata "Modifica un'aula" sostituisce la pagina corrente nella stessa finestra, a cui vengono passati gestoreAula e l'aula selezionata tramite setAula.
      * @see ModificaAulaController
      */
     @FXML
@@ -366,8 +365,9 @@ public class GestioneAuleController implements Initializable {
                 risultato = gestoreAula.getAuleTotali();
 
             auleTable.getItems().setAll(risultato);
+            auleTable.refresh();
 
-            if (risultato.isEmpty()) {
+            if (risultato.isEmpty() && !(nome.isEmpty() && codice.isEmpty() && capienza.isEmpty())) {
                 Alert info = new Alert(Alert.AlertType.INFORMATION);
                 info.setTitle("UniBook — Ricerca aule");
                 info.setHeaderText("Nessuna aula trovata");

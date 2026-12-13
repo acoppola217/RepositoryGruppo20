@@ -583,7 +583,7 @@ public class GestorePrenotazione {
         String cercato = codiceAula.trim().toLowerCase();
         List<Prenotazione> risultato = new ArrayList<>();
 
-        for (Prenotazione p : getPrenotazioniTotali()) {
+        for (Prenotazione p : getPrenotazioniInProgramma(LocalDateTime.now())) {
             if (p.getAula().getId().toLowerCase().contains(cercato)) {
                 risultato.add(p);
             }
@@ -605,7 +605,7 @@ public class GestorePrenotazione {
         String cercato = emailDocente.trim().toLowerCase();
         List<Prenotazione> risultato = new ArrayList<>();
 
-        for (Prenotazione p : getPrenotazioniTotali()) {
+        for (Prenotazione p : getPrenotazioniInProgramma(LocalDateTime.now())) {
             if (p.getDocente().getEmail().contains(cercato)) {
                 risultato.add(p);
             }
