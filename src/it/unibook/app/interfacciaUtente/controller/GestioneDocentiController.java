@@ -86,6 +86,7 @@ public class GestioneDocentiController implements Initializable {
      * 
      * @post Le colonne della tabella sono collegate a nome, cognome ed e-mail del docente.
      * @post I pulsanti modifica ed elimina sono attivi solo quando è selezionato un docente.
+     * @post Quando tutti i campi di ricerca vengono svuotati, la tabella torna a mostrare l'elenco completo.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -95,6 +96,16 @@ public class GestioneDocentiController implements Initializable {
         emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
         modificaButton.disableProperty().bind(docentiTable.getSelectionModel().selectedItemProperty().isNull());
         eliminaButton.disableProperty().bind(docentiTable.getSelectionModel().selectedItemProperty().isNull());
+        cognomeField.textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (nuovo.trim().isEmpty() && emailField.getText().trim().isEmpty()) {
+                ricercaDocenti(null);
+            }
+        });
+        emailField.textProperty().addListener((obs, vecchio, nuovo) -> {
+            if (nuovo.trim().isEmpty() && cognomeField.getText().trim().isEmpty()) {
+                ricercaDocenti(null);
+            }
+        });
     }    
 
     /**
