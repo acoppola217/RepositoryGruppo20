@@ -7,5 +7,7 @@ var searchData=
   ['credenziali_4',['Credenziali',['../classit_1_1unibook_1_1app_1_1entita_1_1_credenziali.html',1,'it.unibook.app.entita.Credenziali'],['../classit_1_1unibook_1_1app_1_1entita_1_1_credenziali.html#a10eda725244075b22133bb743f3b17ed',1,'it.unibook.app.entita.Credenziali.Credenziali()']]],
   ['credenziali_2ejava_5',['Credenziali.java',['../_credenziali_8java.html',1,'']]],
   ['credenzialifileexception_6',['CredenzialiFileException',['../classit_1_1unibook_1_1app_1_1eccezioni_1_1_credenziali_file_exception.html',1,'it.unibook.app.eccezioni.CredenzialiFileException'],['../classit_1_1unibook_1_1app_1_1eccezioni_1_1_credenziali_file_exception.html#a15e7af07de1fe2b86a4093d74bfbb04e',1,'it.unibook.app.eccezioni.CredenzialiFileException.CredenzialiFileException()'],['../classit_1_1unibook_1_1app_1_1eccezioni_1_1_credenziali_file_exception.html#a3d45753dd5ea78145c5da30b2621fb8f',1,'it.unibook.app.eccezioni.CredenzialiFileException.CredenzialiFileException(String msg)']]],
-  ['credenzialifileexception_2ejava_7',['CredenzialiFileException.java',['../_credenziali_file_exception_8java.html',1,'']]]
+  ['credenzialifileexception_2ejava_7',['CredenzialiFileException.java',['../_credenziali_file_exception_8java.html',1,'']]],
+  ['credenzialitest_8',['CredenzialiTest',['../classit_1_1unibook_1_1app_1_1entita_1_1_credenziali_test.html',1,'it::unibook::app::entita']]],
+  ['credenzialitest_2ejava_9',['CredenzialiTest.java',['../_credenziali_test_8java.html',1,'']]]
 ];

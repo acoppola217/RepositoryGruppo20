@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -156,11 +156,13 @@ Membri pubblici</h2></td></tr>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">rb</td><td>Risorse utilizzate per localizzare l'oggetto radice. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rb</td><td>Risorse utilizzate per localizzare l'oggetto radice.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>I controlli della vista sono inizializzati. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Le colonne della tabella sono collegate a nome, cognome ed e-mail del docente. </dd>
+<dd>
+I pulsanti modifica ed elimina sono attivi solo quando è selezionato un docente. </dd></dl>
 
 </div>
 </div>
@@ -199,11 +201,11 @@ Membri pubblici</h2></td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">ga</td><td>Gestore dell'autenticazione. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">gd</td><td>Gestore dei docenti. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">gau</td><td>Gestore delle aule. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">gp</td><td>Gestore delle prenotazioni. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gp</td><td>Gestore delle prenotazioni.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>I gestori forniti devono essere istanze valide. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>I gestori forniti devono essere istanze valide.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>I campi interni dei gestori sono valorizzati. </dd>
 <dd>
 La tabella mostra l'elenco dei docenti non eliminati. </dd></dl>

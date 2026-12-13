@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -185,25 +185,27 @@ Membri pubblici statici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inizializza l'applicazione e mostra la schermata di login. </p>
-<p>Crea un'unica istanza di GestoreDati, legge le credenziali e carica l'archivio, crea i quattro gestori passando a ciascuno lo stesso GestoreDati e li consegna al LoginController tramite setGestori.</p>
+<p>Crea un'unica istanza di <a class="el" href="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.html" title="Gestisce la persistenza dei dati dell&#39;applicazione.">GestoreDati</a>, legge le credenziali e carica l'archivio, crea i quattro gestori passando a ciascuno lo stesso <a class="el" href="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.html" title="Gestisce la persistenza dei dati dell&#39;applicazione.">GestoreDati</a> e li consegna al <a class="el" href="classit_1_1unibook_1_1app_1_1interfaccia_utente_1_1controller_1_1_login_controller.html" title="Gestore degli eventi dell&#39;interfaccia di accesso al sistema.">LoginController</a> tramite setGestori.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">stage</td><td>Finestra principale fornita dal runtime JavaFX.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se credenziali e archivio sono stati letti, la schermata di login è visibile e il LoginController dispone dei quattro gestori. </dd>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se credenziali e archivio sono stati letti, la schermata di login è visibile e il <a class="el" href="classit_1_1unibook_1_1app_1_1interfaccia_utente_1_1controller_1_1_login_controller.html" title="Gestore degli eventi dell&#39;interfaccia di accesso al sistema.">LoginController</a> dispone dei quattro gestori. </dd>
 <dd>
 Se il file delle credenziali manca o non è leggibile, viene mostrato un messaggio che invita a contattare il personale tecnico e l'applicazione termina (ED1.8). </dd>
 <dd>
-Se il file di archivio esiste ma non è leggibile, viene mostrato un messaggio di errore e l'applicazione termina senza sovrascriverlo (ED1.11).</dd></dl>
+Se il file di archivio esiste ma non è leggibile, viene mostrato un messaggio di errore e l'applicazione termina senza sovrascriverlo (ED1.11). </dd>
+<dd>
+La lingua predefinita è l'italiano, così date, mesi e pulsanti delle finestre di dialogo rispettano NF5 su qualunque sistema.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
     <tr><td class="paramname">Exception</td><td>Se la vista di login non può essere caricata.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section see"><dt>Si veda anche</dt><dd>GestoreDati, LoginController </dd></dl>
+<dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.html" title="Gestisce la persistenza dei dati dell&#39;applicazione.">GestoreDati</a>, <a class="el" href="classit_1_1unibook_1_1app_1_1interfaccia_utente_1_1controller_1_1_login_controller.html" title="Gestore degli eventi dell&#39;interfaccia di accesso al sistema.">LoginController</a> </dd></dl>
 
 </div>
 </div>

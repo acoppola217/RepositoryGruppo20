@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -115,20 +115,36 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_gestione_doce
 
 <p>Controller JavaFX per la schermata di gestione dei docenti.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import it.unibook.app.entita.Docente;</code><br />
+<div class="textblock"><code>import it.unibook.app.eccezioni.CancellazioneNegataException;</code><br />
+<code>import it.unibook.app.eccezioni.ElementoNonTrovatoException;</code><br />
+<code>import it.unibook.app.eccezioni.UniBookException;</code><br />
+<code>import it.unibook.app.entita.Docente;</code><br />
 <code>import it.unibook.app.gestori.GestoreAula;</code><br />
 <code>import it.unibook.app.gestori.GestoreAutenticazione;</code><br />
 <code>import it.unibook.app.gestori.GestoreDocente;</code><br />
 <code>import it.unibook.app.gestori.GestorePrenotazione;</code><br />
+<code>import java.io.IOException;</code><br />
 <code>import java.net.URL;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.util.List;</code><br />
+<code>import java.util.Optional;</code><br />
 <code>import java.util.ResourceBundle;</code><br />
+<code>import javafx.animation.FadeTransition;</code><br />
 <code>import javafx.event.ActionEvent;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
+<code>import javafx.fxml.FXMLLoader;</code><br />
 <code>import javafx.fxml.Initializable;</code><br />
+<code>import javafx.scene.Parent;</code><br />
+<code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
 <code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ButtonType;</code><br />
 <code>import javafx.scene.control.TableColumn;</code><br />
 <code>import javafx.scene.control.TableView;</code><br />
 <code>import javafx.scene.control.TextField;</code><br />
+<code>import javafx.scene.control.cell.PropertyValueFactory;</code><br />
+<code>import javafx.stage.Stage;</code><br />
+<code>import javafx.util.Duration;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

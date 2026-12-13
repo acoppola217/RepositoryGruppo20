@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -153,6 +153,7 @@ Membri pubblici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inizializza il controller della vista di inserimento aula. </p>
+<p>Non esegue operazioni: i campi del modulo sono definiti nel file FXML e partono vuoti.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice. </td></tr>
@@ -160,7 +161,6 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>I campi del modulo sono inizializzati. </dd></dl>
 
 </div>
 </div>
@@ -182,11 +182,11 @@ Membri pubblici</h2></td></tr>
 <p>Imposta il gestore delle aule utilizzato dal controller. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">ga</td><td>Istanza del gestore delle aule. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ga</td><td>Istanza del gestore delle aule.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>ga deve essere diverso da null. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>ga deve essere diverso da null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo interno gestoreAula è inizializzato. </dd></dl>
 
 </div>

@@ -5,7 +5,10 @@ var annotated_dup =
         [ "app", null, [
           [ "archivio", null, [
             [ "Archivio", "classit_1_1unibook_1_1app_1_1archivio_1_1_archivio.html", "classit_1_1unibook_1_1app_1_1archivio_1_1_archivio" ],
-            [ "GestoreDati", "classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.html", "classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati" ]
+            [ "ArchivioTest", "classit_1_1unibook_1_1app_1_1archivio_1_1_archivio_test.html", null ],
+            [ "GestoreDati", "classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.html", "classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati" ],
+            [ "GestoreDatiStub", "classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati_stub.html", "classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati_stub" ],
+            [ "GestoreDatiTest", "classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati_test.html", null ]
           ] ],
           [ "eccezioni", null, [
             [ "ArchivioException", "classit_1_1unibook_1_1app_1_1eccezioni_1_1_archivio_exception.html", "classit_1_1unibook_1_1app_1_1eccezioni_1_1_archivio_exception" ],
@@ -22,16 +25,25 @@ var annotated_dup =
           ] ],
           [ "entita", null, [
             [ "Aula", "classit_1_1unibook_1_1app_1_1entita_1_1_aula.html", "classit_1_1unibook_1_1app_1_1entita_1_1_aula" ],
+            [ "AulaTest", "classit_1_1unibook_1_1app_1_1entita_1_1_aula_test.html", null ],
             [ "Credenziali", "classit_1_1unibook_1_1app_1_1entita_1_1_credenziali.html", "classit_1_1unibook_1_1app_1_1entita_1_1_credenziali" ],
+            [ "CredenzialiTest", "classit_1_1unibook_1_1app_1_1entita_1_1_credenziali_test.html", null ],
             [ "Docente", "classit_1_1unibook_1_1app_1_1entita_1_1_docente.html", "classit_1_1unibook_1_1app_1_1entita_1_1_docente" ],
+            [ "DocenteTest", "classit_1_1unibook_1_1app_1_1entita_1_1_docente_test.html", null ],
             [ "Prenotazione", "classit_1_1unibook_1_1app_1_1entita_1_1_prenotazione.html", "classit_1_1unibook_1_1app_1_1entita_1_1_prenotazione" ],
-            [ "TipoAttivita", "enumit_1_1unibook_1_1app_1_1entita_1_1_tipo_attivita.html", "enumit_1_1unibook_1_1app_1_1entita_1_1_tipo_attivita" ]
+            [ "PrenotazioneTest", "classit_1_1unibook_1_1app_1_1entita_1_1_prenotazione_test.html", null ],
+            [ "TipoAttivita", "enumit_1_1unibook_1_1app_1_1entita_1_1_tipo_attivita.html", "enumit_1_1unibook_1_1app_1_1entita_1_1_tipo_attivita" ],
+            [ "TipoAttivitaTest", "classit_1_1unibook_1_1app_1_1entita_1_1_tipo_attivita_test.html", null ]
           ] ],
           [ "gestori", null, [
             [ "GestoreAula", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_aula.html", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_aula" ],
+            [ "GestoreAulaTest", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_aula_test.html", null ],
             [ "GestoreAutenticazione", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_autenticazione.html", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_autenticazione" ],
+            [ "GestoreAutenticazioneTest", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_autenticazione_test.html", null ],
             [ "GestoreDocente", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_docente.html", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_docente" ],
-            [ "GestorePrenotazione", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_prenotazione.html", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_prenotazione" ]
+            [ "GestoreDocenteTest", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_docente_test.html", null ],
+            [ "GestorePrenotazione", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_prenotazione.html", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_prenotazione" ],
+            [ "GestorePrenotazioneTest", "classit_1_1unibook_1_1app_1_1gestori_1_1_gestore_prenotazione_test.html", null ]
           ] ],
           [ "interfacciaUtente", null, [
             [ "controller", null, [

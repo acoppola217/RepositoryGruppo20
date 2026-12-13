@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -183,13 +183,13 @@ nome e cognome non sono null né vuoti. </dd></dl>
 <p>Crea un nuovo docente. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>E-mail univoca del docente (viene memorizzata in minuscolo). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>E-mail univoca del docente. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Nome del docente. </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">cognome</td><td>Cognome del docente.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>email, nome e cognome non sono null né vuoti. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>email, nome e cognome non sono null né vuoti; email è scritta in minuscolo. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Il docente viene creato con stato di eliminazione false. </dd></dl>
 
 </div>
@@ -211,7 +211,7 @@ nome e cognome non sono null né vuoti. </dd></dl>
 </div><div class="memdoc">
 
 <p>Confronta due docenti per stabilire il loro ordine. </p>
-<p>Il confronto avviene prima per cognome, poi per nome e infine per e-mail.</p>
+<p>Il confronto avviene prima per cognome, poi per nome, senza distinguere maiuscole e minuscole, e infine per e-mail.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">d</td><td>Il docente con cui effettuare il confronto. </td></tr>
@@ -398,7 +398,7 @@ nome e cognome non sono null né vuoti. </dd></dl>
   </table>
   </dd>
 </dl>
-<dl class="section see"><dt>Si veda anche</dt><dd>in GestoreDocente eliminaDocente(String email, LocalDateTime adesso) </dd></dl>
+<dl class="section see"><dt>Si veda anche</dt><dd>GestoreDocente#eliminaDocente </dd></dl>
 
 </div>
 </div>

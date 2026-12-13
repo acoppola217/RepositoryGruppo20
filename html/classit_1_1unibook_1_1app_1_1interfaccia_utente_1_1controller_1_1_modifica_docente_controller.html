@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -158,11 +158,11 @@ Membri pubblici</h2></td></tr>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">url</td><td>Percorso utilizzato per risolvere i riferimenti relativi all'oggetto radice. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">rb</td><td>Risorse utilizzate per localizzare l'oggetto radice. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">rb</td><td>Risorse utilizzate per localizzare l'oggetto radice.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>I campi del modulo sono inizializzati. </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il campo email non è modificabile. </dd></dl>
 
 </div>
 </div>
@@ -184,11 +184,11 @@ Membri pubblici</h2></td></tr>
 <p>Imposta il docente da modificare e compila il form con i suoi dati. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">d</td><td>Il docente selezionato nella tabella. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">d</td><td>Il docente selezionato nella tabella.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>d non è null e non è eliminato. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>d non è null e non è eliminato.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>I campi nome, cognome ed email contengono i dati di d; il campo email non è modificabile. </dd></dl>
 
 </div>
@@ -211,11 +211,11 @@ Membri pubblici</h2></td></tr>
 <p>Imposta il gestore dei docenti utilizzato dal controller. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">gd</td><td>Istanza del gestore dei docenti. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">gd</td><td>Istanza del gestore dei docenti.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>gd deve essere diverso da null. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>gd deve essere diverso da null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>L'attributo interno gestoreDocente è valorizzato. </dd></dl>
 
 </div>

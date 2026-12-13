@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -115,10 +115,23 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_main_8java.ht
 
 <p>Classe principale di avvio dell'applicazione JavaFX UniBook.  
 <a href="#details">Continua...</a></p>
-<div class="textblock"><code>import javafx.application.Application;</code><br />
+<div class="textblock"><code>import it.unibook.app.archivio.GestoreDati;</code><br />
+<code>import it.unibook.app.eccezioni.ArchivioException;</code><br />
+<code>import it.unibook.app.eccezioni.CredenzialiFileException;</code><br />
+<code>import it.unibook.app.entita.Credenziali;</code><br />
+<code>import it.unibook.app.gestori.GestoreAula;</code><br />
+<code>import it.unibook.app.gestori.GestoreAutenticazione;</code><br />
+<code>import it.unibook.app.gestori.GestoreDocente;</code><br />
+<code>import it.unibook.app.gestori.GestorePrenotazione;</code><br />
+<code>import it.unibook.app.interfacciaUtente.controller.LoginController;</code><br />
+<code>import java.io.File;</code><br />
+<code>import java.util.Locale;</code><br />
+<code>import javafx.application.Application;</code><br />
+<code>import javafx.application.Platform;</code><br />
 <code>import javafx.fxml.FXMLLoader;</code><br />
 <code>import javafx.scene.Parent;</code><br />
 <code>import javafx.scene.Scene;</code><br />
+<code>import javafx.scene.control.Alert;</code><br />
 <code>import javafx.stage.Stage;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>

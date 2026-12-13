@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -204,11 +204,9 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>Deve esistere un'aula non eliminata con il codice specificato. </dd>
+<dl class="section pre"><dt>Precondizione</dt><dd>codice non è null </dd>
 <dd>
-L'aula non deve avere prenotazioni non ancora concluse. </dd>
-<dd>
-adesso non è null. </dd></dl>
+adesso non è null.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>L'aula viene segnata come eliminata. </dd>
 <dd>
 L'aula rimane nell'archivio per conservare lo storico. </dd>
@@ -321,11 +319,6 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>codice, nome ed edificio non sono null né vuoti. </dd>
-<dd>
-capienza &gt; 0. </dd>
-<dd>
-Non deve esistere già un'aula con lo stesso codice.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>La nuova aula viene aggiunta all'archivio. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -333,7 +326,7 @@ Le modifiche vengono salvate su file. </dd>
 Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto o la capienza non è positiva. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, il codice non ha il formato AL seguito da cifre, il piano è negativo o la capienza non è positiva. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_duplicato_exception.html" title="Segnala che esiste già un docente con la stessa e-mail o un&#39;aula con lo stesso codice.">ElementoDuplicatoException</a></td><td>Se esiste già un'aula con lo stesso codice, anche se eliminata. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_archivio_exception.html" title="Segnala che il file di archivio non può essere letto o salvato.">ArchivioException</a></td><td>Se il salvataggio su file non va a buon fine; l'operazione viene annullata. </td></tr>
   </table>
@@ -388,11 +381,6 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>codice identifica un'aula presente e non eliminata. </dd>
-<dd>
-nome ed edificio non sono null né vuoti. </dd>
-<dd>
-capienza &gt; 0.</dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>I dati dell'aula vengono aggiornati. </dd>
 <dd>
 Le modifiche vengono salvate su file. </dd>
@@ -400,7 +388,7 @@ Le modifiche vengono salvate su file. </dd>
 Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo stato precedente l'operazione.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto o la capienza non è positiva. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, il piano è negativo o la capienza non è positiva. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html" title="Segnala che il docente, l&#39;aula o la prenotazione indicati non esistono.">ElementoNonTrovatoException</a></td><td>Se l'aula con il codice specificato non esiste o è eliminata. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_archivio_exception.html" title="Segnala che il file di archivio non può essere letto o salvato.">ArchivioException</a></td><td>Se il salvataggio su file non va a buon fine; l'operazione viene annullata. </td></tr>
   </table>
@@ -632,7 +620,7 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
 <dl class="section post"><dt>Postcondizione</dt><dd>L'archivio non viene modificato.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto o la capienza non è positiva. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, il codice non ha il formato AL seguito da cifre, il piano è negativo o la capienza non è positiva. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_duplicato_exception.html" title="Segnala che esiste già un docente con la stessa e-mail o un&#39;aula con lo stesso codice.">ElementoDuplicatoException</a></td><td>Se esiste già un'aula con lo stesso codice, anche se eliminata. </td></tr>
   </table>
   </dd>
@@ -689,7 +677,7 @@ Se il salvataggio su file non va a buon fine, i dati in memoria tornano allo sta
 <dl class="section post"><dt>Postcondizione</dt><dd>L'archivio non viene modificato.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto o la capienza non è positiva. </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_dati_non_validi_exception.html" title="Segnala che uno dei dati inseriti dall&#39;operatore non rispetta le regole previste.">DatiNonValidiException</a></td><td>Se un campo obbligatorio è vuoto, il piano è negativo o la capienza non è positiva. </td></tr>
     <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_elemento_non_trovato_exception.html" title="Segnala che il docente, l&#39;aula o la prenotazione indicati non esistono.">ElementoNonTrovatoException</a></td><td>Se l'aula con il codice specificato non esiste o è eliminata. </td></tr>
   </table>
   </dd>

@@ -24,7 +24,7 @@
 <table cellspacing="0" cellpadding="0">
  <tbody>
  <tr id="projectrow">
-  <td id="projectlogo"><img alt="Logo" src="logo.jpeg"/></td>
+  <td id="projectlogo"><img alt="Logo" src="logoNew.png"/></td>
   <td id="projectalign">
    <div id="projectname">UniBook
    </div>
@@ -115,6 +115,15 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 
 <p>Gestisce la persistenza dei dati dell'applicazione.  
  <a href="#details">Continua...</a></p>
+<div class="dynheader">
+Diagramma delle classi per it.unibook.app.archivio.GestoreDati</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati.png" usemap="#it_2Eunibook_2Eapp_2Earchivio_2EGestoreDati_map" alt=""/>
+  <map id="it_2Eunibook_2Eapp_2Earchivio_2EGestoreDati_map" name="it_2Eunibook_2Eapp_2Earchivio_2EGestoreDati_map">
+<area href="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati_stub.html" title="Sostituisce GestoreDati durante i test, senza leggere né scrivere file." alt="it.unibook.app.archivio.GestoreDatiStub" shape="rect" coords="0,56,236,80"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
@@ -221,6 +230,8 @@ Se il file esiste ma non è leggibile, viene segnalato un errore e il file non v
 <dl class="section pre"><dt>Precondizione</dt><dd><a class="el" href="#a5929ca57a57234b5bfdab02ae2fe1df9" title="Carica l&#39;archivio dal file dei dati.">caricaArchivio()</a> è stato eseguito con successo. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>L'archivio in memoria. </dd></dl>
 
+<p>Reimplementata in <a class="el" href="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati_stub.html#a433dcc537111e0f5545a4c651c80341e">it.unibook.app.archivio.GestoreDatiStub</a>.</p>
+
 </div>
 </div>
 <a id="a5c19251fe74648f26e7efd9f6065f31c" name="a5c19251fe74648f26e7efd9f6065f31c"></a>
@@ -241,14 +252,16 @@ Se il file esiste ma non è leggibile, viene segnalato un errore e il file non v
 <p>Legge le credenziali dell'operatore dal file di configurazione. </p>
 <p>Il file viene predisposto dal personale tecnico; l'applicazione lo legge soltanto e non lo modifica mai. Nel file ogni dato è scritto su una riga nella forma chiave=valore, ad esempio email=<a href="mai'+'lto:+'ope'+'ra'+'tor'+'e@'+'uni'+'sa'+'.it'">opera<span class="obfuscator">.nosp@m.</span>tore<span class="obfuscator">.nosp@m.</span>@unis<span class="obfuscator">.nosp@m.</span>a.it</a> e password=...</p>
 <dl class="section return"><dt>Restituisce</dt><dd>Le credenziali (e-mail e password) lette dal file. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il file non esiste o non è leggibile, viene segnalato un errore.</dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il file non esiste, non è leggibile o non contiene credenziali valide, viene segnalato un errore.</dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_credenziali_file_exception.html" title="Segnala che il file con le credenziali dell&#39;operatore non esiste o non è leggibile.">CredenzialiFileException</a></td><td>Se il file delle credenziali non esiste o non è leggibile.</td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unibook_1_1app_1_1eccezioni_1_1_credenziali_file_exception.html" title="Segnala che il file con le credenziali dell&#39;operatore non esiste o non è leggibile.">CredenzialiFileException</a></td><td>Se il file delle credenziali non esiste, non è leggibile, non contiene e-mail e password oppure l'e-mail non ha un formato valido. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>GestoreAutenticazione </dd></dl>
+
+<p>Reimplementata in <a class="el" href="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati_stub.html#af3a75a927464c330e3b7901d31676a91">it.unibook.app.archivio.GestoreDatiStub</a>.</p>
 
 </div>
 </div>
@@ -280,6 +293,8 @@ Se il salvataggio non viene completato, viene segnalato un errore e il file cons
   </dd>
 </dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>GestorePrenotazione, GestoreDocente, GestoreAula </dd></dl>
+
+<p>Reimplementata in <a class="el" href="classit_1_1unibook_1_1app_1_1archivio_1_1_gestore_dati_stub.html#a417aa764144842e0906872f7afcd1bbe">it.unibook.app.archivio.GestoreDatiStub</a>.</p>
 
 </div>
 </div>
