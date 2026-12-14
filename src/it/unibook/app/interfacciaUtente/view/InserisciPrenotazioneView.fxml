@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane alignment="CENTER" stylesheets="@style.css" xmlns="http://javafx.com/javafx/8.0.441" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.InserisciPrenotazioneController">
+<StackPane alignment="CENTER" stylesheets="@style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="it.unibook.app.interfacciaUtente.controller.InserisciPrenotazioneController">
    <children>
       <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="720.0" spacing="18.0">
          <children>
@@ -51,7 +51,7 @@
                               <VBox prefWidth="200.0" spacing="8.0" HBox.hgrow="ALWAYS">
                                  <children>
                                     <Label text="Docente responsabile" />
-                                    <TextField fx:id="docenteField" maxWidth="1.7976931348623157E308" promptText="es. m.rossi@docenti.it" />
+                                    <TextField fx:id="docenteField" maxWidth="1.7976931348623157E308" promptText="es. m.rossi@unibook.it" />
                                  </children>
                               </VBox>
                            </children>
