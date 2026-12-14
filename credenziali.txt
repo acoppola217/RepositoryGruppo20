@@ -1,2 +1,2 @@
-email=operatore@unisa.it
+email=operatore@unibook.it
 password=password123
