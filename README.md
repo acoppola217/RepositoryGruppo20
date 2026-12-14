@@ -27,7 +27,7 @@ Serve un JDK 8 con JavaFX incluso (ad esempio Oracle JDK 1.8) e Maven 3.
 
 - Test: `mvn test`
 - Avvio: `mvn compile exec:java` 
-- Credenziali di prova: `operatore@unisa.it` / `123` (file `credenziali.txt`)
+- Credenziali di prova: `operatore@unibook.it` / `password123` (file `credenziali.txt`)
 
 ## Architettura
 
